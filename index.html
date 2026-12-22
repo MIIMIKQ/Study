@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="스터디플래너" />
-  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>기사자격증 스터디 플래너</title>
@@ -1909,7 +1909,7 @@
       }
 
       function navHash(st) {
-        if (st.level === 1) return '#l1';
+        if (st.level === 1) return location.pathname;
         if (st.level === 2) return `#l2/${encodeURIComponent(st.certId)}`;
         if (st.level === 3) return `#l3/${encodeURIComponent(st.certId)}/${encodeURIComponent(st.stageId)}/${encodeURIComponent(st.subjectId)}`;
         return `#l4/${encodeURIComponent(st.certId)}/${encodeURIComponent(st.stageId)}/${encodeURIComponent(st.subjectId)}/${encodeURIComponent(st.wrongNoteId || st.wrongMode)}`;
@@ -4520,17 +4520,55 @@
             return;
           }
           const isFileProtocol = location.protocol === 'file:';
+          let diagHtml = '';
+          if (!isFileProtocol) {
+            const checkUrl = async (u) => {
+              try {
+                const r = await fetch(u, { cache: 'no-store' });
+                return r.ok;
+              } catch {
+                return false;
+              }
+            };
+            const [hasManifest, hasIcon192, hasIcon512, hasSw] = await Promise.all([
+              checkUrl('./manifest.json'),
+              checkUrl('./icon-192.png'),
+              checkUrl('./icon-512.png'),
+              checkUrl('./sw.js')
+            ]);
+            const missing = [];
+            if (!hasManifest) missing.push('manifest.json');
+            if (!hasIcon192) missing.push('icon-192.png');
+            if (!hasIcon512) missing.push('icon-512.png');
+            if (!hasSw) missing.push('sw.js');
+
+            if (missing.length) {
+              diagHtml = `
+                <div style="background:var(--danger-soft);color:var(--danger);padding:10px 12px;border-radius:12px;font-weight:700;">
+                  누락된 설치 파일: ${missing.join(', ')}
+                </div>
+                <div>위 파일들을 <code>index.html</code>과 같은 폴더(GitHub 저장소)에 함께 업로드한 뒤 새로고침해 주세요.</div>
+              `;
+            } else {
+              diagHtml = `
+                <div style="background:var(--mint-soft);color:var(--mint);padding:10px 12px;border-radius:12px;font-weight:700;">
+                  설치 파일 모두 정상 (manifest · 아이콘 · SW)
+                </div>
+                <div><strong>Android Chrome</strong>: 우측 상단 메뉴(⋮) → <strong>홈 화면에 추가</strong> → <strong>설치</strong></div>
+                <div><strong>iPhone Safari</strong>: 하단 공유 버튼 → <strong>홈 화면에 추가</strong></div>
+              `;
+            }
+          } else {
+            diagHtml = `<div>현재 로컬 파일(<code>file://</code>)로 열려 있습니다. GitHub Pages 등 <strong>HTTPS 주소</strong>에 5개 파일(<code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, <code>icon-192.png</code>, <code>icon-512.png</code>)을 모두 올린 뒤 크롬에서 열어 주세요.</div>`;
+          }
+
           openModal(`
             <div class="modal-header">
               <h3 class="modal-title">모바일 크롬 앱 설치</h3>
               <button class="btn btn-xs" id="mClose" type="button">✕</button>
             </div>
             <div class="modal-body" style="font-size:13px;color:var(--text-secondary);line-height:1.65;">
-              ${isFileProtocol
-                ? `<div>현재 로컬 파일(<code>file://</code>)로 열려 있습니다. GitHub Pages·Netlify·Vercel 등 <strong>HTTPS 주소</strong>에 폴더 파일(<code>index.html</code>, <code>manifest.webmanifest</code>, <code>sw.js</code>, <code>icon-*.png</code>)을 올린 뒤 크롬에서 열면 원터치 설치가 활성화됩니다.</div>`
-                : `<div><strong>Android Chrome</strong>: 우측 상단 메뉴(⋮) → <strong>앱 설치</strong> 또는 <strong>홈 화면에 추가</strong></div>
-                   <div><strong>iPhone Safari</strong>: 하단 공유 버튼 → <strong>홈 화면에 추가</strong></div>`
-              }
+              ${diagHtml}
             </div>
             <div class="modal-footer">
               <button class="btn btn-primary btn-pill" id="mOk" type="button">확인</button>
@@ -4565,7 +4603,7 @@
       applyTheme();
       updateInstallBtn();
       try {
-        history.replaceState({ level: 1, certId: null, stageId: null, subjectId: null, wrongNoteId: null, wrongMode: 'list', depth: 0 }, '', '#l1');
+        history.replaceState({ level: 1, certId: null, stageId: null, subjectId: null, wrongNoteId: null, wrongMode: 'list', depth: 0 }, '', location.pathname);
       } catch (e) {}
       render();
     })();
