@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" id="metaThemeColor" content="#141624" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="스터디플래너" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>기사자격증 스터디 플래너</title>
   <style>
     :root {
@@ -521,20 +529,14 @@
       text-align: center;
     }
 
-    .cal-weekdays, .cal-week-row {
+    .cal-weekdays, .cal-grid {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr)) 62px;
-      gap: 5px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
     }
 
     .cal-weekdays {
       margin-bottom: 6px;
-    }
-
-    .cal-weeks {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
     }
 
     .cal-weekday {
@@ -546,10 +548,9 @@
     }
     .cal-weekday.sun { color: var(--danger); }
     .cal-weekday.sat { color: var(--sky); }
-    .cal-weekday.week-col { color: var(--primary); }
 
     .cal-cell {
-      min-height: 66px;
+      min-height: 68px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: 13px;
@@ -569,44 +570,6 @@
       border-color: var(--primary);
       background: var(--primary-soft);
       box-shadow: inset 0 0 0 1px var(--primary);
-    }
-
-    .cal-week-total {
-      min-height: 66px;
-      background: var(--bg-week);
-      border: 1px dashed color-mix(in srgb, var(--primary) 35%, transparent);
-      border-radius: 13px;
-      padding: 6px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 2px;
-    }
-
-    .cal-week-total.active-week {
-      border-style: solid;
-      border-color: var(--primary);
-    }
-
-    .cal-week-time {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.2;
-      word-break: keep-all;
-    }
-
-    .cal-week-empty {
-      font-size: 11px;
-      color: var(--text-muted);
-      opacity: 0.6;
-    }
-
-    .cal-week-cnt {
-      font-size: 9.5px;
-      color: var(--text-muted);
     }
 
     .cal-cell-top {
@@ -1506,13 +1469,12 @@
 
     @media (max-width: 640px) {
       .cal-summary-strip { grid-template-columns: 1fr; }
-      .cal-weekdays, .cal-week-row { grid-template-columns: repeat(7, minmax(0, 1fr)) 46px; gap: 3px; }
-      .cal-cell, .cal-week-total { min-height: 58px; padding: 4px 3px; border-radius: 10px; }
-      .cal-week-time { font-size: 9.5px; }
+      .cal-weekdays, .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+      .cal-cell { min-height: 58px; padding: 5px 4px; border-radius: 11px; }
       .form-grid-3 { grid-template-columns: 1fr; }
       .wrong-answer-grid { grid-template-columns: 1fr; }
       .timer-display { font-size: 30px; }
-      .brand-title { font-size: 15.5px; }
+      .brand-title { font-size: 15px; }
     }
   </style>
 </head>
@@ -1524,6 +1486,7 @@
         <h1 class="brand-title" id="appLogo">기사자격증 스터디 플래너</h1>
       </div>
       <div class="topbar-actions">
+        <button class="btn btn-sm btn-pill btn-mint" id="btnInstallApp" type="button">앱 설치</button>
         <button class="btn btn-sm btn-pill" id="btnBackup" type="button">백업/복원</button>
         <button class="btn btn-icon" id="btnTheme" type="button" aria-label="테마 전환" title="라이트/다크 전환">☀</button>
       </div>
@@ -1832,6 +1795,7 @@
       let wrongFilterSearch = '';
       let wrongFilterCause = 'ALL';
       let editingWrongId = null;
+      let showLevel4Form = false;
       let hideAnswerMode = false;
       let ocrPreviewUrl = null;
       let ocrStatusMsg = '';
@@ -1844,6 +1808,8 @@
         const btn = document.getElementById('btnTheme');
         btn.textContent = isDark ? '☀' : '☾';
         btn.title = isDark ? '라이트 모드' : '다크 모드';
+        const metaTheme = document.getElementById('metaThemeColor');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#141624' : '#f6f7fc');
       }
 
       /* ---------- Data Lookups ---------- */
@@ -1961,6 +1927,7 @@
         }
         if (changedSubject || leftWrongPage) {
           editingWrongId = null;
+          showLevel4Form = false;
           draftWrongForm = null;
           ocrPreviewUrl = null;
           ocrStatusMsg = '';
@@ -1993,6 +1960,7 @@
       window.addEventListener('popstate', (e) => {
         nav = sanitizeNav(e.state);
         editingWrongId = null;
+        showLevel4Form = false;
         draftWrongForm = null;
         ocrPreviewUrl = null;
         ocrStatusMsg = '';
@@ -2968,67 +2936,37 @@
           }
         });
 
-        // Build calendar rows by week so each week row displays its weekly total
+        // Build 7-column calendar cells
         const firstDay = new Date(calYear, calMonth, 1);
         const startWeekday = firstDay.getDay();
         const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-        const totalSlots = Math.ceil((startWeekday + daysInMonth) / 7) * 7;
 
-        let weeksHtml = '';
-        for (let row = 0; row < totalSlots; row += 7) {
-          let rowCellsHtml = '';
-          let weekMin = 0;
-          let weekCnt = 0;
-          let containsSelected = false;
+        let calCellsHtml = '';
+        for (let i = 0; i < startWeekday; i++) {
+          calCellsHtml += `<div class="cal-cell empty"></div>`;
+        }
+        for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+          const slotDateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+          const col = (startWeekday + dayNum - 1) % 7;
+          const st = dayStats[slotDateStr];
+          const dc = data.dailyChecks[slotDateStr];
+          const isToday = slotDateStr === todayStr;
+          const isSel = slotDateStr === selectedDate;
+          const wdCls = col === 0 ? 'sun' : (col === 6 ? 'sat' : '');
 
-          // Compute exact Sun-Sat dates for this row (including adjacent month days for accurate weekly sum)
-          for (let col = 0; col < 7; col++) {
-            const slotIdx = row + col;
-            const dayNum = slotIdx - startWeekday + 1;
-            const slotDate = new Date(calYear, calMonth, dayNum);
-            const slotDateStr = getLocalDateStr(slotDate);
-            const st = dayStats[slotDateStr];
-            if (st) {
-              weekMin += st.minutes;
-              weekCnt += st.count;
-            }
-            if (slotDateStr === selectedDate) containsSelected = true;
-
-            if (dayNum < 1 || dayNum > daysInMonth) {
-              rowCellsHtml += `<div class="cal-cell empty"></div>`;
-            } else {
-              const dc = data.dailyChecks[slotDateStr];
-              const isToday = slotDateStr === todayStr;
-              const isSel = slotDateStr === selectedDate;
-              const wdCls = col === 0 ? 'sun' : (col === 6 ? 'sat' : '');
-
-              rowCellsHtml += `
-                <div class="cal-cell ${isToday ? 'today' : ''} ${isSel ? 'selected' : ''}" data-cal-date="${slotDateStr}">
-                  <div class="cal-cell-top">
-                    <span class="cal-cell-day ${wdCls}">${dayNum}</span>
-                    <span class="cal-cell-icons">
-                      ${dc?.done ? '<span class="cal-check-dot">✓</span>' : ''}
-                      ${dc?.memo ? '<span class="cal-memo-dot"></span>' : ''}
-                    </span>
-                  </div>
-                  ${st ? `
-                    <div class="cal-cell-time">${escHtml(formatMinutesCompact(st.minutes))}</div>
-                    <div class="cal-cell-count">${st.count}건</div>
-                  ` : ''}
-                </div>
-              `;
-            }
-          }
-
-          weeksHtml += `
-            <div class="cal-week-row">
-              ${rowCellsHtml}
-              <div class="cal-week-total ${containsSelected ? 'active-week' : ''}">
-                ${weekMin > 0
-                  ? `<div class="cal-week-time">${escHtml(formatMinutesCompact(weekMin))}</div><div class="cal-week-cnt">${weekCnt}건</div>`
-                  : `<div class="cal-week-empty">-</div>`
-                }
+          calCellsHtml += `
+            <div class="cal-cell ${isToday ? 'today' : ''} ${isSel ? 'selected' : ''}" data-cal-date="${slotDateStr}">
+              <div class="cal-cell-top">
+                <span class="cal-cell-day ${wdCls}">${dayNum}</span>
+                <span class="cal-cell-icons">
+                  ${dc?.done ? '<span class="cal-check-dot">✓</span>' : ''}
+                  ${dc?.memo ? '<span class="cal-memo-dot"></span>' : ''}
+                </span>
               </div>
+              ${st ? `
+                <div class="cal-cell-time">${escHtml(formatMinutesCompact(st.minutes))}</div>
+                <div class="cal-cell-count">${st.count}건</div>
+              ` : ''}
             </div>
           `;
         }
@@ -3177,9 +3115,8 @@
               <div class="cal-weekday">목</div>
               <div class="cal-weekday">금</div>
               <div class="cal-weekday sat">토</div>
-              <div class="cal-weekday week-col">주간</div>
             </div>
-            <div class="cal-weeks">${weeksHtml}</div>
+            <div class="cal-grid">${calCellsHtml}</div>
 
             <div class="daily-panel">
               <div class="daily-summary-row">
@@ -3486,7 +3423,7 @@
             ` : `<div class="empty-state">기록된 세션 없음</div>`}
           </section>
 
-          <!-- 3. 오답노트 (검색 후 클릭 시 별도 오답노트 페이지로 이동) -->
+          <!-- 3. 오답노트 (작성 시 별도 페이지에 저장, 검색 시에만 결과 표시 후 별도 페이지 이동) -->
           <section class="section card">
             <div class="section-header">
               <h3 class="section-title">
@@ -3494,44 +3431,97 @@
                 <span class="badge badge-danger">${allWrongs.length}건</span>
               </h3>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn btn-xs btn-primary btn-pill" id="btnGoNewWrong" type="button">+ 새 오답</button>
-                <button class="btn btn-xs btn-sky btn-pill" id="btnGoWrongPage" type="button">오답노트 페이지 →</button>
+                <button class="btn btn-xs btn-sky btn-pill" id="btnGoWrongPage" type="button">오답노트 보관함 →</button>
                 <button class="btn btn-xs btn-danger" id="btnResetWrong" type="button">오답노트 초기화</button>
               </div>
             </div>
 
-            <div class="filter-bar">
-              <input type="text" class="input" id="wrongSearchInput" value="${escHtml(wrongFilterSearch)}" placeholder="키워드·회차·문항 검색" />
+            <div class="wrong-form">
+              <div class="ocr-row">
+                <button class="btn btn-sm btn-sky btn-pill" id="btnOcrUpload" type="button">📷 문제 사진 업로드 (키워드 추출)</button>
+                <input type="file" id="ocrFileInput" accept="image/*" capture="environment" hidden />
+                <span id="ocrStatus" class="ocr-status ${ocrStatusError ? 'error' : ''}">${escHtml(ocrStatusMsg)}</span>
+              </div>
+              <div id="ocrPreviewWrap">
+                ${ocrPreviewUrl ? `<img src="${ocrPreviewUrl}" alt="문제 사진" class="ocr-preview" />` : ''}
+              </div>
+
+              <div class="form-grid-2">
+                <div>
+                  <label class="field-label">연도/회차</label>
+                  <input type="text" class="input" id="wYearRound" value="${escHtml(draftWrongForm?.yearRound || '')}" placeholder="예: 2025년 1회" />
+                </div>
+                <div>
+                  <label class="field-label">문항번호</label>
+                  <input type="text" class="input" id="wQuestionNo" value="${escHtml(draftWrongForm?.questionNo || '')}" placeholder="예: 12번" />
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label">키워드 / 문제 내용 *</label>
+                <textarea class="textarea" id="wKeyword" placeholder="핵심 키워드 또는 문제 내용">${escHtml(draftWrongForm?.keyword || '')}</textarea>
+              </div>
+
+              <div class="form-grid-3">
+                <div>
+                  <label class="field-label">내 답</label>
+                  <input type="text" class="input" id="wMyAnswer" value="${escHtml(draftWrongForm?.myAnswer || '')}" placeholder="내 답" />
+                </div>
+                <div>
+                  <label class="field-label">정답</label>
+                  <input type="text" class="input" id="wCorrectAnswer" value="${escHtml(draftWrongForm?.correctAnswer || '')}" placeholder="정답" />
+                </div>
+                <div>
+                  <label class="field-label">틀린 원인</label>
+                  <select class="select" id="wCause">
+                    ${WRONG_CAUSES.map(c => `<option value="${c}" ${(draftWrongForm?.cause || WRONG_CAUSES[0]) === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <label class="check-label">
+                  <input type="checkbox" id="wRevision" ${draftWrongForm?.revisionChecked ? 'checked' : ''} />
+                  개정확인
+                </label>
+                <button class="btn btn-sm btn-primary btn-pill" id="btnSaveWrongL3" type="button">오답 저장</button>
+              </div>
+            </div>
+
+            <div class="filter-bar" style="margin-bottom:${(q || wrongFilterCause !== 'ALL') ? '10px' : '0'};">
+              <input type="text" class="input" id="wrongSearchInput" value="${escHtml(wrongFilterSearch)}" placeholder="저장된 오답 검색 (키워드·회차·문항)" />
               <select class="select" id="wrongCauseFilter">
-                <option value="ALL" ${wrongFilterCause === 'ALL' ? 'selected' : ''}>전체 원인</option>
+                <option value="ALL" ${wrongFilterCause === 'ALL' ? 'selected' : ''}>원인 선택</option>
                 ${WRONG_CAUSES.map(c => `<option value="${c}" ${wrongFilterCause === c ? 'selected' : ''}>${c}</option>`).join('')}
               </select>
             </div>
 
-            ${filteredWrongs.length ? `
-              <div class="wrong-list">
-                ${filteredWrongs.map(w => {
-                  const rep = Number(w.repeatCount) || 1;
-                  return `
-                    <div class="wrong-card" data-open-wrong="${escHtml(w.id)}">
-                      <div class="wrong-card-head">
-                        <div class="wrong-meta">
-                          ${w.yearRound ? `<span class="badge badge-neutral">${escHtml(w.yearRound)}</span>` : ''}
-                          ${w.questionNo ? `<span class="badge badge-neutral">${escHtml(w.questionNo)}</span>` : ''}
-                          <span class="badge badge-danger">${escHtml(w.cause)}</span>
-                          ${w.revisionChecked ? `<span class="badge badge-mint">개정확인</span>` : ''}
+            ${(q || wrongFilterCause !== 'ALL') ? (
+              filteredWrongs.length ? `
+                <div class="wrong-list">
+                  ${filteredWrongs.map(w => {
+                    const rep = Number(w.repeatCount) || 1;
+                    return `
+                      <div class="wrong-card" data-open-wrong="${escHtml(w.id)}">
+                        <div class="wrong-card-head">
+                          <div class="wrong-meta">
+                            ${w.yearRound ? `<span class="badge badge-neutral">${escHtml(w.yearRound)}</span>` : ''}
+                            ${w.questionNo ? `<span class="badge badge-neutral">${escHtml(w.questionNo)}</span>` : ''}
+                            <span class="badge badge-danger">${escHtml(w.cause)}</span>
+                            ${w.revisionChecked ? `<span class="badge badge-mint">개정확인</span>` : ''}
+                          </div>
+                          <div style="display:flex;align-items:center;gap:6px;">
+                            <button class="repeat-btn r${rep}" data-rep-wrong="${escHtml(w.id)}" type="button">x${rep}</button>
+                            <span style="font-size:12px;font-weight:700;color:var(--primary);">열기 →</span>
+                          </div>
                         </div>
-                        <div style="display:flex;align-items:center;gap:6px;">
-                          <button class="repeat-btn r${rep}" data-rep-wrong="${escHtml(w.id)}" type="button">x${rep}</button>
-                          <span style="font-size:12px;font-weight:700;color:var(--primary);">보기 →</span>
-                        </div>
+                        <div class="wrong-keyword-preview">${escHtml(w.keyword)}</div>
                       </div>
-                      <div class="wrong-keyword-preview">${escHtml(w.keyword)}</div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            ` : `<div class="empty-state">오답노트 없음</div>`}
+                    `;
+                  }).join('')}
+                </div>
+              ` : `<div class="empty-state">검색 결과 없음</div>`
+            ) : ''}
           </section>
         `;
       }
@@ -3615,6 +3605,7 @@
           `;
         } else {
           const editTarget = editingWrongId ? allWrongs.find(w => w.id === editingWrongId) : null;
+          const showForm = !!editingWrongId || showLevel4Form;
           const formVals = draftWrongForm || editTarget || {
             yearRound: '',
             questionNo: '',
@@ -3626,9 +3617,11 @@
           };
 
           bodyHtml = `
+            ${showForm ? `
             <section class="section card">
               <div class="section-header">
-                <h3 class="section-title">${editingWrongId ? '오답 수정' : '오답 등록'}</h3>
+                <h3 class="section-title">${editingWrongId ? '오답 수정' : '새 오답 등록'}</h3>
+                <button class="btn btn-xs" id="btnCloseL4Form" type="button">닫기</button>
               </div>
 
               <div class="wrong-form" style="margin-bottom:0;">
@@ -3680,19 +3673,20 @@
                     개정확인
                   </label>
                   <div style="display:flex;gap:6px;">
-                    ${editingWrongId ? `<button class="btn btn-sm btn-pill" id="btnCancelWrongEdit" type="button">취소</button>` : ''}
+                    <button class="btn btn-sm btn-pill" id="btnCancelWrongEdit" type="button">취소</button>
                     <button class="btn btn-sm btn-primary btn-pill" id="btnSaveWrong" type="button">${editingWrongId ? '오답 수정' : '오답 등록'}</button>
                   </div>
                 </div>
               </div>
-            </section>
+            </section>` : ''}
 
             <section class="section card">
               <div class="section-header">
                 <h3 class="section-title">
-                  오답 목록
+                  오답 보관함
                   <span class="badge badge-danger">${allWrongs.length}건</span>
                 </h3>
+                ${!showForm ? `<button class="btn btn-xs btn-primary btn-pill" id="btnOpenL4Form" type="button">+ 새 오답</button>` : ''}
               </div>
 
               <div class="filter-bar">
@@ -3727,7 +3721,7 @@
                     `;
                   }).join('')}
                 </div>
-              ` : `<div class="empty-state">오답노트 없음</div>`}
+              ` : `<div class="empty-state">저장된 오답노트 없음</div>`}
             </section>
           `;
         }
@@ -4073,21 +4067,47 @@
 
         bindResetWrongBtn(sub);
 
-        // Wrong note navigation into Level 4
-        document.getElementById('btnGoNewWrong').onclick = () => {
-          editingWrongId = null;
-          draftWrongForm = null;
-          navigateTo({
-            level: 4,
-            certId: nav.certId,
-            stageId: nav.stageId,
-            subjectId: sub.id,
-            wrongNoteId: null,
-            wrongMode: 'list'
+        // Wrong note writing on Level 3 (saves to separate Level 4 page, stays hidden on Level 3)
+        const ocrInput = document.getElementById('ocrFileInput');
+        document.getElementById('btnOcrUpload').onclick = () => ocrInput.click();
+        ocrInput.onchange = (e) => {
+          const f = e.target.files[0];
+          if (f) handleOcrFile(f);
+          ocrInput.value = '';
+        };
+
+        document.getElementById('btnSaveWrongL3').onclick = () => {
+          const keyword = document.getElementById('wKeyword').value.trim();
+          if (!keyword) {
+            showToast('키워드/문제 내용을 입력하세요');
+            document.getElementById('wKeyword').focus();
+            return;
+          }
+          if (!Array.isArray(sub.wrongNotes)) sub.wrongNotes = [];
+          sub.wrongNotes.unshift({
+            id: uid('wn'),
+            yearRound: document.getElementById('wYearRound').value.trim(),
+            questionNo: document.getElementById('wQuestionNo').value.trim(),
+            keyword,
+            myAnswer: document.getElementById('wMyAnswer').value.trim(),
+            correctAnswer: document.getElementById('wCorrectAnswer').value.trim(),
+            cause: document.getElementById('wCause').value,
+            revisionChecked: document.getElementById('wRevision').checked,
+            repeatCount: 1,
+            createdAt: Date.now()
           });
+          draftWrongForm = null;
+          ocrPreviewUrl = null;
+          ocrStatusMsg = '';
+          ocrStatusError = false;
+          saveData();
+          showToast('오답노트 보관함에 저장됨');
+          render();
         };
 
         document.getElementById('btnGoWrongPage').onclick = () => {
+          showLevel4Form = false;
+          editingWrongId = null;
           navigateTo({
             level: 4,
             certId: nav.certId,
@@ -4098,9 +4118,10 @@
           });
         };
 
-        // Search & filter on Level 3 -> click problem to jump to Level 4 detail page
+        // Search & filter on Level 3 -> only shows matches when searching; click opens Level 4 detail page
         const searchInp = document.getElementById('wrongSearchInput');
         searchInp.oninput = () => {
+          captureWrongDraft();
           wrongFilterSearch = searchInp.value;
           const pos = searchInp.selectionStart;
           render();
@@ -4109,6 +4130,7 @@
         };
 
         document.getElementById('wrongCauseFilter').onchange = (e) => {
+          captureWrongDraft();
           wrongFilterCause = e.target.value;
           render();
         };
@@ -4193,6 +4215,7 @@
           document.getElementById('btnNewWrongFromDetail').onclick = () => {
             editingWrongId = null;
             draftWrongForm = null;
+            showLevel4Form = true;
             navigateTo({
               level: 4, certId: nav.certId, stageId: nav.stageId, subjectId: sub.id,
               wrongNoteId: null, wrongMode: 'list'
@@ -4280,79 +4303,101 @@
           return;
         }
 
-        // List + Form Mode on Level 4
-        const ocrInput = document.getElementById('ocrFileInput');
-        document.getElementById('btnOcrUpload').onclick = () => ocrInput.click();
-        ocrInput.onchange = (e) => {
-          const f = e.target.files[0];
-          if (f) handleOcrFile(f);
-          ocrInput.value = '';
-        };
-
-        const cancelEditBtn = document.getElementById('btnCancelWrongEdit');
-        if (cancelEditBtn) {
-          cancelEditBtn.onclick = () => {
+        // List + Optional Form Mode on Level 4
+        const openFormBtn = document.getElementById('btnOpenL4Form');
+        if (openFormBtn) {
+          openFormBtn.onclick = () => {
             editingWrongId = null;
             draftWrongForm = null;
-            ocrPreviewUrl = null;
-            ocrStatusMsg = '';
+            showLevel4Form = true;
             render();
           };
         }
 
-        document.getElementById('btnSaveWrong').onclick = () => {
-          const keyword = document.getElementById('wKeyword').value.trim();
-          if (!keyword) {
-            showToast('키워드/문제 내용을 입력하세요');
-            document.getElementById('wKeyword').focus();
-            return;
-          }
-          const payload = {
-            yearRound: document.getElementById('wYearRound').value.trim(),
-            questionNo: document.getElementById('wQuestionNo').value.trim(),
-            keyword,
-            myAnswer: document.getElementById('wMyAnswer').value.trim(),
-            correctAnswer: document.getElementById('wCorrectAnswer').value.trim(),
-            cause: document.getElementById('wCause').value,
-            revisionChecked: document.getElementById('wRevision').checked
-          };
-
-          if (!Array.isArray(sub.wrongNotes)) sub.wrongNotes = [];
-
-          let targetId = null;
-          if (editingWrongId) {
-            const idx = sub.wrongNotes.findIndex(w => w.id === editingWrongId);
-            if (idx >= 0) {
-              sub.wrongNotes[idx] = { ...sub.wrongNotes[idx], ...payload };
-              targetId = editingWrongId;
-            }
-            editingWrongId = null;
-            showToast('오답 수정됨');
-          } else {
-            const newId = uid('wn');
-            sub.wrongNotes.unshift({
-              id: newId,
-              ...payload,
-              repeatCount: 1,
-              createdAt: Date.now()
-            });
-            targetId = newId;
-            showToast('오답 등록됨');
-          }
+        const closeForm = () => {
+          editingWrongId = null;
+          showLevel4Form = false;
           draftWrongForm = null;
           ocrPreviewUrl = null;
           ocrStatusMsg = '';
           ocrStatusError = false;
-          saveData();
-          if (targetId) {
-            navigateTo({
-              level: 4, certId: nav.certId, stageId: nav.stageId, subjectId: sub.id,
-              wrongNoteId: targetId, wrongMode: 'detail'
-            }, { replace: true });
-          } else {
-            render();
-          }
+          render();
         };
+
+        const closeFormBtn = document.getElementById('btnCloseL4Form');
+        if (closeFormBtn) closeFormBtn.onclick = closeForm;
+
+        const cancelEditBtn = document.getElementById('btnCancelWrongEdit');
+        if (cancelEditBtn) cancelEditBtn.onclick = closeForm;
+
+        const ocrInput = document.getElementById('ocrFileInput');
+        const ocrBtn = document.getElementById('btnOcrUpload');
+        if (ocrInput && ocrBtn) {
+          ocrBtn.onclick = () => ocrInput.click();
+          ocrInput.onchange = (e) => {
+            const f = e.target.files[0];
+            if (f) handleOcrFile(f);
+            ocrInput.value = '';
+          };
+        }
+
+        const saveBtn = document.getElementById('btnSaveWrong');
+        if (saveBtn) {
+          saveBtn.onclick = () => {
+            const keyword = document.getElementById('wKeyword').value.trim();
+            if (!keyword) {
+              showToast('키워드/문제 내용을 입력하세요');
+              document.getElementById('wKeyword').focus();
+              return;
+            }
+            const payload = {
+              yearRound: document.getElementById('wYearRound').value.trim(),
+              questionNo: document.getElementById('wQuestionNo').value.trim(),
+              keyword,
+              myAnswer: document.getElementById('wMyAnswer').value.trim(),
+              correctAnswer: document.getElementById('wCorrectAnswer').value.trim(),
+              cause: document.getElementById('wCause').value,
+              revisionChecked: document.getElementById('wRevision').checked
+            };
+
+            if (!Array.isArray(sub.wrongNotes)) sub.wrongNotes = [];
+
+            let targetId = null;
+            if (editingWrongId) {
+              const idx = sub.wrongNotes.findIndex(w => w.id === editingWrongId);
+              if (idx >= 0) {
+                sub.wrongNotes[idx] = { ...sub.wrongNotes[idx], ...payload };
+                targetId = editingWrongId;
+              }
+              editingWrongId = null;
+              showToast('오답 수정됨');
+            } else {
+              const newId = uid('wn');
+              sub.wrongNotes.unshift({
+                id: newId,
+                ...payload,
+                repeatCount: 1,
+                createdAt: Date.now()
+              });
+              targetId = newId;
+              showToast('오답 등록됨');
+            }
+            showLevel4Form = false;
+            draftWrongForm = null;
+            ocrPreviewUrl = null;
+            ocrStatusMsg = '';
+            ocrStatusError = false;
+            saveData();
+            if (targetId) {
+              navigateTo({
+                level: 4, certId: nav.certId, stageId: nav.stageId, subjectId: sub.id,
+                wrongNoteId: targetId, wrongMode: 'detail'
+              }, { replace: true });
+            } else {
+              render();
+            }
+          };
+        }
 
         const searchInp = document.getElementById('wrongSearchInput');
         searchInp.oninput = () => {
@@ -4438,6 +4483,71 @@
         });
       }
 
+      /* ---------- PWA Install & Service Worker ---------- */
+      let deferredInstallPrompt = null;
+      const btnInstallApp = document.getElementById('btnInstallApp');
+
+      function isRunningStandalone() {
+        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      }
+
+      function updateInstallBtn() {
+        if (!btnInstallApp) return;
+        btnInstallApp.style.display = isRunningStandalone() ? 'none' : 'inline-flex';
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallBtn();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        updateInstallBtn();
+        showToast('앱 설치 완료');
+      });
+
+      if (btnInstallApp) {
+        btnInstallApp.onclick = async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice?.outcome === 'accepted') {
+              deferredInstallPrompt = null;
+              updateInstallBtn();
+            }
+            return;
+          }
+          const isFileProtocol = location.protocol === 'file:';
+          openModal(`
+            <div class="modal-header">
+              <h3 class="modal-title">모바일 크롬 앱 설치</h3>
+              <button class="btn btn-xs" id="mClose" type="button">✕</button>
+            </div>
+            <div class="modal-body" style="font-size:13px;color:var(--text-secondary);line-height:1.65;">
+              ${isFileProtocol
+                ? `<div>현재 로컬 파일(<code>file://</code>)로 열려 있습니다. GitHub Pages·Netlify·Vercel 등 <strong>HTTPS 주소</strong>에 폴더 파일(<code>index.html</code>, <code>manifest.webmanifest</code>, <code>sw.js</code>, <code>icon-*.png</code>)을 올린 뒤 크롬에서 열면 원터치 설치가 활성화됩니다.</div>`
+                : `<div><strong>Android Chrome</strong>: 우측 상단 메뉴(⋮) → <strong>앱 설치</strong> 또는 <strong>홈 화면에 추가</strong></div>
+                   <div><strong>iPhone Safari</strong>: 하단 공유 버튼 → <strong>홈 화면에 추가</strong></div>`
+              }
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-primary btn-pill" id="mOk" type="button">확인</button>
+            </div>
+          `, (box) => {
+            box.querySelector('#mClose').onclick = closeModal;
+            box.querySelector('#mOk').onclick = closeModal;
+          });
+        };
+      }
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
       /* ---------- Global Header Controls ---------- */
       document.getElementById('appLogo').onclick = () => {
         if (nav.level !== 1) navigateTo({ level: 1 });
@@ -4453,6 +4563,7 @@
 
       /* ---------- Init ---------- */
       applyTheme();
+      updateInstallBtn();
       try {
         history.replaceState({ level: 1, certId: null, stageId: null, subjectId: null, wrongNoteId: null, wrongMode: 'list', depth: 0 }, '', '#l1');
       } catch (e) {}
