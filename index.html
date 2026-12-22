@@ -1467,6 +1467,67 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    .account-pill {
+      max-width: 130px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: var(--primary-soft);
+      border-color: transparent;
+      color: var(--primary);
+    }
+    .account-pill:hover { filter: brightness(1.08); }
+
+    .account-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .account-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .account-item:hover {
+      border-color: var(--primary);
+      background: var(--bg-hover);
+    }
+
+    .account-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .account-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .account-name {
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .account-stats {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
     @media (max-width: 640px) {
       .cal-summary-strip { grid-template-columns: 1fr; }
       .cal-weekdays, .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
@@ -1474,7 +1535,10 @@
       .form-grid-3 { grid-template-columns: 1fr; }
       .wrong-answer-grid { grid-template-columns: 1fr; }
       .timer-display { font-size: 30px; }
-      .brand-title { font-size: 15px; }
+      .brand-title { font-size: 14.5px; }
+      .topbar-actions { gap: 5px; }
+      .topbar-actions .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+      .account-pill { max-width: 88px; }
     }
   </style>
 </head>
@@ -1486,6 +1550,7 @@
         <h1 class="brand-title" id="appLogo">기사자격증 스터디 플래너</h1>
       </div>
       <div class="topbar-actions">
+        <button class="btn btn-sm btn-pill account-pill" id="btnAccount" type="button" title="아이디 전환 및 생성">@기본</button>
         <button class="btn btn-sm btn-pill btn-mint" id="btnInstallApp" type="button">앱 설치</button>
         <button class="btn btn-sm btn-pill" id="btnBackup" type="button">백업/복원</button>
         <button class="btn btn-icon" id="btnTheme" type="button" aria-label="테마 전환" title="라이트/다크 전환">☀</button>
@@ -1505,7 +1570,9 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'cert_study_planner_v1';
+      const LEGACY_STORAGE_KEY = 'cert_study_planner_v1';
+      const ACCOUNTS_KEY = 'cert_study_planner_accounts_v1';
+      const USER_DATA_PREFIX = 'cert_study_planner_user_';
       const DEFAULT_YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
       const STAGE_COLORS = [
         { key: 'sky', label: '스카이' },
@@ -1758,28 +1825,296 @@
         };
       }
 
-      function loadData() {
+      function userStorageKey(userId) {
+        return `${USER_DATA_PREFIX}${userId}`;
+      }
+
+      function saveAccounts() {
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+      }
+
+      function loadAccounts() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(ACCOUNTS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.users) && parsed.users.length > 0) {
+              const validCurrent = parsed.users.some(u => u.id === parsed.currentUserId)
+                ? parsed.currentUserId
+                : parsed.users[0].id;
+              return { currentUserId: validCurrent, users: parsed.users };
+            }
+          }
+        } catch (e) {}
+
+        // Initial migration from single-profile legacy storage
+        const defaultUser = { id: 'default', name: '기본', createdAt: Date.now() };
+        const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacyRaw && !localStorage.getItem(userStorageKey('default'))) {
+          localStorage.setItem(userStorageKey('default'), legacyRaw);
+        }
+        const initAccounts = { currentUserId: defaultUser.id, users: [defaultUser] };
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(initAccounts));
+        return initAccounts;
+      }
+
+      let accounts = loadAccounts();
+
+      function getCurrentUser() {
+        return accounts.users.find(u => u.id === accounts.currentUserId) || accounts.users[0];
+      }
+
+      function loadUserData(userId) {
+        const key = userStorageKey(userId);
+        try {
+          const raw = localStorage.getItem(key);
           if (!raw) {
             const seed = createSeedData();
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+            localStorage.setItem(key, JSON.stringify(seed));
             return seed;
           }
           const migrated = migrateData(JSON.parse(raw));
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+          localStorage.setItem(key, JSON.stringify(migrated));
           return migrated;
         } catch (e) {
           const seed = createSeedData();
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+          localStorage.setItem(key, JSON.stringify(seed));
           return seed;
         }
       }
 
-      let data = loadData();
+      let data = loadUserData(accounts.currentUserId);
 
       function saveData() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        localStorage.setItem(userStorageKey(accounts.currentUserId), JSON.stringify(data));
+      }
+
+      function updateAccountUI() {
+        const btn = document.getElementById('btnAccount');
+        const cur = getCurrentUser();
+        if (btn && cur) {
+          btn.textContent = `@${cur.name}`;
+          btn.title = `현재 아이디: ${cur.name} (클릭하여 전환/생성)`;
+        }
+      }
+
+      function getUserQuickStats(userId) {
+        try {
+          const raw = userId === accounts.currentUserId
+            ? data
+            : JSON.parse(localStorage.getItem(userStorageKey(userId)) || 'null');
+          if (!raw || !Array.isArray(raw.certs)) return { certs: 0, minutes: 0, wrongs: 0 };
+          const minutes = (raw.sessions || []).reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+          let wrongs = 0;
+          raw.certs.forEach(c => {
+            const stages = Array.isArray(c.stages) ? c.stages : [];
+            stages.forEach(st => (st.subjects || []).forEach(sub => {
+              wrongs += (sub.wrongNotes || []).length;
+            }));
+          });
+          return { certs: raw.certs.length, minutes, wrongs };
+        } catch {
+          return { certs: 0, minutes: 0, wrongs: 0 };
+        }
+      }
+
+      function switchUser(userId) {
+        const target = accounts.users.find(u => u.id === userId);
+        if (!target) return;
+        Object.values(data.timers || {}).forEach(t => {
+          if (t && t.running && t.startedAt) {
+            t.accumulatedMs = (t.accumulatedMs || 0) + (Date.now() - t.startedAt);
+            t.running = false;
+            t.startedAt = null;
+          }
+        });
+        saveData();
+        accounts.currentUserId = target.id;
+        saveAccounts();
+        data = loadUserData(target.id);
+        wrongFilterSearch = '';
+        wrongFilterCause = 'ALL';
+        editingWrongId = null;
+        showLevel4Form = false;
+        draftWrongForm = null;
+        ocrPreviewUrl = null;
+        ocrStatusMsg = '';
+        ocrStatusError = false;
+        hideAnswerMode = false;
+        updateAccountUI();
+        applyTheme();
+        showToast(`@${target.name} 아이디로 전환됨`);
+        navigateTo({ level: 1 }, { replace: true });
+      }
+
+      function openAccountModal() {
+        const renderAccountBody = (box) => {
+          const curId = accounts.currentUserId;
+          box.innerHTML = `
+            <div class="modal-header">
+              <h3 class="modal-title">아이디 관리 · 전환</h3>
+              <button class="btn btn-xs" id="mClose" type="button">✕</button>
+            </div>
+            <div class="modal-body">
+              <div style="display:flex;gap:7px;">
+                <input type="text" class="input" id="fNewUserId" placeholder="새 아이디 입력 (예: 홍길동)" maxlength="24" />
+                <button class="btn btn-primary btn-sm" id="btnCreateUser" type="button">+ 생성</button>
+              </div>
+              <div class="account-list">
+                ${accounts.users.map(u => {
+                  const isActive = u.id === curId;
+                  const st = getUserQuickStats(u.id);
+                  return `
+                    <div class="account-item ${isActive ? 'active' : ''}" data-switch-user="${escHtml(u.id)}">
+                      <div class="account-meta">
+                        <div class="account-name">
+                          <span>@${escHtml(u.name)}</span>
+                          ${isActive ? '<span class="badge badge-primary">사용 중</span>' : ''}
+                        </div>
+                        <div class="account-stats">자격증 ${st.certs} · ${formatMinutes(st.minutes)} · 오답 ${st.wrongs}건</div>
+                      </div>
+                      <div style="display:flex;gap:5px;flex-shrink:0;">
+                        ${!isActive ? `<button class="btn btn-xs btn-primary" data-switch-btn="${escHtml(u.id)}" type="button">전환</button>` : ''}
+                        <button class="btn btn-xs btn-subtle" data-rename-user="${escHtml(u.id)}" type="button">수정</button>
+                        <button class="btn btn-xs btn-danger" data-del-user="${escHtml(u.id)}" type="button">삭제</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-pill" id="mDone" type="button">닫기</button>
+            </div>
+          `;
+
+          box.querySelector('#mClose').onclick = closeModal;
+          box.querySelector('#mDone').onclick = closeModal;
+
+          const newInp = box.querySelector('#fNewUserId');
+          const createNew = () => {
+            const name = newInp.value.trim();
+            if (!name) {
+              showToast('아이디를 입력하세요');
+              newInp.focus();
+              return;
+            }
+            if (accounts.users.some(u => u.name.toLowerCase() === name.toLowerCase())) {
+              showToast('이미 존재하는 아이디입니다');
+              newInp.focus();
+              return;
+            }
+            const newUser = { id: uid('usr'), name, createdAt: Date.now() };
+            accounts.users.push(newUser);
+            saveAccounts();
+            closeModal();
+            switchUser(newUser.id);
+          };
+
+          box.querySelector('#btnCreateUser').onclick = createNew;
+          newInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') createNew(); });
+
+          box.querySelectorAll('[data-switch-user]').forEach(el => {
+            el.onclick = (e) => {
+              if (e.target.closest('button')) return;
+              const uId = el.getAttribute('data-switch-user');
+              if (uId !== accounts.currentUserId) {
+                closeModal();
+                switchUser(uId);
+              }
+            };
+          });
+
+          box.querySelectorAll('[data-switch-btn]').forEach(btn => {
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              closeModal();
+              switchUser(btn.getAttribute('data-switch-btn'));
+            };
+          });
+
+          box.querySelectorAll('[data-rename-user]').forEach(btn => {
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              const uId = btn.getAttribute('data-rename-user');
+              const target = accounts.users.find(u => u.id === uId);
+              if (!target) return;
+              openModal(`
+                <div class="modal-header">
+                  <h3 class="modal-title">아이디 이름 수정</h3>
+                  <button class="btn btn-xs" id="mClose" type="button">✕</button>
+                </div>
+                <div class="modal-body">
+                  <div>
+                    <label class="field-label">아이디 *</label>
+                    <input type="text" class="input" id="fRenameUser" value="${escHtml(target.name)}" maxlength="24" />
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" id="mCancel" type="button">취소</button>
+                  <button class="btn btn-primary" id="mSave" type="button">저장</button>
+                </div>
+              `, (rbox) => {
+                const inp = rbox.querySelector('#fRenameUser');
+                inp.focus();
+                const submit = () => {
+                  const newName = inp.value.trim();
+                  if (!newName) return showToast('아이디를 입력하세요');
+                  if (accounts.users.some(u => u.id !== uId && u.name.toLowerCase() === newName.toLowerCase())) {
+                    return showToast('이미 존재하는 아이디입니다');
+                  }
+                  target.name = newName;
+                  saveAccounts();
+                  updateAccountUI();
+                  showToast('아이디 수정됨');
+                  openAccountModal();
+                };
+                inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') submit(); });
+                rbox.querySelector('#mClose').onclick = openAccountModal;
+                rbox.querySelector('#mCancel').onclick = openAccountModal;
+                rbox.querySelector('#mSave').onclick = submit;
+              });
+            };
+          });
+
+          box.querySelectorAll('[data-del-user]').forEach(btn => {
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              const uId = btn.getAttribute('data-del-user');
+              const target = accounts.users.find(u => u.id === uId);
+              if (!target) return;
+              openConfirmModal({
+                title: '아이디 삭제',
+                message: `'@${target.name}' 아이디와 해당 아이디의 모든 학습 기록을 영구 삭제하시겠습니까?`,
+                confirmText: '삭제',
+                danger: true,
+                onConfirm: () => {
+                  localStorage.removeItem(userStorageKey(uId));
+                  accounts.users = accounts.users.filter(u => u.id !== uId);
+                  if (!accounts.users.length) {
+                    const fresh = { id: uid('usr'), name: '기본', createdAt: Date.now() };
+                    accounts.users.push(fresh);
+                    accounts.currentUserId = fresh.id;
+                    saveAccounts();
+                    data = loadUserData(fresh.id);
+                  } else if (accounts.currentUserId === uId) {
+                    accounts.currentUserId = accounts.users[0].id;
+                    saveAccounts();
+                    data = loadUserData(accounts.currentUserId);
+                  } else {
+                    saveAccounts();
+                  }
+                  updateAccountUI();
+                  applyTheme();
+                  showToast('아이디 삭제됨');
+                  navigateTo({ level: 1 }, { replace: true });
+                }
+              });
+            };
+          });
+        };
+
+        openModal('', renderAccountBody);
       }
 
       /* ---------- UI / Navigation State ---------- */
@@ -2713,10 +3048,11 @@
 
       /* ---------- Modal: JSON Backup / Restore ---------- */
       function openBackupModal() {
+        const curUser = getCurrentUser();
         const jsonStr = JSON.stringify(data, null, 2);
         openModal(`
           <div class="modal-header">
-            <h3 class="modal-title">JSON 백업 / 복원</h3>
+            <h3 class="modal-title">JSON 백업 / 복원 (@${escHtml(curUser.name)})</h3>
             <button class="btn btn-xs" id="mClose" type="button">✕</button>
           </div>
           <div class="modal-body">
@@ -2747,7 +3083,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `study-planner-backup-${getLocalDateStr()}.json`;
+            a.download = `study-planner-${curUser.name}-${getLocalDateStr()}.json`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('백업 파일 다운로드됨');
@@ -2784,7 +3120,7 @@
             }
             openConfirmModal({
               title: '데이터 복원',
-              message: '현재 데이터를 백업 JSON으로 덮어씁니다. 계속하시겠습니까?',
+              message: `'@${curUser.name}' 아이디의 현재 데이터를 백업 JSON으로 덮어씁니다. 계속하시겠습니까?`,
               confirmText: '복원 적용',
               danger: true,
               onConfirm: () => {
@@ -4597,9 +4933,11 @@
         applyTheme();
       };
 
+      document.getElementById('btnAccount').onclick = openAccountModal;
       document.getElementById('btnBackup').onclick = openBackupModal;
 
       /* ---------- Init ---------- */
+      updateAccountUI();
       applyTheme();
       updateInstallBtn();
       try {
