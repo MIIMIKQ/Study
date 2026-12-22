@@ -1,1 +1,3203 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>기사자격증 스터디 플래너</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #eef2f8;
+      --bg-hover: #e5ebf5;
+      --border: #d8e0ee;
+      --border-strong: #c2cde0;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.12);
+      --written: #2563eb;
+      --written-soft: rgba(37, 99, 235, 0.12);
+      --practical: #059669;
+      --practical-soft: rgba(5, 150, 105, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.14);
+      --danger: #e11d48;
+      --danger-hover: #be123c;
+      --danger-soft: rgba(225, 29, 72, 0.12);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-xs: 8px;
+    }
+
+    html.dark {
+      --bg: #0b0f19;
+      --bg-elevated: #121826;
+      --bg-subtle: #1a2336;
+      --bg-hover: #222e46;
+      --border: #25324a;
+      --border-strong: #334463;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8b9bb4;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+      --written: #38bdf8;
+      --written-soft: rgba(56, 189, 248, 0.15);
+      --practical: #34d399;
+      --practical-soft: rgba(52, 211, 153, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --danger: #fb7185;
+      --danger-hover: #f43f5e;
+      --danger-soft: rgba(251, 113, 133, 0.15);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 14px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -14px 16px;
+      padding: 12px 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-xs);
+      font-weight: 600;
+      font-size: 13px;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--bg-hover); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn-written {
+      background: var(--written-soft);
+      border-color: transparent;
+      color: var(--written);
+    }
+    .btn-written:hover { filter: brightness(1.1); }
+
+    .btn-practical {
+      background: var(--practical-soft);
+      border-color: transparent;
+      color: var(--practical);
+    }
+    .btn-practical:hover { filter: brightness(1.1); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger);
+    }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .btn-danger-solid:hover { background: var(--danger-hover); }
+
+    .btn-subtle {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn-xs {
+      padding: 3px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 9px;
+      font-size: 15px;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section {
+      margin-bottom: 18px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-written { background: var(--written-soft); color: var(--written); }
+    .badge-practical { background: var(--practical-soft); color: var(--practical); }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
+
+    /* Top D-Day Banner (Level 1) */
+    .dday-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dday-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dday-cert-select {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      max-width: 100%;
+    }
+
+    .dday-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .dday-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dday-box.written { border-left: 4px solid var(--written); }
+    .dday-box.practical { border-left: 4px solid var(--practical); }
+
+    .dday-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .dday-date {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .dday-value {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .dday-box.written .dday-value { color: var(--written); }
+    .dday-box.practical .dday-value { color: var(--practical); }
+
+    /* Cert Cards */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .cert-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.12s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cert-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .cert-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cert-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .cert-card-dates {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .cert-mini-dday {
+      background: var(--bg-subtle);
+      border-radius: 9px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+    }
+
+    .cert-mini-dday-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .cert-mini-dday-val {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .cert-mini-dday-date {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .cert-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cal-month {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-weekdays {
+      margin-bottom: 6px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+    .cal-weekday.sun { color: var(--danger); }
+    .cal-weekday.sat { color: var(--written); }
+
+    .cal-cell {
+      min-height: 68px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      overflow: hidden;
+    }
+
+    .cal-cell:hover { border-color: var(--primary); }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-cell.today { border-color: var(--written); }
+    .cal-cell.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .cal-cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .cal-cell-day.sun { color: var(--danger); }
+    .cal-cell-day.sat { color: var(--written); }
+
+    .cal-cell-icons {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+    }
+
+    .cal-check-dot {
+      color: var(--practical);
+      font-weight: 800;
+    }
+
+    .cal-memo-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--amber);
+      display: inline-block;
+    }
+
+    .cal-cell-time {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-top: auto;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cal-cell-count {
+      font-size: 9px;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+
+    /* Daily Check Box */
+    .daily-panel {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .daily-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .daily-date-title {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .daily-check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--practical);
+      cursor: pointer;
+    }
+
+    /* Inputs */
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      padding: 8px 11px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .daily-memo-input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    /* Breadcrumb / Nav bar */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Level 2 Stage Cards */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .stage-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage-card.written { border-top: 3px solid var(--written); }
+    .stage-card.practical { border-top: 3px solid var(--practical); }
+
+    .stage-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stage-name {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .stage-dday-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .subject-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .subject-item:hover {
+      border-color: var(--primary);
+      background: var(--bg-hover);
+    }
+
+    .subject-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .subject-item-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .subject-item-go {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .subject-metrics {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.2s;
+    }
+
+    /* Level 3 Subject Tabs */
+    .tab-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover { border-color: var(--primary); color: var(--text); }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Memorization & Matrix */
+    .memo-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .memo-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .memo-pct {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      min-width: 58px;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .quick-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .matrix-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    .matrix-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+    }
+
+    .matrix-table th, .matrix-table td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .matrix-table th:last-child, .matrix-table td:last-child { border-right: none; }
+    .matrix-table tr:last-child td { border-bottom: none; }
+
+    .matrix-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .matrix-year {
+      position: sticky;
+      left: 0;
+      background: var(--bg-subtle);
+      font-weight: 800;
+      z-index: 2;
+      min-width: 60px;
+    }
+
+    .matrix-cell-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .matrix-cb {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--practical);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .matrix-score {
+      width: 46px;
+      padding: 3px 4px;
+      text-align: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .matrix-score:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .matrix-cell-done {
+      background: var(--practical-soft);
+    }
+
+    /* Timer & Sessions */
+    .timer-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .timer-display.running {
+      color: var(--practical);
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .session-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .session-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .session-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .session-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .session-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Wrong Notes & OCR */
+    .wrong-form {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .ocr-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ocr-status {
+      font-size: 12px;
+      color: var(--written);
+      font-weight: 600;
+    }
+    .ocr-status.error { color: var(--amber); }
+
+    .ocr-preview {
+      max-height: 110px;
+      max-width: 180px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .filter-bar .input { flex: 1; min-width: 160px; }
+    .filter-bar .select { width: auto; min-width: 125px; }
+
+    .wrong-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wrong-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wrong-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wrong-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .wrong-keyword {
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .wrong-answers {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg);
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+
+    .repeat-btn {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+    .repeat-btn.r2 { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+    .repeat-btn.r3 { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .dday-grid { grid-template-columns: 1fr; }
+      .form-grid-3 { grid-template-columns: 1fr; }
+      .cal-cell { min-height: 58px; padding: 3px; }
+      .timer-display { font-size: 30px; }
+      .brand-title { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1 class="brand-title" id="appLogo">기사자격증 스터디 플래너</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="btnBackup" type="button">백업/복원</button>
+        <button class="btn btn-icon" id="btnTheme" type="button" aria-label="테마 전환" title="라이트/다크 전환">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell" id="appRoot"></main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'cert_study_planner_v1';
+      const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
+      const WRONG_CAUSES = ['개념혼동', '계산실수', '법규개정', '단위착각', '시간부족'];
+
+      /* ---------- Utilities ---------- */
+      function uid(prefix = 'id') {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function escHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getLocalDateStr(dateObj = new Date()) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseLocalDate(str) {
+        if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function calcDDay(dateStr) {
+        const target = parseLocalDate(dateStr);
+        if (!target) return { text: '미설정', diff: null };
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diff = Math.round((target - today) / 86400000);
+        if (diff > 0) return { text: `D-${diff}`, diff };
+        if (diff === 0) return { text: 'D-Day', diff: 0 };
+        return { text: `D+${Math.abs(diff)}`, diff };
+      }
+
+      function formatMinutes(totalMin) {
+        const m = Math.max(0, Math.round(Number(totalMin) || 0));
+        const h = Math.floor(m / 60);
+        const rem = m % 60;
+        if (h === 0) return `${rem}분`;
+        if (rem === 0) return `${h}시간`;
+        return `${h}시간 ${rem}분`;
+      }
+
+      function formatMinutesCompact(totalMin) {
+        const m = Math.max(0, Math.round(Number(totalMin) || 0));
+        if (m === 0) return '';
+        const h = Math.floor(m / 60);
+        const rem = m % 60;
+        if (h === 0) return `${rem}m`;
+        if (rem === 0) return `${h}h`;
+        return `${h}h ${rem}m`;
+      }
+
+      function formatHHMMSS(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        return [h, m, s].map(n => String(n).padStart(2, '0')).join(':');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      /* ---------- Seed & State ---------- */
+      function createSubject(name) {
+        return {
+          id: uid('sub'),
+          name: name.trim(),
+          memorization: 0,
+          syncMemoWithMatrix: true,
+          rounds: [1, 2, 3, 4],
+          matrix: {},
+          wrongNotes: []
+        };
+      }
+
+      function createSeedData() {
+        const now = new Date();
+        const nextYear = now.getMonth() >= 10 ? now.getFullYear() + 1 : now.getFullYear();
+        const certId = 'cert_fire_elec';
+        return {
+          version: 1,
+          theme: 'dark',
+          activeCertId: certId,
+          certs: [
+            {
+              id: certId,
+              name: '소방설비기사(전기분야)',
+              examDate1: `${nextYear}-03-07`,
+              examDate2: `${nextYear}-04-24`,
+              stages: {
+                written: {
+                  subjects: [
+                    createSubject('소방원론'),
+                    createSubject('소방전기일반'),
+                    createSubject('소방관계법규'),
+                    createSubject('소방전기시설의 구조 및 원리')
+                  ]
+                },
+                practical: {
+                  subjects: [
+                    createSubject('소방전기시설 설계 및 시공실무')
+                  ]
+                }
+              }
+            }
+          ],
+          sessions: [],
+          dailyChecks: {},
+          timers: {}
+        };
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const seed = createSeedData();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+            return seed;
+          }
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.certs)) {
+            throw new Error('Invalid state');
+          }
+          if (!Array.isArray(parsed.sessions)) parsed.sessions = [];
+          if (!parsed.dailyChecks || typeof parsed.dailyChecks !== 'object') parsed.dailyChecks = {};
+          if (!parsed.timers || typeof parsed.timers !== 'object') parsed.timers = {};
+          if (!parsed.theme) parsed.theme = 'dark';
+          if (!parsed.activeCertId && parsed.certs.length > 0) parsed.activeCertId = parsed.certs[0].id;
+          return parsed;
+        } catch (e) {
+          const seed = createSeedData();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+          return seed;
+        }
+      }
+
+      let data = loadData();
+
+      function saveData() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }
+
+      /* ---------- UI / Navigation State ---------- */
+      const todayObj = new Date();
+      let nav = { level: 1, certId: null, stage: null, subjectId: null, depth: 0 };
+      let calYear = todayObj.getFullYear();
+      let calMonth = todayObj.getMonth(); // 0..11
+      let selectedDate = getLocalDateStr(todayObj);
+
+      // Transient Level 3 UI states
+      let wrongFilterSearch = '';
+      let wrongFilterCause = 'ALL';
+      let editingWrongId = null;
+      let ocrPreviewUrl = null;
+      let ocrStatusMsg = '';
+      let ocrStatusError = false;
+      let draftWrongForm = null;
+
+      function applyTheme() {
+        const isDark = data.theme !== 'light';
+        document.documentElement.classList.toggle('dark', isDark);
+        const btn = document.getElementById('btnTheme');
+        btn.textContent = isDark ? '☀️' : '🌙';
+        btn.title = isDark ? '라이트 모드' : '다크 모드';
+      }
+
+      /* ---------- Data Lookups ---------- */
+      function getCert(certId) {
+        return data.certs.find(c => c.id === certId) || null;
+      }
+
+      function getSubjects(cert, stage) {
+        if (!cert || !cert.stages || !cert.stages[stage]) return [];
+        return cert.stages[stage].subjects;
+      }
+
+      function getSubject(certId, stage, subjectId) {
+        const cert = getCert(certId);
+        return getSubjects(cert, stage).find(s => s.id === subjectId) || null;
+      }
+
+      function getSubjectSessions(certId, stage, subjectId) {
+        return data.sessions
+          .filter(s => s.certId === certId && s.stage === stage && s.subjectId === subjectId)
+          .sort((a, b) => (b.date.localeCompare(a.date)) || ((b.createdAt || 0) - (a.createdAt || 0)));
+      }
+
+      function getSubjectTotalMinutes(certId, stage, subjectId) {
+        return data.sessions
+          .filter(s => s.certId === certId && s.stage === stage && s.subjectId === subjectId)
+          .reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
+      }
+
+      function getDateSessions(dateStr) {
+        return data.sessions
+          .filter(s => s.date === dateStr)
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+
+      function getStageLabel(stage) {
+        return stage === 'written' ? '1차(필기)' : '2차(실기)';
+      }
+
+      /* ---------- Navigation & History API ---------- */
+      function sanitizeNav(state) {
+        const depth = typeof state?.depth === 'number' ? state.depth : 0;
+        if (!state || state.level === 1) return { level: 1, certId: null, stage: null, subjectId: null, depth };
+        const cert = getCert(state.certId);
+        if (!cert) return { level: 1, certId: null, stage: null, subjectId: null, depth };
+        if (state.level === 2) return { level: 2, certId: cert.id, stage: null, subjectId: null, depth };
+        const stage = state.stage === 'practical' ? 'practical' : 'written';
+        const subs = getSubjects(cert, stage);
+        const sub = subs.find(s => s.id === state.subjectId) || subs[0];
+        if (!sub) return { level: 2, certId: cert.id, stage: null, subjectId: null, depth };
+        return { level: 3, certId: cert.id, stage, subjectId: sub.id, depth };
+      }
+
+      function navHash(st) {
+        if (st.level === 1) return '#l1';
+        if (st.level === 2) return `#l2/${encodeURIComponent(st.certId)}`;
+        return `#l3/${encodeURIComponent(st.certId)}/${st.stage}/${encodeURIComponent(st.subjectId)}`;
+      }
+
+      function navigateTo(nextState, { replace = false } = {}) {
+        const nextDepth = replace ? (nav.depth || 0) : ((nav.depth || 0) + 1);
+        const clean = sanitizeNav({ ...nextState, depth: nextDepth });
+        const changedSubject = clean.subjectId !== nav.subjectId || clean.level !== nav.level;
+        nav = clean;
+        if (changedSubject) {
+          editingWrongId = null;
+          draftWrongForm = null;
+          ocrPreviewUrl = null;
+          ocrStatusMsg = '';
+          ocrStatusError = false;
+          wrongFilterSearch = '';
+          wrongFilterCause = 'ALL';
+        }
+        try {
+          if (replace) {
+            history.replaceState(clean, '', navHash(clean));
+          } else {
+            history.pushState(clean, '', navHash(clean));
+          }
+        } catch (e) {
+          // Ignore pushState restrictions if any
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function goBackStep() {
+        if ((nav.depth || 0) > 0) {
+          history.back();
+        } else if (nav.level === 3) {
+          navigateTo({ level: 2, certId: nav.certId }, { replace: true });
+        } else if (nav.level === 2) {
+          navigateTo({ level: 1 }, { replace: true });
+        }
+      }
+
+      window.addEventListener('popstate', (e) => {
+        nav = sanitizeNav(e.state);
+        editingWrongId = null;
+        draftWrongForm = null;
+        ocrPreviewUrl = null;
+        ocrStatusMsg = '';
+        ocrStatusError = false;
+        render();
+      });
+
+      /* ---------- Timer Engine ---------- */
+      function getTimerObj(subjectId) {
+        if (!data.timers[subjectId]) {
+          data.timers[subjectId] = { running: false, startedAt: null, accumulatedMs: 0 };
+        }
+        return data.timers[subjectId];
+      }
+
+      function getTimerElapsedMs(subjectId) {
+        const t = getTimerObj(subjectId);
+        if (t.running && t.startedAt) {
+          return (t.accumulatedMs || 0) + (Date.now() - t.startedAt);
+        }
+        return t.accumulatedMs || 0;
+      }
+
+      function startTimer(subjectId) {
+        // Pause any other running timers
+        Object.keys(data.timers).forEach(k => {
+          const ot = data.timers[k];
+          if (k !== subjectId && ot && ot.running) {
+            ot.accumulatedMs = (ot.accumulatedMs || 0) + (Date.now() - ot.startedAt);
+            ot.running = false;
+            ot.startedAt = null;
+          }
+        });
+        const t = getTimerObj(subjectId);
+        if (!t.running) {
+          t.running = true;
+          t.startedAt = Date.now();
+          saveData();
+          updateTimerDOM();
+        }
+      }
+
+      function pauseTimer(subjectId) {
+        const t = getTimerObj(subjectId);
+        if (t.running) {
+          t.accumulatedMs = (t.accumulatedMs || 0) + (Date.now() - t.startedAt);
+          t.running = false;
+          t.startedAt = null;
+          saveData();
+          updateTimerDOM();
+        }
+      }
+
+      function finishTimer(certId, stage, subjectId) {
+        const elapsedMs = getTimerElapsedMs(subjectId);
+        if (elapsedMs < 1000) {
+          showToast('측정 시간이 없습니다');
+          return;
+        }
+        const minutes = Math.max(1, Math.round(elapsedMs / 60000));
+        data.sessions.push({
+          id: uid('ses'),
+          date: getLocalDateStr(),
+          certId,
+          stage,
+          subjectId,
+          minutes,
+          source: 'timer',
+          note: '',
+          createdAt: Date.now()
+        });
+        data.timers[subjectId] = { running: false, startedAt: null, accumulatedMs: 0 };
+        saveData();
+        showToast(`${formatMinutes(minutes)} 저장됨`);
+        render();
+      }
+
+      function updateTimerDOM() {
+        if (nav.level !== 3 || !nav.subjectId) return;
+        const el = document.getElementById('liveTimerDisplay');
+        if (!el) return;
+        const t = getTimerObj(nav.subjectId);
+        el.textContent = formatHHMMSS(getTimerElapsedMs(nav.subjectId));
+        el.classList.toggle('running', !!t.running);
+        const startBtn = document.getElementById('btnTimerStart');
+        const pauseBtn = document.getElementById('btnTimerPause');
+        if (startBtn) startBtn.disabled = !!t.running;
+        if (pauseBtn) pauseBtn.disabled = !t.running;
+      }
+
+      setInterval(updateTimerDOM, 250);
+
+      /* ---------- Modals ---------- */
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalBox = document.getElementById('modalBox');
+
+      function openModal(html, onReady) {
+        modalBox.innerHTML = html;
+        modalBackdrop.classList.add('open');
+        if (onReady) onReady(modalBox);
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+        modalBox.innerHTML = '';
+      }
+
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
+      });
+
+      function openConfirmModal({ title, message, confirmText = '확인', danger = true, onConfirm }) {
+        openModal(`
+          <div class="modal-header">
+            <h3 class="modal-title">${escHtml(title)}</h3>
+            <button class="btn btn-xs" id="mClose" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <div style="color:var(--text-secondary);font-size:13.5px;">${escHtml(message)}</div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn" id="mCancel" type="button">취소</button>
+            <button class="btn ${danger ? 'btn-danger-solid' : 'btn-primary'}" id="mConfirm" type="button">${escHtml(confirmText)}</button>
+          </div>
+        `, (box) => {
+          box.querySelector('#mClose').onclick = closeModal;
+          box.querySelector('#mCancel').onclick = closeModal;
+          box.querySelector('#mConfirm').onclick = () => {
+            closeModal();
+            onConfirm();
+          };
+        });
+      }
+
+      /* ---------- Modal: Edit Exam Dates ---------- */
+      function openEditDatesModal(certId) {
+        const cert = getCert(certId);
+        if (!cert) return;
+        openModal(`
+          <div class="modal-header">
+            <h3 class="modal-title">시험날짜 수정 — ${escHtml(cert.name)}</h3>
+            <button class="btn btn-xs" id="mClose" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <div>
+              <label class="field-label">1차(필기) 시험일</label>
+              <input type="date" class="input" id="fDate1" value="${escHtml(cert.examDate1 || '')}" />
+            </div>
+            <div>
+              <label class="field-label">2차(실기) 시험일</label>
+              <input type="date" class="input" id="fDate2" value="${escHtml(cert.examDate2 || '')}" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn" id="mCancel" type="button">취소</button>
+            <button class="btn btn-primary" id="mSave" type="button">저장</button>
+          </div>
+        `, (box) => {
+          box.querySelector('#mClose').onclick = closeModal;
+          box.querySelector('#mCancel').onclick = closeModal;
+          box.querySelector('#mSave').onclick = () => {
+            cert.examDate1 = box.querySelector('#fDate1').value;
+            cert.examDate2 = box.querySelector('#fDate2').value;
+            saveData();
+            closeModal();
+            showToast('시험날짜 저장됨');
+            render();
+          };
+        });
+      }
+
+      /* ---------- Modal: Add Cert ---------- */
+      function openAddCertModal() {
+        openModal(`
+          <div class="modal-header">
+            <h3 class="modal-title">새 기사 자격증 추가</h3>
+            <button class="btn btn-xs" id="mClose" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <div>
+              <label class="field-label">자격증명 *</label>
+              <input type="text" class="input" id="fCertName" placeholder="예: 전기기사" />
+            </div>
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label">1차(필기) 시험일</label>
+                <input type="date" class="input" id="fDate1" />
+              </div>
+              <div>
+                <label class="field-label">2차(실기) 시험일</label>
+                <input type="date" class="input" id="fDate2" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label">1차(필기) 과목 (쉼표 또는 줄바꿈 구분)</label>
+              <textarea class="textarea" id="fSub1" placeholder="전기자기학, 전력공학, 전기기기, 회로이론 및 제어공학, 전기설비기술기준"></textarea>
+            </div>
+            <div>
+              <label class="field-label">2차(실기) 과목 (쉼표 또는 줄바꿈 구분)</label>
+              <textarea class="textarea" id="fSub2" placeholder="전기설비설계 및 관리"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn" id="mCancel" type="button">취소</button>
+            <button class="btn btn-primary" id="mSave" type="button">추가</button>
+          </div>
+        `, (box) => {
+          box.querySelector('#mClose').onclick = closeModal;
+          box.querySelector('#mCancel').onclick = closeModal;
+          box.querySelector('#mSave').onclick = () => {
+            const name = box.querySelector('#fCertName').value.trim();
+            if (!name) {
+              showToast('자격증명을 입력하세요');
+              box.querySelector('#fCertName').focus();
+              return;
+            }
+            const parseList = (val) => val.split(/[,\n]+/).map(s => s.trim()).filter(Boolean);
+            const sub1Names = parseList(box.querySelector('#fSub1').value);
+            const sub2Names = parseList(box.querySelector('#fSub2').value);
+            const newCert = {
+              id: uid('cert'),
+              name,
+              examDate1: box.querySelector('#fDate1').value,
+              examDate2: box.querySelector('#fDate2').value,
+              stages: {
+                written: {
+                  subjects: (sub1Names.length ? sub1Names : ['1차 기본과목']).map(createSubject)
+                },
+                practical: {
+                  subjects: (sub2Names.length ? sub2Names : ['2차 실무']).map(createSubject)
+                }
+              }
+            };
+            data.certs.push(newCert);
+            if (!data.activeCertId) data.activeCertId = newCert.id;
+            saveData();
+            closeModal();
+            showToast('자격증 추가됨');
+            render();
+          };
+        });
+      }
+
+      /* ---------- Modal: Add Subject ---------- */
+      function openAddSubjectModal(certId, stage, autoSelect = false) {
+        const cert = getCert(certId);
+        if (!cert) return;
+        openModal(`
+          <div class="modal-header">
+            <h3 class="modal-title">${getStageLabel(stage)} 과목 추가</h3>
+            <button class="btn btn-xs" id="mClose" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <div>
+              <label class="field-label">과목명 *</label>
+              <input type="text" class="input" id="fSubName" placeholder="과목명 입력" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn" id="mCancel" type="button">취소</button>
+            <button class="btn btn-primary" id="mSave" type="button">추가</button>
+          </div>
+        `, (box) => {
+          const inp = box.querySelector('#fSubName');
+          inp.focus();
+          const submit = () => {
+            const name = inp.value.trim();
+            if (!name) {
+              showToast('과목명을 입력하세요');
+              return;
+            }
+            const sub = createSubject(name);
+            cert.stages[stage].subjects.push(sub);
+            saveData();
+            closeModal();
+            showToast('과목 추가됨');
+            if (autoSelect && nav.level === 3) {
+              navigateTo({ level: 3, certId, stage, subjectId: sub.id }, { replace: true });
+            } else {
+              render();
+            }
+          };
+          inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+          box.querySelector('#mClose').onclick = closeModal;
+          box.querySelector('#mCancel').onclick = closeModal;
+          box.querySelector('#mSave').onclick = submit;
+        });
+      }
+
+      /* ---------- Modal: Add / Edit Session ---------- */
+      function openSessionModal({ mode = 'add', session = null, fixedTarget = null, defaultDate = null }) {
+        const isEdit = mode === 'edit' && session;
+        const initDate = isEdit ? session.date : (defaultDate || getLocalDateStr());
+        const initMinutes = isEdit ? session.minutes : 30;
+        const initNote = isEdit ? (session.note || '') : '';
+
+        let selCertId = fixedTarget ? fixedTarget.certId : (isEdit ? session.certId : (data.activeCertId || data.certs[0]?.id || ''));
+        let selStage = fixedTarget ? fixedTarget.stage : (isEdit ? session.stage : 'written');
+        let selSubId = fixedTarget ? fixedTarget.subjectId : (isEdit ? session.subjectId : '');
+
+        if (!data.certs.length) {
+          showToast('자격증을 먼저 추가하세요');
+          return;
+        }
+
+        const buildTargetSelectors = () => {
+          if (fixedTarget) return '';
+          return `
+            <div>
+              <label class="field-label">자격증</label>
+              <select class="select" id="fSesCert">
+                ${data.certs.map(c => `<option value="${escHtml(c.id)}" ${c.id === selCertId ? 'selected' : ''}>${escHtml(c.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label">구분</label>
+                <select class="select" id="fSesStage">
+                  <option value="written" ${selStage === 'written' ? 'selected' : ''}>1차(필기)</option>
+                  <option value="practical" ${selStage === 'practical' ? 'selected' : ''}>2차(실기)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">과목</label>
+                <select class="select" id="fSesSub"></select>
+              </div>
+            </div>
+          `;
+        };
+
+        openModal(`
+          <div class="modal-header">
+            <h3 class="modal-title">${isEdit ? '공부 세션 수정' : '공부 시간 추가'}</h3>
+            <button class="btn btn-xs" id="mClose" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            ${buildTargetSelectors()}
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label">날짜</label>
+                <input type="date" class="input" id="fSesDate" value="${escHtml(initDate)}" />
+              </div>
+              <div>
+                <label class="field-label">공부시간 (분) *</label>
+                <input type="number" class="input" id="fSesMin" min="1" max="1440" value="${escHtml(initMinutes)}" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label">메모</label>
+              <input type="text" class="input" id="fSesNote" value="${escHtml(initNote)}" placeholder="선택 입력" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn" id="mCancel" type="button">취소</button>
+            <button class="btn btn-primary" id="mSave" type="button">저장</button>
+          </div>
+        `, (box) => {
+          const syncSubjects = () => {
+            if (fixedTarget) return;
+            const cId = box.querySelector('#fSesCert').value;
+            const st = box.querySelector('#fSesStage').value;
+            const cert = getCert(cId);
+            const subs = getSubjects(cert, st);
+            const subSel = box.querySelector('#fSesSub');
+            subSel.innerHTML = subs.map(s => `<option value="${escHtml(s.id)}">${escHtml(s.name)}</option>`).join('');
+            if (subs.some(s => s.id === selSubId)) {
+              subSel.value = selSubId;
+            } else if (subs[0]) {
+              subSel.value = subs[0].id;
+            }
+          };
+
+          if (!fixedTarget) {
+            syncSubjects();
+            box.querySelector('#fSesCert').onchange = syncSubjects;
+            box.querySelector('#fSesStage').onchange = syncSubjects;
+          }
+
+          box.querySelector('#mClose').onclick = closeModal;
+          box.querySelector('#mCancel').onclick = closeModal;
+          box.querySelector('#mSave').onclick = () => {
+            const date = box.querySelector('#fSesDate').value || getLocalDateStr();
+            const minutes = parseInt(box.querySelector('#fSesMin').value, 10);
+            const note = box.querySelector('#fSesNote').value.trim();
+            if (!minutes || minutes <= 0) {
+              showToast('1분 이상 입력하세요');
+              return;
+            }
+            const cId = fixedTarget ? fixedTarget.certId : box.querySelector('#fSesCert').value;
+            const st = fixedTarget ? fixedTarget.stage : box.querySelector('#fSesStage').value;
+            const subId = fixedTarget ? fixedTarget.subjectId : box.querySelector('#fSesSub').value;
+            if (!subId) {
+              showToast('과목을 선택하세요');
+              return;
+            }
+
+            if (isEdit) {
+              session.date = date;
+              session.minutes = minutes;
+              session.note = note;
+              session.certId = cId;
+              session.stage = st;
+              session.subjectId = subId;
+            } else {
+              data.sessions.push({
+                id: uid('ses'),
+                date,
+                certId: cId,
+                stage: st,
+                subjectId: subId,
+                minutes,
+                source: 'manual',
+                note,
+                createdAt: Date.now()
+              });
+            }
+            saveData();
+            closeModal();
+            showToast(isEdit ? '세션 수정됨' : '시간 추가됨');
+            render();
+          };
+        });
+      }
+
+      function confirmDeleteSession(sessionId) {
+        const ses = data.sessions.find(s => s.id === sessionId);
+        if (!ses) return;
+        openConfirmModal({
+          title: '공부 세션 삭제',
+          message: `${ses.date} (${formatMinutes(ses.minutes)}) 세션을 삭제하시겠습니까?`,
+          confirmText: '삭제',
+          danger: true,
+          onConfirm: () => {
+            data.sessions = data.sessions.filter(s => s.id !== sessionId);
+            saveData();
+            showToast('세션 삭제됨');
+            render();
+          }
+        });
+      }
+
+      /* ---------- Modal: JSON Backup / Restore ---------- */
+      function openBackupModal() {
+        const jsonStr = JSON.stringify(data, null, 2);
+        openModal(`
+          <div class="modal-header">
+            <h3 class="modal-title">JSON 백업 / 복원</h3>
+            <button class="btn btn-xs" id="mClose" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="btnJsonDownload" type="button">JSON 파일 다운로드</button>
+              <button class="btn btn-sm" id="btnJsonCopy" type="button">JSON 복사</button>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                JSON 파일 불러오기
+                <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+              </label>
+            </div>
+            <div>
+              <label class="field-label">JSON 데이터</label>
+              <textarea class="textarea" id="jsonTextArea" style="min-height:180px;font-family:monospace;font-size:11px;">${escHtml(jsonStr)}</textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn" id="mCancel" type="button">닫기</button>
+            <button class="btn btn-danger-solid" id="btnJsonRestore" type="button">복원</button>
+          </div>
+        `, (box) => {
+          const ta = box.querySelector('#jsonTextArea');
+          box.querySelector('#mClose').onclick = closeModal;
+          box.querySelector('#mCancel').onclick = closeModal;
+
+          box.querySelector('#btnJsonDownload').onclick = () => {
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `study-planner-backup-${getLocalDateStr()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('백업 파일 다운로드됨');
+          };
+
+          box.querySelector('#btnJsonCopy').onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(ta.value);
+              showToast('클립보드 복사됨');
+            } catch {
+              ta.select();
+              document.execCommand('copy');
+              showToast('클립보드 복사됨');
+            }
+          };
+
+          box.querySelector('#jsonFileInput').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              ta.value = String(reader.result || '');
+              showToast('파일 로드됨 — 복원을 눌러 적용');
+            };
+            reader.readAsText(file);
+          };
+
+          box.querySelector('#btnJsonRestore').onclick = () => {
+            let parsed;
+            try {
+              parsed = JSON.parse(ta.value);
+              if (!parsed || !Array.isArray(parsed.certs)) throw new Error('Invalid format');
+            } catch {
+              showToast('올바른 JSON 형식이 아닙니다');
+              return;
+            }
+            openConfirmModal({
+              title: '데이터 복원',
+              message: '현재 데이터를 백업 JSON으로 덮어씁니다. 계속하시겠습니까?',
+              confirmText: '복원 적용',
+              danger: true,
+              onConfirm: () => {
+                data = {
+                  version: 1,
+                  theme: parsed.theme || data.theme || 'dark',
+                  activeCertId: parsed.activeCertId || parsed.certs[0]?.id || null,
+                  certs: parsed.certs,
+                  sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+                  dailyChecks: parsed.dailyChecks && typeof parsed.dailyChecks === 'object' ? parsed.dailyChecks : {},
+                  timers: parsed.timers && typeof parsed.timers === 'object' ? parsed.timers : {}
+                };
+                saveData();
+                applyTheme();
+                showToast('복원 완료');
+                navigateTo({ level: 1 }, { replace: true });
+              }
+            });
+          };
+        });
+      }
+
+      /* ---------- OCR (Tesseract.js kor+eng) ---------- */
+      let tesseractLoadPromise = null;
+      function loadTesseract() {
+        if (window.Tesseract) return Promise.resolve(window.Tesseract);
+        if (tesseractLoadPromise) return tesseractLoadPromise;
+        tesseractLoadPromise = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+          script.async = true;
+          const timer = setTimeout(() => {
+            tesseractLoadPromise = null;
+            reject(new Error('timeout'));
+          }, 12000);
+          script.onload = () => {
+            clearTimeout(timer);
+            if (window.Tesseract) resolve(window.Tesseract);
+            else {
+              tesseractLoadPromise = null;
+              reject(new Error('unavailable'));
+            }
+          };
+          script.onerror = () => {
+            clearTimeout(timer);
+            tesseractLoadPromise = null;
+            reject(new Error('network'));
+          };
+          document.head.appendChild(script);
+        });
+        return tesseractLoadPromise;
+      }
+
+      async function handleOcrFile(file) {
+        if (!file) return;
+        captureWrongDraft();
+        if (ocrPreviewUrl) URL.revokeObjectURL(ocrPreviewUrl);
+        ocrPreviewUrl = URL.createObjectURL(file);
+        ocrStatusError = false;
+        ocrStatusMsg = 'OCR 엔진 로딩 중...';
+        updateOcrUI();
+
+        try {
+          const Tesseract = await loadTesseract();
+          ocrStatusMsg = '텍스트 추출 중... 0%';
+          updateOcrUI();
+          const result = await Tesseract.recognize(file, 'kor+eng', {
+            logger: (m) => {
+              if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+                ocrStatusMsg = `텍스트 추출 중... ${Math.round(m.progress * 100)}%`;
+                updateOcrUI();
+              }
+            }
+          });
+          const text = (result?.data?.text || '')
+            .replace(/\r\n/g, '\n')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+
+          if (!text) {
+            ocrStatusError = true;
+            ocrStatusMsg = '추출된 텍스트 없음 — 직접 입력해 주세요';
+          } else {
+            const kwEl = document.getElementById('wKeyword');
+            if (kwEl) {
+              kwEl.value = kwEl.value.trim() ? `${kwEl.value.trim()}\n${text}` : text;
+            }
+            captureWrongDraft();
+            ocrStatusError = false;
+            ocrStatusMsg = '키워드 추출 완료';
+          }
+        } catch (err) {
+          ocrStatusError = true;
+          ocrStatusMsg = '오프라인/OCR 실패 — 키워드를 직접 입력해 주세요';
+        }
+        updateOcrUI();
+      }
+
+      function updateOcrUI() {
+        const st = document.getElementById('ocrStatus');
+        const prev = document.getElementById('ocrPreviewWrap');
+        if (st) {
+          st.textContent = ocrStatusMsg;
+          st.className = 'ocr-status' + (ocrStatusError ? ' error' : '');
+        }
+        if (prev) {
+          prev.innerHTML = ocrPreviewUrl
+            ? `<img src="${ocrPreviewUrl}" alt="문제 사진" class="ocr-preview" />`
+            : '';
+        }
+      }
+
+      function captureWrongDraft() {
+        const yr = document.getElementById('wYearRound');
+        if (!yr) return;
+        draftWrongForm = {
+          yearRound: yr.value,
+          questionNo: document.getElementById('wQuestionNo')?.value || '',
+          keyword: document.getElementById('wKeyword')?.value || '',
+          myAnswer: document.getElementById('wMyAnswer')?.value || '',
+          correctAnswer: document.getElementById('wCorrectAnswer')?.value || '',
+          cause: document.getElementById('wCause')?.value || WRONG_CAUSES[0],
+          revisionChecked: !!document.getElementById('wRevision')?.checked
+        };
+      }
+
+      /* ---------- Render: Level 1 ---------- */
+      function renderLevel1() {
+        const todayStr = getLocalDateStr();
+        if (!data.certs.some(c => c.id === data.activeCertId)) {
+          data.activeCertId = data.certs[0]?.id || null;
+        }
+        const topCert = getCert(data.activeCertId);
+        const d1 = topCert ? calcDDay(topCert.examDate1) : { text: '-' };
+        const d2 = topCert ? calcDDay(topCert.examDate2) : { text: '-' };
+
+        // Calendar pre-aggregation
+        const dayStats = {};
+        data.sessions.forEach(s => {
+          if (!dayStats[s.date]) dayStats[s.date] = { minutes: 0, count: 0 };
+          dayStats[s.date].minutes += Number(s.minutes) || 0;
+          dayStats[s.date].count += 1;
+        });
+
+        const firstDay = new Date(calYear, calMonth, 1);
+        const startWeekday = firstDay.getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+        let calCellsHtml = '';
+        for (let i = 0; i < startWeekday; i++) {
+          calCellsHtml += `<div class="cal-cell empty"></div>`;
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const wd = (startWeekday + day - 1) % 7;
+          const st = dayStats[dStr];
+          const dc = data.dailyChecks[dStr];
+          const isToday = dStr === todayStr;
+          const isSel = dStr === selectedDate;
+          const wdCls = wd === 0 ? 'sun' : (wd === 6 ? 'sat' : '');
+
+          calCellsHtml += `
+            <div class="cal-cell ${isToday ? 'today' : ''} ${isSel ? 'selected' : ''}" data-cal-date="${dStr}">
+              <div class="cal-cell-top">
+                <span class="cal-cell-day ${wdCls}">${day}</span>
+                <span class="cal-cell-icons">
+                  ${dc?.done ? '<span class="cal-check-dot">✓</span>' : ''}
+                  ${dc?.memo ? '<span class="cal-memo-dot"></span>' : ''}
+                </span>
+              </div>
+              ${st ? `
+                <div class="cal-cell-time">${escHtml(formatMinutesCompact(st.minutes))}</div>
+                <div class="cal-cell-count">${st.count}건</div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        const selSessions = getDateSessions(selectedDate);
+        const selTotalMin = selSessions.reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+        const selCheck = data.dailyChecks[selectedDate] || { done: false, memo: '' };
+
+        const certsHtml = data.certs.length
+          ? `<div class="cert-grid">
+              ${data.certs.map(c => {
+                const cd1 = calcDDay(c.examDate1);
+                const cd2 = calcDDay(c.examDate2);
+                const wCount = c.stages.written.subjects.length;
+                const pCount = c.stages.practical.subjects.length;
+                const cTotalMin = data.sessions
+                  .filter(s => s.certId === c.id)
+                  .reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+                return `
+                  <div class="cert-card" data-open-cert="${escHtml(c.id)}">
+                    <div class="cert-card-top">
+                      <h3 class="cert-card-title">${escHtml(c.name)}</h3>
+                      <button class="btn btn-xs btn-danger" data-del-cert="${escHtml(c.id)}" type="button">삭제</button>
+                    </div>
+                    <div class="cert-card-dates">
+                      <div class="cert-mini-dday">
+                        <div class="cert-mini-dday-top">
+                          <span style="color:var(--written)">1차 필기</span>
+                        </div>
+                        <div class="cert-mini-dday-val" style="color:var(--written)">${escHtml(cd1.text)}</div>
+                        <div class="cert-mini-dday-date">${escHtml(c.examDate1 || '미설정')}</div>
+                      </div>
+                      <div class="cert-mini-dday">
+                        <div class="cert-mini-dday-top">
+                          <span style="color:var(--practical)">2차 실기</span>
+                        </div>
+                        <div class="cert-mini-dday-val" style="color:var(--practical)">${escHtml(cd2.text)}</div>
+                        <div class="cert-mini-dday-date">${escHtml(c.examDate2 || '미설정')}</div>
+                      </div>
+                    </div>
+                    <div class="cert-card-footer">
+                      <span>1차 ${wCount}과목 · 2차 ${pCount}과목</span>
+                      <span>${formatMinutes(cTotalMin)}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>`
+          : `<div class="empty-state">등록된 자격증이 없습니다</div>`;
+
+        const selSessionsHtml = selSessions.length
+          ? `<div class="session-list">
+              ${selSessions.map(s => {
+                const cert = getCert(s.certId);
+                const sub = getSubject(s.certId, s.stage, s.subjectId);
+                return `
+                  <div class="session-item">
+                    <div class="session-info">
+                      <div class="session-main">
+                        <span class="badge ${s.stage === 'written' ? 'badge-written' : 'badge-practical'}">${getStageLabel(s.stage)}</span>
+                        <span>${escHtml(cert?.name || '삭제된 자격증')}</span>
+                        <span style="color:var(--text-muted)">·</span>
+                        <span>${escHtml(sub?.name || '삭제된 과목')}</span>
+                        <span class="badge badge-primary">${formatMinutes(s.minutes)}</span>
+                        <span class="badge badge-neutral">${s.source === 'timer' ? '타이머' : '수동'}</span>
+                      </div>
+                      ${s.note ? `<div class="session-sub">${escHtml(s.note)}</div>` : ''}
+                    </div>
+                    <div class="session-actions">
+                      <button class="btn btn-xs" data-edit-ses="${escHtml(s.id)}" type="button">수정</button>
+                      <button class="btn btn-xs btn-danger" data-del-ses="${escHtml(s.id)}" type="button">삭제</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>`
+          : `<div class="empty-state">기록된 공부 세션 없음</div>`;
+
+        return `
+          ${topCert ? `
+          <section class="section card dday-banner">
+            <div class="dday-banner-head">
+              ${data.certs.length > 1
+                ? `<select class="dday-cert-select" id="topCertSelect">
+                    ${data.certs.map(c => `<option value="${escHtml(c.id)}" ${c.id === topCert.id ? 'selected' : ''}>${escHtml(c.name)}</option>`).join('')}
+                  </select>`
+                : `<div style="font-size:15px;font-weight:800;">${escHtml(topCert.name)}</div>`
+              }
+              <button class="btn btn-sm" id="btnTopEditDates" type="button">시험날짜 수정</button>
+            </div>
+            <div class="dday-grid">
+              <div class="dday-box written">
+                <div>
+                  <div class="dday-label">1차(필기) D-Day</div>
+                  <div class="dday-date">${escHtml(topCert.examDate1 || '날짜 미설정')}</div>
+                </div>
+                <div class="dday-value">${escHtml(d1.text)}</div>
+              </div>
+              <div class="dday-box practical">
+                <div>
+                  <div class="dday-label">2차(실기) D-Day</div>
+                  <div class="dday-date">${escHtml(topCert.examDate2 || '날짜 미설정')}</div>
+                </div>
+                <div class="dday-value">${escHtml(d2.text)}</div>
+              </div>
+            </div>
+          </section>` : ''}
+
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">자격증</h2>
+              <button class="btn btn-primary btn-sm" id="btnAddCert" type="button">+ 새 기사 자격증 추가</button>
+            </div>
+            ${certsHtml}
+          </section>
+
+          <section class="section card">
+            <div class="section-header">
+              <h2 class="section-title">데일리 공부 달력</h2>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button class="btn btn-xs" id="btnCalPrev" type="button">◀</button>
+                <span class="cal-month">${calYear}년 ${calMonth + 1}월</span>
+                <button class="btn btn-xs" id="btnCalNext" type="button">▶</button>
+                <button class="btn btn-xs btn-subtle" id="btnCalToday" type="button">오늘</button>
+              </div>
+            </div>
+
+            <div class="cal-weekdays">
+              <div class="cal-weekday sun">일</div>
+              <div class="cal-weekday">월</div>
+              <div class="cal-weekday">화</div>
+              <div class="cal-weekday">수</div>
+              <div class="cal-weekday">목</div>
+              <div class="cal-weekday">금</div>
+              <div class="cal-weekday sat">토</div>
+            </div>
+            <div class="cal-grid">${calCellsHtml}</div>
+
+            <div class="daily-panel">
+              <div class="daily-summary-row">
+                <div class="daily-date-title">
+                  <span>${escHtml(selectedDate)}</span>
+                  <span class="badge badge-primary">총 ${formatMinutes(selTotalMin)} (${selTotalMin}분)</span>
+                  <span class="badge badge-neutral">${selSessions.length}건</span>
+                </div>
+                <button class="btn btn-primary btn-sm" id="btnDailyAddSes" type="button">+ 시간 추가</button>
+              </div>
+
+              <div class="daily-check-row">
+                <label class="check-label">
+                  <input type="checkbox" id="dailyDoneCb" ${selCheck.done ? 'checked' : ''} />
+                  완료 체크
+                </label>
+                <input type="text" class="input daily-memo-input" id="dailyMemoInput" value="${escHtml(selCheck.memo || '')}" placeholder="한줄 메모" />
+              </div>
+
+              ${selSessionsHtml}
+            </div>
+          </section>
+        `;
+      }
+
+      /* ---------- Render: Level 2 ---------- */
+      function renderLevel2() {
+        const cert = getCert(nav.certId);
+        if (!cert) return '';
+
+        const renderStageCard = (stage) => {
+          const isWritten = stage === 'written';
+          const dateVal = isWritten ? cert.examDate1 : cert.examDate2;
+          const dd = calcDDay(dateVal);
+          const subjects = getSubjects(cert, stage);
+
+          const subjectsHtml = subjects.length
+            ? `<div class="subject-list">
+                ${subjects.map(sub => {
+                  const totalMin = getSubjectTotalMinutes(cert.id, stage, sub.id);
+                  const wrongCount = (sub.wrongNotes || []).length;
+                  const memoPct = Number(sub.memorization) || 0;
+                  return `
+                    <div class="subject-item" data-open-sub="${escHtml(sub.id)}" data-stage="${stage}">
+                      <div class="subject-item-top">
+                        <span class="subject-item-name">${escHtml(sub.name)}</span>
+                        <span class="subject-item-go">상세 학습 →</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress-fill" style="width:${memoPct}%;background:${isWritten ? 'var(--written)' : 'var(--practical)'}"></div>
+                      </div>
+                      <div class="subject-metrics">
+                        <span class="badge badge-primary">암기율 ${memoPct}%</span>
+                        <span class="badge badge-danger">오답 ${wrongCount}건</span>
+                        <span class="badge badge-neutral">${formatMinutes(totalMin)}</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>`
+            : `<div class="empty-state">등록된 과목 없음</div>`;
+
+          return `
+            <div class="card stage-card ${stage}">
+              <div class="stage-head">
+                <div>
+                  <h2 class="stage-name">${getStageLabel(stage)}</h2>
+                  <div class="stage-dday-row">
+                    <span class="badge ${isWritten ? 'badge-written' : 'badge-practical'}" style="font-size:13px;">${escHtml(dd.text)}</span>
+                    <span style="font-size:12px;color:var(--text-muted);">${escHtml(dateVal || '날짜 미설정')}</span>
+                  </div>
+                </div>
+                <div class="stage-actions">
+                  <button class="btn btn-xs" data-edit-dates="${escHtml(cert.id)}" type="button">날짜 수정</button>
+                  <button class="btn btn-xs ${isWritten ? 'btn-written' : 'btn-practical'}" data-add-sub="${stage}" type="button">+ 과목 추가</button>
+                </div>
+              </div>
+              ${subjectsHtml}
+            </div>
+          `;
+        };
+
+        return `
+          <div class="nav-bar">
+            <div class="nav-left">
+              <button class="btn btn-sm" id="btnBack" type="button">← 메인</button>
+              <h2 class="page-title">${escHtml(cert.name)}</h2>
+            </div>
+          </div>
+          <div class="stage-grid">
+            ${renderStageCard('written')}
+            ${renderStageCard('practical')}
+          </div>
+        `;
+      }
+
+      /* ---------- Render: Level 3 ---------- */
+      function renderLevel3() {
+        const cert = getCert(nav.certId);
+        if (!cert) return '';
+        const stage = nav.stage;
+        const subjects = getSubjects(cert, stage);
+        const sub = getSubject(cert.id, stage, nav.subjectId);
+        if (!sub) return '';
+
+        const rounds = Array.isArray(sub.rounds) && sub.rounds.length ? sub.rounds : [1, 2, 3, 4];
+        const matrix = sub.matrix || {};
+
+        // Matrix stats
+        let doneCount = 0;
+        let scoreSum = 0;
+        let scoreCount = 0;
+        const totalCells = YEARS.length * rounds.length;
+        YEARS.forEach(y => {
+          rounds.forEach(r => {
+            const cell = matrix[`${y}_${r}`];
+            if (cell?.done) doneCount++;
+            if (cell && cell.score !== '' && cell.score !== null && cell.score !== undefined && !isNaN(Number(cell.score))) {
+              scoreSum += Number(cell.score);
+              scoreCount++;
+            }
+          });
+        });
+        const avgScore = scoreCount ? (scoreSum / scoreCount).toFixed(1) : '-';
+
+        // Sessions
+        const todayStr = getLocalDateStr();
+        const subSessions = getSubjectSessions(cert.id, stage, sub.id);
+        const subTotalMin = subSessions.reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+        const todaySubMin = subSessions
+          .filter(s => s.date === todayStr)
+          .reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+
+        const timerObj = getTimerObj(sub.id);
+        const timerMs = getTimerElapsedMs(sub.id);
+
+        // Wrong notes
+        const allWrongs = Array.isArray(sub.wrongNotes) ? sub.wrongNotes : [];
+        const q = wrongFilterSearch.trim().toLowerCase();
+        const filteredWrongs = allWrongs.filter(w => {
+          if (wrongFilterCause !== 'ALL' && w.cause !== wrongFilterCause) return false;
+          if (q) {
+            const hay = `${w.yearRound || ''} ${w.questionNo || ''} ${w.keyword || ''} ${w.myAnswer || ''} ${w.correctAnswer || ''} ${w.cause || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const editTarget = editingWrongId ? allWrongs.find(w => w.id === editingWrongId) : null;
+        const formVals = draftWrongForm || editTarget || {
+          yearRound: '',
+          questionNo: '',
+          keyword: '',
+          myAnswer: '',
+          correctAnswer: '',
+          cause: WRONG_CAUSES[0],
+          revisionChecked: false
+        };
+
+        return `
+          <div class="nav-bar">
+            <div class="nav-left">
+              <button class="btn btn-sm" id="btnBack" type="button">← ${escHtml(cert.name)}</button>
+              <span class="badge ${stage === 'written' ? 'badge-written' : 'badge-practical'}">${getStageLabel(stage)}</span>
+            </div>
+          </div>
+
+          <div class="tab-strip">
+            ${subjects.map(s => `
+              <button class="tab-btn ${s.id === sub.id ? 'active' : ''}" data-switch-sub="${escHtml(s.id)}" type="button">${escHtml(s.name)}</button>
+            `).join('')}
+            <button class="btn btn-sm btn-subtle" id="btnTabAddSub" type="button">+ 과목 추가</button>
+          </div>
+
+          <!-- 1. 암기율 & 7개년 진도 -->
+          <section class="section card">
+            <div class="section-header">
+              <h3 class="section-title">
+                암기율 & 7개년 진도
+                <span class="badge badge-neutral">완료 ${doneCount}/${totalCells}</span>
+                ${scoreCount ? `<span class="badge badge-primary">평균 ${avgScore}점</span>` : ''}
+              </h3>
+              <button class="btn btn-xs btn-danger" id="btnResetMemo" type="button">암기율 초기화</button>
+            </div>
+
+            <div class="memo-controls">
+              <div class="memo-slider-row">
+                <input type="range" id="memoSlider" min="0" max="100" value="${Number(sub.memorization) || 0}" />
+                <span class="memo-pct" id="memoPctVal">${Number(sub.memorization) || 0}%</span>
+              </div>
+              <div class="quick-btns">
+                ${[0, 25, 50, 75, 100].map(v => `
+                  <button class="btn btn-xs ${Number(sub.memorization) === v ? 'btn-primary' : ''}" data-memo-quick="${v}" type="button">${v}%</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="matrix-toolbar">
+              <label class="switch-label">
+                <input type="checkbox" id="syncMemoToggle" ${sub.syncMemoWithMatrix ? 'checked' : ''} />
+                회차 체크 시 암기율 동기화
+              </label>
+              <button class="btn btn-xs btn-subtle" id="btnAddRound" type="button">+ 회차 추가</button>
+            </div>
+
+            <div class="matrix-wrap">
+              <table class="matrix-table">
+                <thead>
+                  <tr>
+                    <th class="matrix-year">연도</th>
+                    ${rounds.map(r => `<th>${r}회</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${YEARS.map(y => `
+                    <tr>
+                      <td class="matrix-year">${y}년</td>
+                      ${rounds.map(r => {
+                        const key = `${y}_${r}`;
+                        const cell = matrix[key] || { done: false, score: '' };
+                        return `
+                          <td class="${cell.done ? 'matrix-cell-done' : ''}">
+                            <div class="matrix-cell-inner">
+                              <input type="checkbox" class="matrix-cb" data-mkey="${key}" ${cell.done ? 'checked' : ''} />
+                              <input type="number" class="matrix-score" data-skey="${key}" min="0" max="100" placeholder="점수" value="${escHtml(cell.score ?? '')}" />
+                            </div>
+                          </td>
+                        `;
+                      }).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 2. 공부시간 기록 & 타이머 -->
+          <section class="section card">
+            <div class="section-header">
+              <h3 class="section-title">
+                공부시간 & 타이머
+                <span class="badge badge-primary">누적 ${formatMinutes(subTotalMin)}</span>
+                <span class="badge badge-neutral">오늘 ${formatMinutes(todaySubMin)}</span>
+              </h3>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-xs btn-primary" id="btnSubAddSes" type="button">+ 시간 추가</button>
+                <button class="btn btn-xs btn-danger" id="btnResetTime" type="button">공부시간 초기화</button>
+              </div>
+            </div>
+
+            <div class="timer-box">
+              <div class="timer-display ${timerObj.running ? 'running' : ''}" id="liveTimerDisplay">${formatHHMMSS(timerMs)}</div>
+              <div class="timer-controls">
+                <button class="btn btn-primary" id="btnTimerStart" type="button" ${timerObj.running ? 'disabled' : ''}>시작</button>
+                <button class="btn" id="btnTimerPause" type="button" ${!timerObj.running ? 'disabled' : ''}>일시정지</button>
+                <button class="btn btn-practical" id="btnTimerFinish" type="button">끝</button>
+              </div>
+            </div>
+
+            ${subSessions.length ? `
+              <div class="session-list">
+                ${subSessions.map(s => `
+                  <div class="session-item">
+                    <div class="session-info">
+                      <div class="session-main">
+                        <span>${escHtml(s.date)}</span>
+                        <span class="badge badge-primary">${formatMinutes(s.minutes)}</span>
+                        <span class="badge badge-neutral">${s.source === 'timer' ? '타이머' : '수동'}</span>
+                      </div>
+                      ${s.note ? `<div class="session-sub">${escHtml(s.note)}</div>` : ''}
+                    </div>
+                    <div class="session-actions">
+                      <button class="btn btn-xs" data-edit-ses="${escHtml(s.id)}" type="button">수정</button>
+                      <button class="btn btn-xs btn-danger" data-del-ses="${escHtml(s.id)}" type="button">삭제</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<div class="empty-state">기록된 세션 없음</div>`}
+          </section>
+
+          <!-- 3. 오답노트 & OCR -->
+          <section class="section card">
+            <div class="section-header">
+              <h3 class="section-title">
+                오답노트
+                <span class="badge badge-danger">${allWrongs.length}건</span>
+              </h3>
+              <button class="btn btn-xs btn-danger" id="btnResetWrong" type="button">오답노트 초기화</button>
+            </div>
+
+            <div class="wrong-form">
+              <div class="ocr-row">
+                <button class="btn btn-sm btn-written" id="btnOcrUpload" type="button">📷 문제 사진 업로드 (키워드 추출)</button>
+                <input type="file" id="ocrFileInput" accept="image/*" capture="environment" hidden />
+                <span id="ocrStatus" class="ocr-status ${ocrStatusError ? 'error' : ''}">${escHtml(ocrStatusMsg)}</span>
+              </div>
+              <div id="ocrPreviewWrap">
+                ${ocrPreviewUrl ? `<img src="${ocrPreviewUrl}" alt="문제 사진" class="ocr-preview" />` : ''}
+              </div>
+
+              <div class="form-grid-2">
+                <div>
+                  <label class="field-label">연도/회차</label>
+                  <input type="text" class="input" id="wYearRound" value="${escHtml(formVals.yearRound || '')}" placeholder="예: 2025년 1회" />
+                </div>
+                <div>
+                  <label class="field-label">문항번호</label>
+                  <input type="text" class="input" id="wQuestionNo" value="${escHtml(formVals.questionNo || '')}" placeholder="예: 12번" />
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label">키워드 / 문제 내용 *</label>
+                <textarea class="textarea" id="wKeyword" placeholder="핵심 키워드 또는 문제 내용">${escHtml(formVals.keyword || '')}</textarea>
+              </div>
+
+              <div class="form-grid-3">
+                <div>
+                  <label class="field-label">내 답</label>
+                  <input type="text" class="input" id="wMyAnswer" value="${escHtml(formVals.myAnswer || '')}" placeholder="내 답" />
+                </div>
+                <div>
+                  <label class="field-label">정답</label>
+                  <input type="text" class="input" id="wCorrectAnswer" value="${escHtml(formVals.correctAnswer || '')}" placeholder="정답" />
+                </div>
+                <div>
+                  <label class="field-label">틀린 원인</label>
+                  <select class="select" id="wCause">
+                    ${WRONG_CAUSES.map(c => `<option value="${c}" ${formVals.cause === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <label class="check-label">
+                  <input type="checkbox" id="wRevision" ${formVals.revisionChecked ? 'checked' : ''} />
+                  개정확인
+                </label>
+                <div style="display:flex;gap:6px;">
+                  ${editingWrongId ? `<button class="btn btn-sm" id="btnCancelWrongEdit" type="button">취소</button>` : ''}
+                  <button class="btn btn-sm btn-primary" id="btnSaveWrong" type="button">${editingWrongId ? '오답 수정' : '오답 등록'}</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <input type="text" class="input" id="wrongSearchInput" value="${escHtml(wrongFilterSearch)}" placeholder="키워드·회차·문항 검색" />
+              <select class="select" id="wrongCauseFilter">
+                <option value="ALL" ${wrongFilterCause === 'ALL' ? 'selected' : ''}>전체 원인</option>
+                ${WRONG_CAUSES.map(c => `<option value="${c}" ${wrongFilterCause === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+
+            ${filteredWrongs.length ? `
+              <div class="wrong-list">
+                ${filteredWrongs.map(w => {
+                  const rep = Number(w.repeatCount) || 1;
+                  return `
+                    <div class="wrong-card">
+                      <div class="wrong-card-head">
+                        <div class="wrong-meta">
+                          ${w.yearRound ? `<span class="badge badge-neutral">${escHtml(w.yearRound)}</span>` : ''}
+                          ${w.questionNo ? `<span class="badge badge-neutral">${escHtml(w.questionNo)}</span>` : ''}
+                          <span class="badge badge-danger">${escHtml(w.cause)}</span>
+                          ${w.revisionChecked ? `<span class="badge badge-practical">개정확인</span>` : ''}
+                        </div>
+                        <div style="display:flex;align-items:center;gap:6px;">
+                          <button class="repeat-btn r${rep}" data-rep-wrong="${escHtml(w.id)}" type="button">x${rep}</button>
+                          <button class="btn btn-xs" data-edit-wrong="${escHtml(w.id)}" type="button">수정</button>
+                          <button class="btn btn-xs btn-danger" data-del-wrong="${escHtml(w.id)}" type="button">삭제</button>
+                        </div>
+                      </div>
+                      <div class="wrong-keyword">${escHtml(w.keyword)}</div>
+                      ${(w.myAnswer || w.correctAnswer) ? `
+                        <div class="wrong-answers">
+                          <span>내 답: <strong>${escHtml(w.myAnswer || '-')}</strong></span>
+                          <span>정답: <strong style="color:var(--practical)">${escHtml(w.correctAnswer || '-')}</strong></span>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `<div class="empty-state">오답노트 없음</div>`}
+          </section>
+        `;
+      }
+
+      /* ---------- Main Render & Event Binding ---------- */
+      function render() {
+        const root = document.getElementById('appRoot');
+        if (nav.level === 1) {
+          root.innerHTML = renderLevel1();
+          bindLevel1Events();
+        } else if (nav.level === 2) {
+          root.innerHTML = renderLevel2();
+          bindLevel2Events();
+        } else {
+          root.innerHTML = renderLevel3();
+          bindLevel3Events();
+        }
+      }
+
+      function bindLevel1Events() {
+        const topSel = document.getElementById('topCertSelect');
+        if (topSel) {
+          topSel.onchange = () => {
+            data.activeCertId = topSel.value;
+            saveData();
+            render();
+          };
+        }
+
+        const btnEditDates = document.getElementById('btnTopEditDates');
+        if (btnEditDates) {
+          btnEditDates.onclick = () => openEditDatesModal(data.activeCertId);
+        }
+
+        const btnAddCert = document.getElementById('btnAddCert');
+        if (btnAddCert) btnAddCert.onclick = openAddCertModal;
+
+        document.querySelectorAll('[data-open-cert]').forEach(card => {
+          card.onclick = (e) => {
+            if (e.target.closest('[data-del-cert]')) return;
+            const cId = card.getAttribute('data-open-cert');
+            data.activeCertId = cId;
+            saveData();
+            navigateTo({ level: 2, certId: cId });
+          };
+        });
+
+        document.querySelectorAll('[data-del-cert]').forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const cId = btn.getAttribute('data-del-cert');
+            const cert = getCert(cId);
+            if (!cert) return;
+            openConfirmModal({
+              title: '자격증 삭제',
+              message: `'${cert.name}' 및 관련 모든 학습 데이터를 삭제하시겠습니까?`,
+              confirmText: '삭제',
+              danger: true,
+              onConfirm: () => {
+                data.certs = data.certs.filter(c => c.id !== cId);
+                data.sessions = data.sessions.filter(s => s.certId !== cId);
+                if (data.activeCertId === cId) data.activeCertId = data.certs[0]?.id || null;
+                saveData();
+                showToast('자격증 삭제됨');
+                render();
+              }
+            });
+          };
+        });
+
+        // Calendar nav
+        document.getElementById('btnCalPrev').onclick = () => {
+          calMonth--;
+          if (calMonth < 0) { calMonth = 11; calYear--; }
+          render();
+        };
+        document.getElementById('btnCalNext').onclick = () => {
+          calMonth++;
+          if (calMonth > 11) { calMonth = 0; calYear++; }
+          render();
+        };
+        document.getElementById('btnCalToday').onclick = () => {
+          const now = new Date();
+          calYear = now.getFullYear();
+          calMonth = now.getMonth();
+          selectedDate = getLocalDateStr(now);
+          render();
+        };
+
+        document.querySelectorAll('[data-cal-date]').forEach(cell => {
+          cell.onclick = () => {
+            selectedDate = cell.getAttribute('data-cal-date');
+            render();
+          };
+        });
+
+        document.getElementById('btnDailyAddSes').onclick = () => {
+          openSessionModal({ mode: 'add', defaultDate: selectedDate });
+        };
+
+        const doneCb = document.getElementById('dailyDoneCb');
+        const memoInp = document.getElementById('dailyMemoInput');
+        const updateDailyCheck = () => {
+          if (!data.dailyChecks[selectedDate]) data.dailyChecks[selectedDate] = { done: false, memo: '' };
+          data.dailyChecks[selectedDate].done = doneCb.checked;
+          data.dailyChecks[selectedDate].memo = memoInp.value;
+          saveData();
+        };
+        doneCb.onchange = () => { updateDailyCheck(); render(); };
+        memoInp.oninput = () => {
+          updateDailyCheck();
+          // Update memo dot on calendar cell without full rerender to keep input focus
+          const cell = document.querySelector(`[data-cal-date="${selectedDate}"] .cal-cell-icons`);
+          if (cell) {
+            const hasDone = doneCb.checked;
+            const hasMemo = memoInp.value.trim().length > 0;
+            cell.innerHTML = `${hasDone ? '<span class="cal-check-dot">✓</span>' : ''}${hasMemo ? '<span class="cal-memo-dot"></span>' : ''}`;
+          }
+        };
+
+        bindSessionItemEvents(null);
+      }
+
+      function bindLevel2Events() {
+        document.getElementById('btnBack').onclick = goBackStep;
+
+        document.querySelectorAll('[data-edit-dates]').forEach(btn => {
+          btn.onclick = () => openEditDatesModal(btn.getAttribute('data-edit-dates'));
+        });
+
+        document.querySelectorAll('[data-add-sub]').forEach(btn => {
+          btn.onclick = () => openAddSubjectModal(nav.certId, btn.getAttribute('data-add-sub'), false);
+        });
+
+        document.querySelectorAll('[data-open-sub]').forEach(item => {
+          item.onclick = () => {
+            navigateTo({
+              level: 3,
+              certId: nav.certId,
+              stage: item.getAttribute('data-stage'),
+              subjectId: item.getAttribute('data-open-sub')
+            });
+          };
+        });
+      }
+
+      function bindLevel3Events() {
+        const sub = getSubject(nav.certId, nav.stage, nav.subjectId);
+        if (!sub) return;
+
+        document.getElementById('btnBack').onclick = goBackStep;
+
+        document.querySelectorAll('[data-switch-sub]').forEach(btn => {
+          btn.onclick = () => {
+            const sId = btn.getAttribute('data-switch-sub');
+            if (sId !== nav.subjectId) {
+              navigateTo({ level: 3, certId: nav.certId, stage: nav.stage, subjectId: sId }, { replace: true });
+            }
+          };
+        });
+
+        document.getElementById('btnTabAddSub').onclick = () => {
+          openAddSubjectModal(nav.certId, nav.stage, true);
+        };
+
+        // Sync helper
+        const syncMatrixToMemo = () => {
+          if (!sub.syncMemoWithMatrix) return;
+          const rounds = sub.rounds || [1, 2, 3, 4];
+          const total = YEARS.length * rounds.length;
+          let done = 0;
+          YEARS.forEach(y => rounds.forEach(r => {
+            if (sub.matrix?.[`${y}_${r}`]?.done) done++;
+          }));
+          sub.memorization = total ? Math.round((done / total) * 100) : 0;
+        };
+
+        // Memorization slider & quick buttons
+        const slider = document.getElementById('memoSlider');
+        const pctEl = document.getElementById('memoPctVal');
+        slider.oninput = () => {
+          sub.memorization = Number(slider.value);
+          pctEl.textContent = `${sub.memorization}%`;
+          saveData();
+        };
+        slider.onchange = () => render();
+
+        document.querySelectorAll('[data-memo-quick]').forEach(btn => {
+          btn.onclick = () => {
+            sub.memorization = Number(btn.getAttribute('data-memo-quick'));
+            saveData();
+            render();
+          };
+        });
+
+        document.getElementById('syncMemoToggle').onchange = (e) => {
+          sub.syncMemoWithMatrix = e.target.checked;
+          if (sub.syncMemoWithMatrix) syncMatrixToMemo();
+          saveData();
+          render();
+        };
+
+        document.getElementById('btnAddRound').onclick = () => {
+          if (!Array.isArray(sub.rounds) || !sub.rounds.length) sub.rounds = [1, 2, 3, 4];
+          const nextRound = Math.max(...sub.rounds) + 1;
+          sub.rounds.push(nextRound);
+          if (sub.syncMemoWithMatrix) syncMatrixToMemo();
+          saveData();
+          showToast(`${nextRound}회 추가됨`);
+          render();
+        };
+
+        document.querySelectorAll('.matrix-cb').forEach(cb => {
+          cb.onchange = () => {
+            const key = cb.getAttribute('data-mkey');
+            if (!sub.matrix) sub.matrix = {};
+            if (!sub.matrix[key]) sub.matrix[key] = { done: false, score: '' };
+            sub.matrix[key].done = cb.checked;
+            syncMatrixToMemo();
+            saveData();
+            render();
+          };
+        });
+
+        document.querySelectorAll('.matrix-score').forEach(inp => {
+          inp.onchange = () => {
+            const key = inp.getAttribute('data-skey');
+            if (!sub.matrix) sub.matrix = {};
+            if (!sub.matrix[key]) sub.matrix[key] = { done: false, score: '' };
+            const v = inp.value.trim();
+            if (v === '') {
+              sub.matrix[key].score = '';
+            } else {
+              const num = Math.max(0, Math.min(100, Number(v)));
+              sub.matrix[key].score = isNaN(num) ? '' : num;
+            }
+            saveData();
+            render();
+          };
+        });
+
+        // Timer
+        document.getElementById('btnTimerStart').onclick = () => startTimer(sub.id);
+        document.getElementById('btnTimerPause').onclick = () => pauseTimer(sub.id);
+        document.getElementById('btnTimerFinish').onclick = () => finishTimer(nav.certId, nav.stage, sub.id);
+
+        const fixedTarget = { certId: nav.certId, stage: nav.stage, subjectId: sub.id };
+        document.getElementById('btnSubAddSes').onclick = () => {
+          openSessionModal({ mode: 'add', fixedTarget });
+        };
+
+        bindSessionItemEvents(fixedTarget);
+
+        // Independent 3 Resets
+        document.getElementById('btnResetMemo').onclick = () => {
+          openConfirmModal({
+            title: '암기율 초기화',
+            message: `'${sub.name}' 과목의 암기율과 7개년 회차별 진도만 초기화합니다. (공부시간·오답노트 유지)`,
+            confirmText: '초기화',
+            danger: true,
+            onConfirm: () => {
+              sub.memorization = 0;
+              sub.matrix = {};
+              sub.rounds = [1, 2, 3, 4];
+              saveData();
+              showToast('암기율 초기화됨');
+              render();
+            }
+          });
+        };
+
+        document.getElementById('btnResetTime').onclick = () => {
+          openConfirmModal({
+            title: '공부시간 초기화',
+            message: `'${sub.name}' 과목의 공부시간 세션만 삭제합니다. (암기율·오답노트 유지)`,
+            confirmText: '초기화',
+            danger: true,
+            onConfirm: () => {
+              data.sessions = data.sessions.filter(
+                s => !(s.certId === nav.certId && s.stage === nav.stage && s.subjectId === sub.id)
+              );
+              data.timers[sub.id] = { running: false, startedAt: null, accumulatedMs: 0 };
+              saveData();
+              showToast('공부시간 초기화됨');
+              render();
+            }
+          });
+        };
+
+        document.getElementById('btnResetWrong').onclick = () => {
+          openConfirmModal({
+            title: '오답노트 초기화',
+            message: `'${sub.name}' 과목의 오답노트만 삭제합니다. (암기율·공부시간 유지)`,
+            confirmText: '초기화',
+            danger: true,
+            onConfirm: () => {
+              sub.wrongNotes = [];
+              editingWrongId = null;
+              draftWrongForm = null;
+              saveData();
+              showToast('오답노트 초기화됨');
+              render();
+            }
+          });
+        };
+
+        // OCR
+        const ocrInput = document.getElementById('ocrFileInput');
+        document.getElementById('btnOcrUpload').onclick = () => ocrInput.click();
+        ocrInput.onchange = (e) => {
+          const f = e.target.files[0];
+          if (f) handleOcrFile(f);
+          ocrInput.value = '';
+        };
+
+        // Wrong note save / cancel
+        const cancelEditBtn = document.getElementById('btnCancelWrongEdit');
+        if (cancelEditBtn) {
+          cancelEditBtn.onclick = () => {
+            editingWrongId = null;
+            draftWrongForm = null;
+            ocrPreviewUrl = null;
+            ocrStatusMsg = '';
+            render();
+          };
+        }
+
+        document.getElementById('btnSaveWrong').onclick = () => {
+          const keyword = document.getElementById('wKeyword').value.trim();
+          if (!keyword) {
+            showToast('키워드/문제 내용을 입력하세요');
+            document.getElementById('wKeyword').focus();
+            return;
+          }
+          const payload = {
+            yearRound: document.getElementById('wYearRound').value.trim(),
+            questionNo: document.getElementById('wQuestionNo').value.trim(),
+            keyword,
+            myAnswer: document.getElementById('wMyAnswer').value.trim(),
+            correctAnswer: document.getElementById('wCorrectAnswer').value.trim(),
+            cause: document.getElementById('wCause').value,
+            revisionChecked: document.getElementById('wRevision').checked
+          };
+
+          if (!Array.isArray(sub.wrongNotes)) sub.wrongNotes = [];
+
+          if (editingWrongId) {
+            const idx = sub.wrongNotes.findIndex(w => w.id === editingWrongId);
+            if (idx >= 0) {
+              sub.wrongNotes[idx] = { ...sub.wrongNotes[idx], ...payload };
+            }
+            editingWrongId = null;
+            showToast('오답 수정됨');
+          } else {
+            sub.wrongNotes.unshift({
+              id: uid('wn'),
+              ...payload,
+              repeatCount: 1,
+              createdAt: Date.now()
+            });
+            showToast('오답 등록됨');
+          }
+          draftWrongForm = null;
+          ocrPreviewUrl = null;
+          ocrStatusMsg = '';
+          ocrStatusError = false;
+          saveData();
+          render();
+        };
+
+        // Wrong note search & filter
+        const searchInp = document.getElementById('wrongSearchInput');
+        searchInp.oninput = () => {
+          captureWrongDraft();
+          wrongFilterSearch = searchInp.value;
+          const pos = searchInp.selectionStart;
+          render();
+          const newInp = document.getElementById('wrongSearchInput');
+          if (newInp) {
+            newInp.focus();
+            newInp.setSelectionRange(pos, pos);
+          }
+        };
+
+        document.getElementById('wrongCauseFilter').onchange = (e) => {
+          captureWrongDraft();
+          wrongFilterCause = e.target.value;
+          render();
+        };
+
+        // Wrong note list actions
+        document.querySelectorAll('[data-rep-wrong]').forEach(btn => {
+          btn.onclick = () => {
+            captureWrongDraft();
+            const id = btn.getAttribute('data-rep-wrong');
+            const item = (sub.wrongNotes || []).find(w => w.id === id);
+            if (!item) return;
+            const cur = Number(item.repeatCount) || 1;
+            item.repeatCount = cur >= 3 ? 1 : cur + 1;
+            saveData();
+            render();
+          };
+        });
+
+        document.querySelectorAll('[data-edit-wrong]').forEach(btn => {
+          btn.onclick = () => {
+            editingWrongId = btn.getAttribute('data-edit-wrong');
+            draftWrongForm = null;
+            render();
+            document.getElementById('wKeyword')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          };
+        });
+
+        document.querySelectorAll('[data-del-wrong]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.getAttribute('data-del-wrong');
+            openConfirmModal({
+              title: '오답 삭제',
+              message: '선택한 오답 항목을 삭제하시겠습니까?',
+              confirmText: '삭제',
+              danger: true,
+              onConfirm: () => {
+                sub.wrongNotes = (sub.wrongNotes || []).filter(w => w.id !== id);
+                if (editingWrongId === id) editingWrongId = null;
+                saveData();
+                showToast('오답 삭제됨');
+                render();
+              }
+            });
+          };
+        });
+      }
+
+      function bindSessionItemEvents(fixedTarget) {
+        document.querySelectorAll('[data-edit-ses]').forEach(btn => {
+          btn.onclick = () => {
+            const ses = data.sessions.find(s => s.id === btn.getAttribute('data-edit-ses'));
+            if (ses) openSessionModal({ mode: 'edit', session: ses, fixedTarget });
+          };
+        });
+
+        document.querySelectorAll('[data-del-ses]').forEach(btn => {
+          btn.onclick = () => confirmDeleteSession(btn.getAttribute('data-del-ses'));
+        });
+      }
+
+      /* ---------- Global Header Controls ---------- */
+      document.getElementById('appLogo').onclick = () => {
+        if (nav.level !== 1) navigateTo({ level: 1 });
+      };
+
+      document.getElementById('btnTheme').onclick = () => {
+        data.theme = data.theme === 'light' ? 'dark' : 'light';
+        saveData();
+        applyTheme();
+      };
+
+      document.getElementById('btnBackup').onclick = openBackupModal;
+
+      /* ---------- Init ---------- */
+      applyTheme();
+      try {
+        history.replaceState({ level: 1, certId: null, stage: null, subjectId: null, depth: 0 }, '', '#l1');
+      } catch (e) {}
+      render();
+    })();
+  </script>
+</body>
+</html>
 
