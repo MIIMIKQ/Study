@@ -6,56 +6,85 @@
   <title>기사자격증 스터디 플래너</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f6f7fc;
       --bg-elevated: #ffffff;
-      --bg-subtle: #eef2f8;
-      --bg-hover: #e5ebf5;
-      --border: #d8e0ee;
-      --border-strong: #c2cde0;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-soft: rgba(79, 70, 229, 0.12);
-      --written: #2563eb;
-      --written-soft: rgba(37, 99, 235, 0.12);
-      --practical: #059669;
-      --practical-soft: rgba(5, 150, 105, 0.12);
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.14);
-      --danger: #e11d48;
-      --danger-hover: #be123c;
-      --danger-soft: rgba(225, 29, 72, 0.12);
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
-      --radius-sm: 10px;
-      --radius-xs: 8px;
+      --bg-subtle: #eff2fa;
+      --bg-hover: #e6ebf8;
+      --bg-week: #ede9fe;
+      --border: #e1e6f4;
+      --border-strong: #cdd5eb;
+      --text: #1e2336;
+      --text-secondary: #4c5570;
+      --text-muted: #7b849e;
+
+      --primary: #7c6cf6;
+      --primary-hover: #6957eb;
+      --primary-soft: rgba(124, 108, 246, 0.13);
+
+      --sky: #38a3f1;
+      --sky-soft: rgba(56, 163, 241, 0.13);
+
+      --mint: #16b385;
+      --mint-soft: rgba(22, 179, 133, 0.13);
+
+      --peach: #f08a5d;
+      --peach-soft: rgba(240, 138, 93, 0.15);
+
+      --lavender: #9b6ef3;
+      --lavender-soft: rgba(155, 110, 243, 0.14);
+
+      --amber: #e59d23;
+      --amber-soft: rgba(229, 157, 35, 0.15);
+
+      --danger: #ec5370;
+      --danger-hover: #d83b5a;
+      --danger-soft: rgba(236, 83, 112, 0.13);
+
+      --shadow: 0 6px 24px rgba(84, 93, 148, 0.07);
+      --shadow-sm: 0 2px 10px rgba(84, 93, 148, 0.05);
+      --radius: 20px;
+      --radius-md: 15px;
+      --radius-sm: 12px;
+      --radius-xs: 10px;
     }
 
     html.dark {
-      --bg: #0b0f19;
-      --bg-elevated: #121826;
-      --bg-subtle: #1a2336;
-      --bg-hover: #222e46;
-      --border: #25324a;
-      --border-strong: #334463;
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #8b9bb4;
-      --primary: #6366f1;
-      --primary-hover: #818cf8;
-      --primary-soft: rgba(99, 102, 241, 0.18);
-      --written: #38bdf8;
-      --written-soft: rgba(56, 189, 248, 0.15);
-      --practical: #34d399;
-      --practical-soft: rgba(52, 211, 153, 0.15);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.15);
-      --danger: #fb7185;
-      --danger-hover: #f43f5e;
-      --danger-soft: rgba(251, 113, 133, 0.15);
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --bg: #141624;
+      --bg-elevated: #1c1f32;
+      --bg-subtle: #242840;
+      --bg-hover: #2d3250;
+      --bg-week: rgba(155, 140, 255, 0.12);
+      --border: rgba(188, 198, 242, 0.11);
+      --border-strong: rgba(188, 198, 242, 0.22);
+      --text: #f3f5ff;
+      --text-secondary: #cfd5ee;
+      --text-muted: #8f98ba;
+
+      --primary: #9b8cff;
+      --primary-hover: #afa3ff;
+      --primary-soft: rgba(155, 140, 255, 0.18);
+
+      --sky: #7dd3fc;
+      --sky-soft: rgba(125, 211, 252, 0.15);
+
+      --mint: #6ee7b7;
+      --mint-soft: rgba(110, 231, 183, 0.15);
+
+      --peach: #fdba74;
+      --peach-soft: rgba(253, 186, 116, 0.16);
+
+      --lavender: #d8b4fe;
+      --lavender-soft: rgba(216, 180, 254, 0.16);
+
+      --amber: #fcd34d;
+      --amber-soft: rgba(252, 211, 77, 0.16);
+
+      --danger: #fda4af;
+      --danger-hover: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.17);
+
+      --shadow: 0 10px 30px rgba(6, 8, 20, 0.34);
+      --shadow-sm: 0 4px 14px rgba(6, 8, 20, 0.22);
     }
 
     * {
@@ -68,10 +97,11 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
+      letter-spacing: -0.01em;
     }
 
     button, input, select, textarea {
@@ -88,9 +118,9 @@
     }
 
     .app-shell {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 0 14px 48px;
+      padding: 0 16px 56px;
     }
 
     /* Header */
@@ -98,15 +128,15 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
       border-bottom: 1px solid var(--border);
-      margin: 0 -14px 16px;
-      padding: 12px 14px;
-      backdrop-filter: blur(10px);
+      margin: 0 -16px 18px;
+      padding: 13px 16px;
+      backdrop-filter: blur(14px);
     }
 
     .topbar-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -117,15 +147,23 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       min-width: 0;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--mint));
+      flex-shrink: 0;
     }
 
     .brand-title {
       margin: 0;
       font-size: 17px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -145,11 +183,11 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 13px;
-      border-radius: var(--radius-xs);
-      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 650;
       font-size: 13px;
-      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      transition: background 0.16s, border-color 0.16s, transform 0.1s, box-shadow 0.16s;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
       color: var(--text);
@@ -157,76 +195,79 @@
     }
 
     .btn:hover { background: var(--bg-hover); }
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
 
     .btn-primary {
       background: var(--primary);
-      border-color: var(--primary);
+      border-color: transparent;
       color: #fff;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 30%, transparent);
     }
-    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-primary:hover { background: var(--primary-hover); }
 
-    .btn-written {
-      background: var(--written-soft);
-      border-color: transparent;
-      color: var(--written);
-    }
-    .btn-written:hover { filter: brightness(1.1); }
+    .btn-sky { background: var(--sky-soft); border-color: transparent; color: var(--sky); }
+    .btn-sky:hover { filter: brightness(1.08); }
 
-    .btn-practical {
-      background: var(--practical-soft);
-      border-color: transparent;
-      color: var(--practical);
-    }
-    .btn-practical:hover { filter: brightness(1.1); }
+    .btn-mint { background: var(--mint-soft); border-color: transparent; color: var(--mint); }
+    .btn-mint:hover { filter: brightness(1.08); }
+
+    .btn-peach { background: var(--peach-soft); border-color: transparent; color: var(--peach); }
+    .btn-peach:hover { filter: brightness(1.08); }
+
+    .btn-lavender { background: var(--lavender-soft); border-color: transparent; color: var(--lavender); }
+    .btn-lavender:hover { filter: brightness(1.08); }
 
     .btn-danger {
       background: var(--danger-soft);
       border-color: transparent;
       color: var(--danger);
     }
-    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: var(--danger-hover); color: #fff; }
 
     .btn-danger-solid {
-      background: var(--danger);
-      border-color: var(--danger);
+      background: var(--danger-hover);
+      border-color: transparent;
       color: #fff;
     }
-    .btn-danger-solid:hover { background: var(--danger-hover); }
+    .btn-danger-solid:hover { filter: brightness(1.08); }
 
     .btn-subtle {
       background: var(--bg-subtle);
-      border-color: var(--border);
+      border-color: transparent;
       color: var(--text-secondary);
     }
+    .btn-subtle:hover { background: var(--bg-hover); color: var(--text); }
+
+    .btn-pill { border-radius: 999px; }
 
     .btn-sm {
-      padding: 5px 10px;
+      padding: 6px 12px;
       font-size: 12px;
-      border-radius: 7px;
+      border-radius: 10px;
     }
 
     .btn-xs {
-      padding: 3px 8px;
-      font-size: 11px;
-      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      border-radius: 8px;
     }
 
     .btn-icon {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       padding: 0;
-      border-radius: 9px;
-      font-size: 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
     }
 
-    /* Cards & Layout */
+    /* Cards & Sections */
     .card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px;
       box-shadow: var(--shadow);
     }
 
@@ -239,32 +280,35 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
     .section-title {
       margin: 0;
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 15.5px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    .badge-written { background: var(--written-soft); color: var(--written); }
-    .badge-practical { background: var(--practical-soft); color: var(--practical); }
+    .badge-sky { background: var(--sky-soft); color: var(--sky); }
+    .badge-mint { background: var(--mint-soft); color: var(--mint); }
+    .badge-peach { background: var(--peach-soft); color: var(--peach); }
+    .badge-lavender { background: var(--lavender-soft); color: var(--lavender); }
     .badge-primary { background: var(--primary-soft); color: var(--primary); }
     .badge-amber { background: var(--amber-soft); color: var(--amber); }
     .badge-danger { background: var(--danger-soft); color: var(--danger); }
@@ -274,7 +318,7 @@
     .dday-banner {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
     }
 
     .dday-banner-head {
@@ -288,8 +332,8 @@
     .dday-cert-select {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
+      border-radius: 12px;
+      padding: 7px 12px;
       font-weight: 700;
       font-size: 14px;
       color: var(--text);
@@ -298,23 +342,37 @@
 
     .dday-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
 
     .dday-box {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .dday-box.written { border-left: 4px solid var(--written); }
-    .dday-box.practical { border-left: 4px solid var(--practical); }
+    .dday-box::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .dday-box.color-sky::before { background: var(--sky); }
+    .dday-box.color-mint::before { background: var(--mint); }
+    .dday-box.color-peach::before { background: var(--peach); }
+    .dday-box.color-lavender::before { background: var(--lavender); }
 
     .dday-label {
       font-size: 12px;
@@ -333,24 +391,26 @@
       font-weight: 800;
       letter-spacing: -0.02em;
     }
-    .dday-box.written .dday-value { color: var(--written); }
-    .dday-box.practical .dday-value { color: var(--practical); }
+    .dday-box.color-sky .dday-value { color: var(--sky); }
+    .dday-box.color-mint .dday-value { color: var(--mint); }
+    .dday-box.color-peach .dday-value { color: var(--peach); }
+    .dday-box.color-lavender .dday-value { color: var(--lavender); }
 
     /* Cert Cards */
     .cert-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 14px;
     }
 
     .cert-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px;
+      padding: 16px;
       box-shadow: var(--shadow);
       cursor: pointer;
-      transition: border-color 0.15s, transform 0.12s;
+      transition: border-color 0.16s, transform 0.14s, box-shadow 0.16s;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -358,7 +418,7 @@
 
     .cert-card:hover {
       border-color: var(--primary);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .cert-card-top {
@@ -372,27 +432,23 @@
       font-size: 16px;
       font-weight: 800;
       margin: 0;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .cert-card-dates {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
       gap: 8px;
     }
 
     .cert-mini-dday {
       background: var(--bg-subtle);
-      border-radius: 9px;
-      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
       border: 1px solid var(--border);
     }
 
     .cert-mini-dday-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
       font-size: 11px;
       font-weight: 700;
     }
@@ -414,101 +470,179 @@
       justify-content: space-between;
       font-size: 12px;
       color: var(--text-muted);
-      padding-top: 8px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    /* Calendar */
-    .cal-header {
+    /* Calendar + Monthly/Weekly Totals */
+    .cal-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cal-summary-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+    }
+
+    .cal-summary-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cal-summary-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .cal-summary-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
     }
 
     .cal-month {
       font-size: 15px;
       font-weight: 800;
+      min-width: 86px;
+      text-align: center;
     }
 
-    .cal-weekdays, .cal-grid {
+    .cal-weekdays, .cal-week-row {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(7, minmax(0, 1fr)) 62px;
+      gap: 5px;
     }
 
     .cal-weekdays {
       margin-bottom: 6px;
     }
 
+    .cal-weeks {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
     .cal-weekday {
       text-align: center;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-muted);
       padding: 4px 0;
     }
     .cal-weekday.sun { color: var(--danger); }
-    .cal-weekday.sat { color: var(--written); }
+    .cal-weekday.sat { color: var(--sky); }
+    .cal-weekday.week-col { color: var(--primary); }
 
     .cal-cell {
-      min-height: 68px;
+      min-height: 66px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 5px;
+      border-radius: 13px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       gap: 2px;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
       overflow: hidden;
     }
 
     .cal-cell:hover { border-color: var(--primary); }
     .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
-    .cal-cell.today { border-color: var(--written); }
+    .cal-cell.today { border-color: var(--sky); }
     .cal-cell.selected {
       border-color: var(--primary);
       background: var(--primary-soft);
       box-shadow: inset 0 0 0 1px var(--primary);
     }
 
+    .cal-week-total {
+      min-height: 66px;
+      background: var(--bg-week);
+      border: 1px dashed color-mix(in srgb, var(--primary) 35%, transparent);
+      border-radius: 13px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
+    }
+
+    .cal-week-total.active-week {
+      border-style: solid;
+      border-color: var(--primary);
+    }
+
+    .cal-week-time {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+
+    .cal-week-empty {
+      font-size: 11px;
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    .cal-week-cnt {
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
     .cal-cell-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
     }
 
     .cal-cell-day.sun { color: var(--danger); }
-    .cal-cell-day.sat { color: var(--written); }
+    .cal-cell-day.sat { color: var(--sky); }
 
     .cal-cell-icons {
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       font-size: 10px;
     }
 
     .cal-check-dot {
-      color: var(--practical);
+      color: var(--mint);
       font-weight: 800;
     }
 
     .cal-memo-dot {
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--amber);
       display: inline-block;
     }
 
     .cal-cell-time {
-      font-size: 10px;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 800;
       color: var(--primary);
       line-height: 1.2;
       margin-top: auto;
@@ -518,15 +652,15 @@
     }
 
     .cal-cell-count {
-      font-size: 9px;
+      font-size: 9.5px;
       color: var(--text-muted);
       line-height: 1.1;
     }
 
-    /* Daily Check Box */
+    /* Daily Check Panel */
     .daily-panel {
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 16px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -560,8 +694,8 @@
     .check-label {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 600;
+      gap: 7px;
+      font-weight: 650;
       font-size: 13px;
       cursor: pointer;
       user-select: none;
@@ -570,7 +704,7 @@
     .check-label input[type="checkbox"] {
       width: 17px;
       height: 17px;
-      accent-color: var(--practical);
+      accent-color: var(--mint);
       cursor: pointer;
     }
 
@@ -579,20 +713,21 @@
       width: 100%;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: var(--radius-xs);
-      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
       color: var(--text);
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .input:focus, .select:focus, .textarea:focus {
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
     .textarea {
       resize: vertical;
-      min-height: 76px;
+      min-height: 82px;
     }
 
     .daily-memo-input {
@@ -600,13 +735,13 @@
       min-width: 180px;
     }
 
-    /* Breadcrumb / Nav bar */
+    /* Nav bar */
     .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
@@ -615,13 +750,21 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .page-title {
       margin: 0;
       font-size: 18px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
 
     /* Level 2 Stage Cards */
@@ -635,16 +778,29 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .stage-card.written { border-top: 3px solid var(--written); }
-    .stage-card.practical { border-top: 3px solid var(--practical); }
+    .stage-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+    .stage-card.color-sky::before { background: var(--sky); }
+    .stage-card.color-mint::before { background: var(--mint); }
+    .stage-card.color-peach::before { background: var(--peach); }
+    .stage-card.color-lavender::before { background: var(--lavender); }
 
     .stage-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .stage-name {
@@ -657,30 +813,30 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 5px;
       flex-wrap: wrap;
     }
 
     .stage-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .subject-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .subject-item {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
+      border-radius: var(--radius-md);
+      padding: 13px;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -689,6 +845,7 @@
     .subject-item:hover {
       border-color: var(--primary);
       background: var(--bg-hover);
+      transform: translateY(-1px);
     }
 
     .subject-item-top {
@@ -699,8 +856,15 @@
     }
 
     .subject-item-name {
-      font-weight: 700;
-      font-size: 14px;
+      font-weight: 750;
+      font-size: 14.5px;
+    }
+
+    .subject-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .subject-item-go {
@@ -708,20 +872,20 @@
       font-weight: 700;
       color: var(--primary);
       white-space: nowrap;
+      margin-left: 4px;
     }
 
     .subject-metrics {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       font-size: 12px;
-      color: var(--text-secondary);
     }
 
     .progress-bar {
       width: 100%;
-      height: 6px;
+      height: 7px;
       background: var(--bg);
       border-radius: 999px;
       overflow: hidden;
@@ -731,14 +895,14 @@
       height: 100%;
       background: var(--primary);
       border-radius: 999px;
-      transition: width 0.2s;
+      transition: width 0.25s ease;
     }
 
     /* Level 3 Subject Tabs */
     .tab-strip {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
       padding-bottom: 6px;
       margin-bottom: 14px;
@@ -746,7 +910,7 @@
     }
 
     .tab-btn {
-      padding: 8px 13px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
@@ -762,8 +926,9 @@
 
     .tab-btn.active {
       background: var(--primary);
-      border-color: var(--primary);
+      border-color: transparent;
       color: #fff;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 30%, transparent);
     }
 
     /* Memorization & Matrix */
@@ -808,15 +973,47 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 11px;
+    }
+
+    .matrix-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cutoff-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .cutoff-input {
+      width: 40px;
+      text-align: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 3px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--danger);
     }
 
     .switch-label {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 650;
       color: var(--text-secondary);
       cursor: pointer;
       user-select: none;
@@ -831,21 +1028,22 @@
     .matrix-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
     }
 
     .matrix-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 440px;
+      min-width: 460px;
     }
 
     .matrix-table th, .matrix-table td {
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
-      padding: 7px 6px;
+      padding: 8px 6px;
       text-align: center;
       font-size: 12px;
+      vertical-align: middle;
     }
 
     .matrix-table th:last-child, .matrix-table td:last-child { border-right: none; }
@@ -853,7 +1051,7 @@
 
     .matrix-table th {
       background: var(--bg-subtle);
-      font-weight: 700;
+      font-weight: 750;
       color: var(--text-secondary);
     }
 
@@ -863,10 +1061,18 @@
       background: var(--bg-subtle);
       font-weight: 800;
       z-index: 2;
-      min-width: 60px;
+      min-width: 68px;
     }
 
     .matrix-cell-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .matrix-cell-controls {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -876,19 +1082,20 @@
     .matrix-cb {
       width: 16px;
       height: 16px;
-      accent-color: var(--practical);
+      accent-color: var(--mint);
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .matrix-score {
-      width: 46px;
-      padding: 3px 4px;
+      width: 48px;
+      padding: 4px 4px;
       text-align: center;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 12px;
+      font-weight: 600;
     }
 
     .matrix-score:focus {
@@ -897,19 +1104,40 @@
     }
 
     .matrix-cell-done {
-      background: var(--practical-soft);
+      background: var(--mint-soft);
+    }
+
+    .matrix-cell-fail {
+      background: var(--danger-soft) !important;
+    }
+
+    .matrix-cell-fail .matrix-score {
+      border-color: var(--danger);
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .fail-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--danger-hover);
+      color: #fff;
+      line-height: 1.4;
     }
 
     /* Timer & Sessions */
     .timer-box {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 16px;
+      border-radius: var(--radius-md);
+      padding: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
       margin-bottom: 14px;
     }
 
@@ -922,7 +1150,7 @@
     }
 
     .timer-display.running {
-      color: var(--practical);
+      color: var(--mint);
     }
 
     .timer-controls {
@@ -942,8 +1170,8 @@
     .session-item {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: var(--radius-xs);
-      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -981,36 +1209,36 @@
       flex-shrink: 0;
     }
 
-    /* Wrong Notes & OCR */
+    /* Wrong Notes & Level 4 Dedicated Page */
     .wrong-form {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px;
+      border-radius: var(--radius-md);
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 11px;
+      margin-bottom: 16px;
     }
 
     .form-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 9px;
     }
 
     .form-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 9px;
     }
 
     .field-label {
       display: block;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .ocr-row {
@@ -1022,15 +1250,15 @@
 
     .ocr-status {
       font-size: 12px;
-      color: var(--written);
-      font-weight: 600;
+      color: var(--sky);
+      font-weight: 650;
     }
     .ocr-status.error { color: var(--amber); }
 
     .ocr-preview {
-      max-height: 110px;
-      max-width: 180px;
-      border-radius: 8px;
+      max-height: 120px;
+      max-width: 200px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       object-fit: contain;
     }
@@ -1040,7 +1268,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .filter-bar .input { flex: 1; min-width: 160px; }
@@ -1049,17 +1277,25 @@
     .wrong-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .wrong-card {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .wrong-card:hover {
+      border-color: var(--primary);
+      background: var(--bg-hover);
+      transform: translateY(-1px);
     }
 
     .wrong-card-head {
@@ -1077,28 +1313,80 @@
       flex-wrap: wrap;
     }
 
-    .wrong-keyword {
+    .wrong-keyword-preview {
       font-size: 13.5px;
-      white-space: pre-wrap;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
       word-break: break-word;
-      line-height: 1.5;
     }
 
-    .wrong-answers {
+    .wrong-detail-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .wrong-detail-content {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      font-size: 15px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .wrong-answer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .wrong-answer-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .wrong-answer-box.correct {
+      border-color: color-mix(in srgb, var(--mint) 45%, transparent);
+    }
+
+    .wrong-answer-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .wrong-answer-val {
+      font-size: 15px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .wrong-answer-val.blurred {
+      filter: blur(7px);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .wrong-pager {
       display: flex;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--text-secondary);
-      background: var(--bg);
-      padding: 7px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
     .repeat-btn {
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
@@ -1109,31 +1397,47 @@
     .repeat-btn.r2 { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
     .repeat-btn.r3 { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
 
+    /* List Editor inside Modals */
+    .edit-chip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .edit-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.7);
+      background: rgba(10, 12, 26, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 100;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
     }
 
     .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1155,7 +1459,7 @@
     .modal-body {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .modal-footer {
@@ -1168,22 +1472,22 @@
 
     .empty-state {
       text-align: center;
-      padding: 20px 12px;
+      padding: 22px 12px;
       color: var(--text-muted);
       font-size: 13px;
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--text);
       color: var(--bg);
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
@@ -1191,7 +1495,7 @@
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
       z-index: 200;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
       white-space: nowrap;
     }
 
@@ -1200,12 +1504,15 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 600px) {
-      .dday-grid { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .cal-summary-strip { grid-template-columns: 1fr; }
+      .cal-weekdays, .cal-week-row { grid-template-columns: repeat(7, minmax(0, 1fr)) 46px; gap: 3px; }
+      .cal-cell, .cal-week-total { min-height: 58px; padding: 4px 3px; border-radius: 10px; }
+      .cal-week-time { font-size: 9.5px; }
       .form-grid-3 { grid-template-columns: 1fr; }
-      .cal-cell { min-height: 58px; padding: 3px; }
+      .wrong-answer-grid { grid-template-columns: 1fr; }
       .timer-display { font-size: 30px; }
-      .brand-title { font-size: 15px; }
+      .brand-title { font-size: 15.5px; }
     }
   </style>
 </head>
@@ -1213,11 +1520,12 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
         <h1 class="brand-title" id="appLogo">기사자격증 스터디 플래너</h1>
       </div>
       <div class="topbar-actions">
-        <button class="btn btn-sm" id="btnBackup" type="button">백업/복원</button>
-        <button class="btn btn-icon" id="btnTheme" type="button" aria-label="테마 전환" title="라이트/다크 전환">☀️</button>
+        <button class="btn btn-sm btn-pill" id="btnBackup" type="button">백업/복원</button>
+        <button class="btn btn-icon" id="btnTheme" type="button" aria-label="테마 전환" title="라이트/다크 전환">☀</button>
       </div>
     </div>
   </header>
@@ -1235,7 +1543,13 @@
       'use strict';
 
       const STORAGE_KEY = 'cert_study_planner_v1';
-      const YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
+      const DEFAULT_YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
+      const STAGE_COLORS = [
+        { key: 'sky', label: '스카이' },
+        { key: 'mint', label: '민트' },
+        { key: 'peach', label: '피치' },
+        { key: 'lavender', label: '라벤더' }
+      ];
       const WRONG_CAUSES = ['개념혼동', '계산실수', '법규개정', '단위착각', '시간부족'];
 
       /* ---------- Utilities ---------- */
@@ -1263,6 +1577,13 @@
         if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
         const [y, m, d] = str.split('-').map(Number);
         return new Date(y, m - 1, d);
+      }
+
+      function getWeekRange(dateStr) {
+        const d = parseLocalDate(dateStr) || new Date();
+        const start = new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay());
+        const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+        return { start: getLocalDateStr(start), end: getLocalDateStr(end) };
       }
 
       function calcDDay(dateStr) {
@@ -1303,6 +1624,18 @@
         return [h, m, s].map(n => String(n).padStart(2, '0')).join(':');
       }
 
+      function colorVar(color) {
+        if (color === 'mint') return 'var(--mint)';
+        if (color === 'peach') return 'var(--peach)';
+        if (color === 'lavender') return 'var(--lavender)';
+        return 'var(--sky)';
+      }
+
+      function validColor(color, idx = 0) {
+        if (STAGE_COLORS.some(c => c.key === color)) return color;
+        return STAGE_COLORS[idx % STAGE_COLORS.length].key;
+      }
+
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById('toast');
@@ -1312,17 +1645,94 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
       }
 
-      /* ---------- Seed & State ---------- */
+      /* ---------- Seed & Migration ---------- */
+      function defaultRounds() {
+        return [
+          { id: '1', label: '1회' },
+          { id: '2', label: '2회' },
+          { id: '3', label: '3회' },
+          { id: '4', label: '4회' }
+        ];
+      }
+
       function createSubject(name) {
         return {
           id: uid('sub'),
           name: name.trim(),
           memorization: 0,
           syncMemoWithMatrix: true,
-          rounds: [1, 2, 3, 4],
+          failCutoff: 40,
+          years: [...DEFAULT_YEARS],
+          rounds: defaultRounds(),
           matrix: {},
           wrongNotes: []
         };
+      }
+
+      function normalizeSubject(sub) {
+        const s = { ...sub };
+        if (!s.id) s.id = uid('sub');
+        s.name = String(s.name || '과목').trim();
+        s.memorization = Math.max(0, Math.min(100, Number(s.memorization) || 0));
+        s.syncMemoWithMatrix = s.syncMemoWithMatrix !== false;
+        s.failCutoff = typeof s.failCutoff === 'number' && !isNaN(s.failCutoff) ? s.failCutoff : 40;
+        s.years = Array.isArray(s.years) && s.years.length
+          ? s.years.map(y => String(y).trim()).filter(Boolean)
+          : [...DEFAULT_YEARS];
+
+        if (Array.isArray(s.rounds) && s.rounds.length) {
+          s.rounds = s.rounds.map((r, i) => {
+            if (typeof r === 'object' && r !== null && r.id) {
+              return { id: String(r.id), label: String(r.label || `${r.id}회`) };
+            }
+            const idStr = String(r);
+            return { id: idStr, label: /^\d+$/.test(idStr) ? `${idStr}회` : idStr };
+          });
+        } else {
+          s.rounds = defaultRounds();
+        }
+
+        if (!s.matrix || typeof s.matrix !== 'object') s.matrix = {};
+        if (!Array.isArray(s.wrongNotes)) s.wrongNotes = [];
+        return s;
+      }
+
+      function normalizeCert(cert) {
+        const c = { ...cert };
+        if (!c.id) c.id = uid('cert');
+        c.name = String(c.name || '자격증').trim();
+
+        if (!Array.isArray(c.stages)) {
+          const oldWritten = c.stages?.written?.subjects || [];
+          const oldPractical = c.stages?.practical?.subjects || [];
+          c.stages = [
+            {
+              id: 'written',
+              name: '1차(필기)',
+              examDate: c.examDate1 || '',
+              color: 'sky',
+              subjects: oldWritten.map(normalizeSubject)
+            },
+            {
+              id: 'practical',
+              name: '2차(실기)',
+              examDate: c.examDate2 || '',
+              color: 'mint',
+              subjects: oldPractical.map(normalizeSubject)
+            }
+          ];
+        } else {
+          c.stages = c.stages.map((st, idx) => ({
+            id: st.id || uid('stg'),
+            name: String(st.name || `${idx + 1}차`).trim(),
+            examDate: st.examDate || '',
+            color: validColor(st.color, idx),
+            subjects: Array.isArray(st.subjects) ? st.subjects.map(normalizeSubject) : []
+          }));
+        }
+        delete c.examDate1;
+        delete c.examDate2;
+        return c;
       }
 
       function createSeedData() {
@@ -1330,17 +1740,19 @@
         const nextYear = now.getMonth() >= 10 ? now.getFullYear() + 1 : now.getFullYear();
         const certId = 'cert_fire_elec';
         return {
-          version: 1,
+          version: 2,
           theme: 'dark',
           activeCertId: certId,
           certs: [
             {
               id: certId,
               name: '소방설비기사(전기분야)',
-              examDate1: `${nextYear}-03-07`,
-              examDate2: `${nextYear}-04-24`,
-              stages: {
-                written: {
+              stages: [
+                {
+                  id: 'written',
+                  name: '1차(필기)',
+                  examDate: `${nextYear}-03-07`,
+                  color: 'sky',
                   subjects: [
                     createSubject('소방원론'),
                     createSubject('소방전기일반'),
@@ -1348,17 +1760,38 @@
                     createSubject('소방전기시설의 구조 및 원리')
                   ]
                 },
-                practical: {
+                {
+                  id: 'practical',
+                  name: '2차(실기)',
+                  examDate: `${nextYear}-04-24`,
+                  color: 'mint',
                   subjects: [
                     createSubject('소방전기시설 설계 및 시공실무')
                   ]
                 }
-              }
+              ]
             }
           ],
           sessions: [],
           dailyChecks: {},
           timers: {}
+        };
+      }
+
+      function migrateData(parsed) {
+        if (!parsed || !Array.isArray(parsed.certs)) throw new Error('Invalid state');
+        const certs = parsed.certs.map(normalizeCert);
+        const activeCertId = certs.some(c => c.id === parsed.activeCertId)
+          ? parsed.activeCertId
+          : (certs[0]?.id || null);
+        return {
+          version: 2,
+          theme: parsed.theme === 'light' ? 'light' : 'dark',
+          activeCertId,
+          certs,
+          sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+          dailyChecks: parsed.dailyChecks && typeof parsed.dailyChecks === 'object' ? parsed.dailyChecks : {},
+          timers: parsed.timers && typeof parsed.timers === 'object' ? parsed.timers : {}
         };
       }
 
@@ -1370,16 +1803,9 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
             return seed;
           }
-          const parsed = JSON.parse(raw);
-          if (!parsed || !Array.isArray(parsed.certs)) {
-            throw new Error('Invalid state');
-          }
-          if (!Array.isArray(parsed.sessions)) parsed.sessions = [];
-          if (!parsed.dailyChecks || typeof parsed.dailyChecks !== 'object') parsed.dailyChecks = {};
-          if (!parsed.timers || typeof parsed.timers !== 'object') parsed.timers = {};
-          if (!parsed.theme) parsed.theme = 'dark';
-          if (!parsed.activeCertId && parsed.certs.length > 0) parsed.activeCertId = parsed.certs[0].id;
-          return parsed;
+          const migrated = migrateData(JSON.parse(raw));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+          return migrated;
         } catch (e) {
           const seed = createSeedData();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
@@ -1395,15 +1821,18 @@
 
       /* ---------- UI / Navigation State ---------- */
       const todayObj = new Date();
-      let nav = { level: 1, certId: null, stage: null, subjectId: null, depth: 0 };
+      // level: 1 (main) | 2 (cert stages) | 3 (subject detail) | 4 (dedicated wrong notes page)
+      // wrongMode: 'detail' | 'list' | 'form'
+      let nav = { level: 1, certId: null, stageId: null, subjectId: null, wrongNoteId: null, wrongMode: 'list', depth: 0 };
       let calYear = todayObj.getFullYear();
-      let calMonth = todayObj.getMonth(); // 0..11
+      let calMonth = todayObj.getMonth();
       let selectedDate = getLocalDateStr(todayObj);
 
-      // Transient Level 3 UI states
+      // Transient Wrong Note UI states
       let wrongFilterSearch = '';
       let wrongFilterCause = 'ALL';
       let editingWrongId = null;
+      let hideAnswerMode = false;
       let ocrPreviewUrl = null;
       let ocrStatusMsg = '';
       let ocrStatusError = false;
@@ -1413,7 +1842,7 @@
         const isDark = data.theme !== 'light';
         document.documentElement.classList.toggle('dark', isDark);
         const btn = document.getElementById('btnTheme');
-        btn.textContent = isDark ? '☀️' : '🌙';
+        btn.textContent = isDark ? '☀' : '☾';
         btn.title = isDark ? '라이트 모드' : '다크 모드';
       }
 
@@ -1422,25 +1851,29 @@
         return data.certs.find(c => c.id === certId) || null;
       }
 
-      function getSubjects(cert, stage) {
-        if (!cert || !cert.stages || !cert.stages[stage]) return [];
-        return cert.stages[stage].subjects;
+      function getStage(cert, stageId) {
+        if (!cert || !Array.isArray(cert.stages)) return null;
+        return cert.stages.find(s => s.id === stageId) || null;
       }
 
-      function getSubject(certId, stage, subjectId) {
+      function getSubjects(cert, stageId) {
+        return getStage(cert, stageId)?.subjects || [];
+      }
+
+      function getSubject(certId, stageId, subjectId) {
         const cert = getCert(certId);
-        return getSubjects(cert, stage).find(s => s.id === subjectId) || null;
+        return getSubjects(cert, stageId).find(s => s.id === subjectId) || null;
       }
 
-      function getSubjectSessions(certId, stage, subjectId) {
+      function getSubjectSessions(certId, stageId, subjectId) {
         return data.sessions
-          .filter(s => s.certId === certId && s.stage === stage && s.subjectId === subjectId)
+          .filter(s => s.certId === certId && s.stage === stageId && s.subjectId === subjectId)
           .sort((a, b) => (b.date.localeCompare(a.date)) || ((b.createdAt || 0) - (a.createdAt || 0)));
       }
 
-      function getSubjectTotalMinutes(certId, stage, subjectId) {
+      function getSubjectTotalMinutes(certId, stageId, subjectId) {
         return data.sessions
-          .filter(s => s.certId === certId && s.stage === stage && s.subjectId === subjectId)
+          .filter(s => s.certId === certId && s.stage === stageId && s.subjectId === subjectId)
           .reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
       }
 
@@ -1450,43 +1883,89 @@
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       }
 
-      function getStageLabel(stage) {
-        return stage === 'written' ? '1차(필기)' : '2차(실기)';
+      function getStageBadgeClass(stage) {
+        const c = stage?.color || 'sky';
+        return `badge-${c}`;
       }
 
-      /* ---------- Navigation & History API ---------- */
+      function isFailScore(score, cutoff) {
+        if (score === '' || score === null || score === undefined) return false;
+        const n = Number(score);
+        if (isNaN(n)) return false;
+        return n < (Number(cutoff) || 40);
+      }
+
+      function syncMatrixToMemo(sub) {
+        if (!sub || !sub.syncMemoWithMatrix) return;
+        const years = sub.years || DEFAULT_YEARS;
+        const rounds = sub.rounds || defaultRounds();
+        const total = years.length * rounds.length;
+        let done = 0;
+        years.forEach(y => rounds.forEach(r => {
+          if (sub.matrix?.[`${y}_${r.id}`]?.done) done++;
+        }));
+        sub.memorization = total ? Math.round((done / total) * 100) : 0;
+      }
+
+      /* ---------- Navigation & History API (4 Levels) ---------- */
       function sanitizeNav(state) {
         const depth = typeof state?.depth === 'number' ? state.depth : 0;
-        if (!state || state.level === 1) return { level: 1, certId: null, stage: null, subjectId: null, depth };
+        if (!state || state.level === 1) {
+          return { level: 1, certId: null, stageId: null, subjectId: null, wrongNoteId: null, wrongMode: 'list', depth };
+        }
         const cert = getCert(state.certId);
-        if (!cert) return { level: 1, certId: null, stage: null, subjectId: null, depth };
-        if (state.level === 2) return { level: 2, certId: cert.id, stage: null, subjectId: null, depth };
-        const stage = state.stage === 'practical' ? 'practical' : 'written';
-        const subs = getSubjects(cert, stage);
-        const sub = subs.find(s => s.id === state.subjectId) || subs[0];
-        if (!sub) return { level: 2, certId: cert.id, stage: null, subjectId: null, depth };
-        return { level: 3, certId: cert.id, stage, subjectId: sub.id, depth };
+        if (!cert) return { level: 1, certId: null, stageId: null, subjectId: null, wrongNoteId: null, wrongMode: 'list', depth };
+        if (state.level === 2) {
+          return { level: 2, certId: cert.id, stageId: null, subjectId: null, wrongNoteId: null, wrongMode: 'list', depth };
+        }
+        const stage = getStage(cert, state.stageId) || cert.stages[0];
+        if (!stage) return { level: 2, certId: cert.id, stageId: null, subjectId: null, wrongNoteId: null, wrongMode: 'list', depth };
+        const sub = stage.subjects.find(s => s.id === state.subjectId) || stage.subjects[0];
+        if (!sub) return { level: 2, certId: cert.id, stageId: null, subjectId: null, wrongNoteId: null, wrongMode: 'list', depth };
+        if (state.level === 3) {
+          return { level: 3, certId: cert.id, stageId: stage.id, subjectId: sub.id, wrongNoteId: null, wrongMode: 'list', depth };
+        }
+        // Level 4: Wrong Notes Dedicated Page
+        const mode = state.wrongMode || (state.wrongNoteId ? 'detail' : 'list');
+        let wnId = state.wrongNoteId || null;
+        if (mode === 'detail' && !(sub.wrongNotes || []).some(w => w.id === wnId)) {
+          wnId = null;
+        }
+        return {
+          level: 4,
+          certId: cert.id,
+          stageId: stage.id,
+          subjectId: sub.id,
+          wrongNoteId: wnId,
+          wrongMode: mode === 'detail' && !wnId ? 'list' : mode,
+          depth
+        };
       }
 
       function navHash(st) {
         if (st.level === 1) return '#l1';
         if (st.level === 2) return `#l2/${encodeURIComponent(st.certId)}`;
-        return `#l3/${encodeURIComponent(st.certId)}/${st.stage}/${encodeURIComponent(st.subjectId)}`;
+        if (st.level === 3) return `#l3/${encodeURIComponent(st.certId)}/${encodeURIComponent(st.stageId)}/${encodeURIComponent(st.subjectId)}`;
+        return `#l4/${encodeURIComponent(st.certId)}/${encodeURIComponent(st.stageId)}/${encodeURIComponent(st.subjectId)}/${encodeURIComponent(st.wrongNoteId || st.wrongMode)}`;
       }
 
       function navigateTo(nextState, { replace = false } = {}) {
         const nextDepth = replace ? (nav.depth || 0) : ((nav.depth || 0) + 1);
         const clean = sanitizeNav({ ...nextState, depth: nextDepth });
-        const changedSubject = clean.subjectId !== nav.subjectId || clean.level !== nav.level;
+        const changedSubject = clean.subjectId !== nav.subjectId;
+        const leftWrongPage = clean.level !== 4;
         nav = clean;
         if (changedSubject) {
+          wrongFilterSearch = '';
+          wrongFilterCause = 'ALL';
+        }
+        if (changedSubject || leftWrongPage) {
           editingWrongId = null;
           draftWrongForm = null;
           ocrPreviewUrl = null;
           ocrStatusMsg = '';
           ocrStatusError = false;
-          wrongFilterSearch = '';
-          wrongFilterCause = 'ALL';
+          hideAnswerMode = false;
         }
         try {
           if (replace) {
@@ -1494,9 +1973,7 @@
           } else {
             history.pushState(clean, '', navHash(clean));
           }
-        } catch (e) {
-          // Ignore pushState restrictions if any
-        }
+        } catch (e) {}
         render();
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
@@ -1504,6 +1981,8 @@
       function goBackStep() {
         if ((nav.depth || 0) > 0) {
           history.back();
+        } else if (nav.level === 4) {
+          navigateTo({ level: 3, certId: nav.certId, stageId: nav.stageId, subjectId: nav.subjectId }, { replace: true });
         } else if (nav.level === 3) {
           navigateTo({ level: 2, certId: nav.certId }, { replace: true });
         } else if (nav.level === 2) {
@@ -1518,6 +1997,7 @@
         ocrPreviewUrl = null;
         ocrStatusMsg = '';
         ocrStatusError = false;
+        hideAnswerMode = false;
         render();
       });
 
@@ -1538,7 +2018,6 @@
       }
 
       function startTimer(subjectId) {
-        // Pause any other running timers
         Object.keys(data.timers).forEach(k => {
           const ot = data.timers[k];
           if (k !== subjectId && ot && ot.running) {
@@ -1567,7 +2046,7 @@
         }
       }
 
-      function finishTimer(certId, stage, subjectId) {
+      function finishTimer(certId, stageId, subjectId) {
         const elapsedMs = getTimerElapsedMs(subjectId);
         if (elapsedMs < 1000) {
           showToast('측정 시간이 없습니다');
@@ -1578,7 +2057,7 @@
           id: uid('ses'),
           date: getLocalDateStr(),
           certId,
-          stage,
+          stage: stageId,
           subjectId,
           minutes,
           source: 'timer',
@@ -1652,7 +2131,7 @@
         });
       }
 
-      /* ---------- Modal: Edit Exam Dates ---------- */
+      /* ---------- Modal: Edit All Exam Dates of Cert ---------- */
       function openEditDatesModal(certId) {
         const cert = getCert(certId);
         if (!cert) return;
@@ -1662,14 +2141,12 @@
             <button class="btn btn-xs" id="mClose" type="button">✕</button>
           </div>
           <div class="modal-body">
-            <div>
-              <label class="field-label">1차(필기) 시험일</label>
-              <input type="date" class="input" id="fDate1" value="${escHtml(cert.examDate1 || '')}" />
-            </div>
-            <div>
-              <label class="field-label">2차(실기) 시험일</label>
-              <input type="date" class="input" id="fDate2" value="${escHtml(cert.examDate2 || '')}" />
-            </div>
+            ${cert.stages.length ? cert.stages.map(st => `
+              <div>
+                <label class="field-label">${escHtml(st.name)} 시험일</label>
+                <input type="date" class="input" data-st-date="${escHtml(st.id)}" value="${escHtml(st.examDate || '')}" />
+              </div>
+            `).join('') : '<div class="empty-state">등록된 차수 없음</div>'}
           </div>
           <div class="modal-footer">
             <button class="btn" id="mCancel" type="button">취소</button>
@@ -1679,8 +2156,10 @@
           box.querySelector('#mClose').onclick = closeModal;
           box.querySelector('#mCancel').onclick = closeModal;
           box.querySelector('#mSave').onclick = () => {
-            cert.examDate1 = box.querySelector('#fDate1').value;
-            cert.examDate2 = box.querySelector('#fDate2').value;
+            box.querySelectorAll('[data-st-date]').forEach(inp => {
+              const st = getStage(cert, inp.getAttribute('data-st-date'));
+              if (st) st.examDate = inp.value;
+            });
             saveData();
             closeModal();
             showToast('시험날짜 저장됨');
@@ -1689,7 +2168,7 @@
         });
       }
 
-      /* ---------- Modal: Add Cert ---------- */
+      /* ---------- Modal: Add / Edit Cert ---------- */
       function openAddCertModal() {
         openModal(`
           <div class="modal-header">
@@ -1740,16 +2219,22 @@
             const newCert = {
               id: uid('cert'),
               name,
-              examDate1: box.querySelector('#fDate1').value,
-              examDate2: box.querySelector('#fDate2').value,
-              stages: {
-                written: {
+              stages: [
+                {
+                  id: uid('stg'),
+                  name: '1차(필기)',
+                  examDate: box.querySelector('#fDate1').value,
+                  color: 'sky',
                   subjects: (sub1Names.length ? sub1Names : ['1차 기본과목']).map(createSubject)
                 },
-                practical: {
+                {
+                  id: uid('stg'),
+                  name: '2차(실기)',
+                  examDate: box.querySelector('#fDate2').value,
+                  color: 'mint',
                   subjects: (sub2Names.length ? sub2Names : ['2차 실무']).map(createSubject)
                 }
-              }
+              ]
             };
             data.certs.push(newCert);
             if (!data.activeCertId) data.activeCertId = newCert.id;
@@ -1761,50 +2246,351 @@
         });
       }
 
-      /* ---------- Modal: Add Subject ---------- */
-      function openAddSubjectModal(certId, stage, autoSelect = false) {
+      function openEditCertNameModal(certId) {
         const cert = getCert(certId);
         if (!cert) return;
         openModal(`
           <div class="modal-header">
-            <h3 class="modal-title">${getStageLabel(stage)} 과목 추가</h3>
+            <h3 class="modal-title">자격증 이름 수정</h3>
+            <button class="btn btn-xs" id="mClose" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <div>
+              <label class="field-label">자격증명 *</label>
+              <input type="text" class="input" id="fCertName" value="${escHtml(cert.name)}" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn" id="mCancel" type="button">취소</button>
+            <button class="btn btn-primary" id="mSave" type="button">저장</button>
+          </div>
+        `, (box) => {
+          const inp = box.querySelector('#fCertName');
+          inp.focus();
+          const submit = () => {
+            const name = inp.value.trim();
+            if (!name) return showToast('자격증명을 입력하세요');
+            cert.name = name;
+            saveData();
+            closeModal();
+            showToast('자격증명 수정됨');
+            render();
+          };
+          inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+          box.querySelector('#mClose').onclick = closeModal;
+          box.querySelector('#mCancel').onclick = closeModal;
+          box.querySelector('#mSave').onclick = submit;
+        });
+      }
+
+      /* ---------- Modal: Add / Edit Stage (차수 관리) ---------- */
+      function openStageModal({ certId, stage = null }) {
+        const cert = getCert(certId);
+        if (!cert) return;
+        const isEdit = !!stage;
+        const initColor = stage ? stage.color : validColor(null, cert.stages.length);
+        openModal(`
+          <div class="modal-header">
+            <h3 class="modal-title">${isEdit ? '차수 수정' : '차수 추가'}</h3>
+            <button class="btn btn-xs" id="mClose" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <div>
+              <label class="field-label">차수명 *</label>
+              <input type="text" class="input" id="fStageName" value="${escHtml(stage?.name || '')}" placeholder="예: 1차(필기), 2차(실기), 3차(면접)" />
+            </div>
+            <div class="form-grid-2">
+              <div>
+                <label class="field-label">시험일</label>
+                <input type="date" class="input" id="fStageDate" value="${escHtml(stage?.examDate || '')}" />
+              </div>
+              <div>
+                <label class="field-label">포인트 컬러</label>
+                <select class="select" id="fStageColor">
+                  ${STAGE_COLORS.map(c => `<option value="${c.key}" ${initColor === c.key ? 'selected' : ''}>${c.label}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            ${!isEdit ? `
+            <div>
+              <label class="field-label">초기 과목 (쉼표 구분, 선택)</label>
+              <input type="text" class="input" id="fStageSubs" placeholder="예: 과목1, 과목2" />
+            </div>` : ''}
+          </div>
+          <div class="modal-footer">
+            <button class="btn" id="mCancel" type="button">취소</button>
+            <button class="btn btn-primary" id="mSave" type="button">${isEdit ? '저장' : '추가'}</button>
+          </div>
+        `, (box) => {
+          const inp = box.querySelector('#fStageName');
+          inp.focus();
+          box.querySelector('#mClose').onclick = closeModal;
+          box.querySelector('#mCancel').onclick = closeModal;
+          box.querySelector('#mSave').onclick = () => {
+            const name = inp.value.trim();
+            if (!name) return showToast('차수명을 입력하세요');
+            const examDate = box.querySelector('#fStageDate').value;
+            const color = box.querySelector('#fStageColor').value;
+            if (isEdit) {
+              stage.name = name;
+              stage.examDate = examDate;
+              stage.color = color;
+              showToast('차수 수정됨');
+            } else {
+              const rawSubs = box.querySelector('#fStageSubs').value;
+              const subNames = rawSubs.split(/[,\n]+/).map(s => s.trim()).filter(Boolean);
+              cert.stages.push({
+                id: uid('stg'),
+                name,
+                examDate,
+                color,
+                subjects: subNames.map(createSubject)
+              });
+              showToast('차수 추가됨');
+            }
+            saveData();
+            closeModal();
+            render();
+          };
+        });
+      }
+
+      function confirmDeleteStage(certId, stageId) {
+        const cert = getCert(certId);
+        const stage = getStage(cert, stageId);
+        if (!cert || !stage) return;
+        openConfirmModal({
+          title: '차수 삭제',
+          message: `'${stage.name}' 차수와 포함된 모든 과목·세션을 삭제하시겠습니까?`,
+          confirmText: '삭제',
+          danger: true,
+          onConfirm: () => {
+            cert.stages = cert.stages.filter(s => s.id !== stageId);
+            data.sessions = data.sessions.filter(s => !(s.certId === certId && s.stage === stageId));
+            saveData();
+            showToast('차수 삭제됨');
+            render();
+          }
+        });
+      }
+
+      /* ---------- Modal: Add / Edit Subject (과목 관리) ---------- */
+      function openSubjectModal({ certId, stageId, subject = null, autoSelect = false }) {
+        const cert = getCert(certId);
+        const stage = getStage(cert, stageId);
+        if (!cert || !stage) return;
+        const isEdit = !!subject;
+        openModal(`
+          <div class="modal-header">
+            <h3 class="modal-title">${escHtml(stage.name)} ${isEdit ? '과목 수정' : '과목 추가'}</h3>
             <button class="btn btn-xs" id="mClose" type="button">✕</button>
           </div>
           <div class="modal-body">
             <div>
               <label class="field-label">과목명 *</label>
-              <input type="text" class="input" id="fSubName" placeholder="과목명 입력" />
+              <input type="text" class="input" id="fSubName" value="${escHtml(subject?.name || '')}" placeholder="과목명 입력" />
             </div>
           </div>
           <div class="modal-footer">
             <button class="btn" id="mCancel" type="button">취소</button>
-            <button class="btn btn-primary" id="mSave" type="button">추가</button>
+            <button class="btn btn-primary" id="mSave" type="button">${isEdit ? '저장' : '추가'}</button>
           </div>
         `, (box) => {
           const inp = box.querySelector('#fSubName');
           inp.focus();
           const submit = () => {
             const name = inp.value.trim();
-            if (!name) {
-              showToast('과목명을 입력하세요');
-              return;
-            }
-            const sub = createSubject(name);
-            cert.stages[stage].subjects.push(sub);
-            saveData();
-            closeModal();
-            showToast('과목 추가됨');
-            if (autoSelect && nav.level === 3) {
-              navigateTo({ level: 3, certId, stage, subjectId: sub.id }, { replace: true });
-            } else {
+            if (!name) return showToast('과목명을 입력하세요');
+            if (isEdit) {
+              subject.name = name;
+              saveData();
+              closeModal();
+              showToast('과목명 수정됨');
               render();
+            } else {
+              const sub = createSubject(name);
+              stage.subjects.push(sub);
+              saveData();
+              closeModal();
+              showToast('과목 추가됨');
+              if (autoSelect && nav.level >= 3) {
+                navigateTo({ level: 3, certId, stageId, subjectId: sub.id }, { replace: true });
+              } else {
+                render();
+              }
             }
           };
-          inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+          inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
           box.querySelector('#mClose').onclick = closeModal;
           box.querySelector('#mCancel').onclick = closeModal;
           box.querySelector('#mSave').onclick = submit;
         });
+      }
+
+      function confirmDeleteSubject(certId, stageId, subjectId) {
+        const cert = getCert(certId);
+        const stage = getStage(cert, stageId);
+        const sub = getSubject(certId, stageId, subjectId);
+        if (!stage || !sub) return;
+        openConfirmModal({
+          title: '과목 삭제',
+          message: `'${sub.name}' 과목과 관련된 암기율·공부시간·오답노트를 모두 삭제하시겠습니까?`,
+          confirmText: '삭제',
+          danger: true,
+          onConfirm: () => {
+            stage.subjects = stage.subjects.filter(s => s.id !== subjectId);
+            data.sessions = data.sessions.filter(
+              s => !(s.certId === certId && s.stage === stageId && s.subjectId === subjectId)
+            );
+            delete data.timers[subjectId];
+            saveData();
+            showToast('과목 삭제됨');
+            if (nav.level >= 3 && nav.subjectId === subjectId) {
+              if (stage.subjects.length) {
+                navigateTo({ level: 3, certId, stageId, subjectId: stage.subjects[0].id }, { replace: true });
+              } else {
+                navigateTo({ level: 2, certId }, { replace: true });
+              }
+            } else {
+              render();
+            }
+          }
+        });
+      }
+
+      /* ---------- Modal: Configure Years & Rounds (몇개년·회차 수정/추가/삭제) ---------- */
+      function openMatrixConfigModal(sub) {
+        let localYears = [...(sub.years || DEFAULT_YEARS)];
+        let localRounds = (sub.rounds || defaultRounds()).map(r => ({ ...r }));
+
+        const renderConfigBody = (box) => {
+          box.innerHTML = `
+            <div class="modal-header">
+              <h3 class="modal-title">연도 · 회차 편집</h3>
+              <button class="btn btn-xs" id="mClose" type="button">✕</button>
+            </div>
+            <div class="modal-body">
+              <div>
+                <label class="field-label">연도 범위 빠른 생성 (예: 2020 ~ 2026 = 7개년)</label>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <input type="number" class="input" id="fStartY" value="${escHtml(localYears[0] || 2020)}" style="width:92px;" />
+                  <span style="color:var(--text-muted)">~</span>
+                  <input type="number" class="input" id="fEndY" value="${escHtml(localYears[localYears.length - 1] || 2026)}" style="width:92px;" />
+                  <button class="btn btn-sm btn-subtle" id="btnGenYears" type="button">적용</button>
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <label class="field-label" style="margin:0;">연도 목록 (${localYears.length}개년)</label>
+                  <button class="btn btn-xs btn-sky" id="btnAddYearRow" type="button">+ 연도 추가</button>
+                </div>
+                <div class="edit-chip-list">
+                  ${localYears.map((y, i) => `
+                    <div class="edit-chip-row">
+                      <input type="text" class="input" data-year-idx="${i}" value="${escHtml(y)}" style="padding:6px 10px;" />
+                      <button class="btn btn-xs btn-danger" data-del-year="${i}" type="button" ${localYears.length <= 1 ? 'disabled' : ''}>삭제</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div style="padding-top:6px;border-top:1px solid var(--border);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <label class="field-label" style="margin:0;">회차 목록 (${localRounds.length}회)</label>
+                  <button class="btn btn-xs btn-mint" id="btnAddRoundRow" type="button">+ 회차 추가</button>
+                </div>
+                <div class="edit-chip-list">
+                  ${localRounds.map((r, i) => `
+                    <div class="edit-chip-row">
+                      <input type="text" class="input" data-round-idx="${i}" value="${escHtml(r.label)}" style="padding:6px 10px;" />
+                      <button class="btn btn-xs btn-danger" data-del-round="${i}" type="button" ${localRounds.length <= 1 ? 'disabled' : ''}>삭제</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn" id="mCancel" type="button">취소</button>
+              <button class="btn btn-primary" id="mSave" type="button">저장</button>
+            </div>
+          `;
+
+          const syncInputs = () => {
+            box.querySelectorAll('[data-year-idx]').forEach(inp => {
+              localYears[Number(inp.getAttribute('data-year-idx'))] = inp.value.trim();
+            });
+            box.querySelectorAll('[data-round-idx]').forEach(inp => {
+              localRounds[Number(inp.getAttribute('data-round-idx'))].label = inp.value.trim();
+            });
+          };
+
+          box.querySelector('#mClose').onclick = closeModal;
+          box.querySelector('#mCancel').onclick = closeModal;
+
+          box.querySelector('#btnGenYears').onclick = () => {
+            syncInputs();
+            const s = parseInt(box.querySelector('#fStartY').value, 10);
+            const e = parseInt(box.querySelector('#fEndY').value, 10);
+            if (isNaN(s) || isNaN(e) || s > e || e - s > 30) {
+              return showToast('올바른 연도 범위를 입력하세요');
+            }
+            localYears = [];
+            for (let y = s; y <= e; y++) localYears.push(String(y));
+            renderConfigBody(box);
+          };
+
+          box.querySelector('#btnAddYearRow').onclick = () => {
+            syncInputs();
+            const nums = localYears.map(Number).filter(n => !isNaN(n));
+            const nextY = nums.length ? String(Math.max(...nums) + 1) : String(new Date().getFullYear());
+            localYears.push(nextY);
+            renderConfigBody(box);
+          };
+
+          box.querySelectorAll('[data-del-year]').forEach(btn => {
+            btn.onclick = () => {
+              syncInputs();
+              if (localYears.length <= 1) return;
+              localYears.splice(Number(btn.getAttribute('data-del-year')), 1);
+              renderConfigBody(box);
+            };
+          });
+
+          box.querySelector('#btnAddRoundRow').onclick = () => {
+            syncInputs();
+            const nextNum = localRounds.length + 1;
+            localRounds.push({ id: uid('r'), label: `${nextNum}회` });
+            renderConfigBody(box);
+          };
+
+          box.querySelectorAll('[data-del-round]').forEach(btn => {
+            btn.onclick = () => {
+              syncInputs();
+              if (localRounds.length <= 1) return;
+              localRounds.splice(Number(btn.getAttribute('data-del-round')), 1);
+              renderConfigBody(box);
+            };
+          });
+
+          box.querySelector('#mSave').onclick = () => {
+            syncInputs();
+            const cleanYears = [...new Set(localYears.filter(Boolean))];
+            const cleanRounds = localRounds.filter(r => r.label);
+            if (!cleanYears.length || !cleanRounds.length) {
+              return showToast('연도와 회차를 1개 이상 입력하세요');
+            }
+            sub.years = cleanYears;
+            sub.rounds = cleanRounds;
+            syncMatrixToMemo(sub);
+            saveData();
+            closeModal();
+            showToast('연도·회차 저장됨');
+            render();
+          };
+        };
+
+        openModal('', renderConfigBody);
       }
 
       /* ---------- Modal: Add / Edit Session ---------- */
@@ -1814,14 +2600,14 @@
         const initMinutes = isEdit ? session.minutes : 30;
         const initNote = isEdit ? (session.note || '') : '';
 
-        let selCertId = fixedTarget ? fixedTarget.certId : (isEdit ? session.certId : (data.activeCertId || data.certs[0]?.id || ''));
-        let selStage = fixedTarget ? fixedTarget.stage : (isEdit ? session.stage : 'written');
-        let selSubId = fixedTarget ? fixedTarget.subjectId : (isEdit ? session.subjectId : '');
-
         if (!data.certs.length) {
           showToast('자격증을 먼저 추가하세요');
           return;
         }
+
+        let selCertId = fixedTarget ? fixedTarget.certId : (isEdit ? session.certId : (data.activeCertId || data.certs[0]?.id || ''));
+        let selStageId = fixedTarget ? fixedTarget.stageId : (isEdit ? session.stage : (getCert(selCertId)?.stages[0]?.id || ''));
+        let selSubId = fixedTarget ? fixedTarget.subjectId : (isEdit ? session.subjectId : '');
 
         const buildTargetSelectors = () => {
           if (fixedTarget) return '';
@@ -1834,11 +2620,8 @@
             </div>
             <div class="form-grid-2">
               <div>
-                <label class="field-label">구분</label>
-                <select class="select" id="fSesStage">
-                  <option value="written" ${selStage === 'written' ? 'selected' : ''}>1차(필기)</option>
-                  <option value="practical" ${selStage === 'practical' ? 'selected' : ''}>2차(실기)</option>
-                </select>
+                <label class="field-label">차수</label>
+                <select class="select" id="fSesStage"></select>
               </div>
               <div>
                 <label class="field-label">과목</label>
@@ -1875,25 +2658,32 @@
             <button class="btn btn-primary" id="mSave" type="button">저장</button>
           </div>
         `, (box) => {
+          const syncStagesAndSubs = () => {
+            if (fixedTarget) return;
+            const cert = getCert(box.querySelector('#fSesCert').value);
+            const stageSel = box.querySelector('#fSesStage');
+            const stages = cert?.stages || [];
+            stageSel.innerHTML = stages.map(st => `<option value="${escHtml(st.id)}">${escHtml(st.name)}</option>`).join('');
+            if (stages.some(st => st.id === selStageId)) stageSel.value = selStageId;
+            else if (stages[0]) stageSel.value = stages[0].id;
+            syncSubjects();
+          };
+
           const syncSubjects = () => {
             if (fixedTarget) return;
-            const cId = box.querySelector('#fSesCert').value;
-            const st = box.querySelector('#fSesStage').value;
-            const cert = getCert(cId);
-            const subs = getSubjects(cert, st);
+            const cert = getCert(box.querySelector('#fSesCert').value);
+            const stId = box.querySelector('#fSesStage').value;
+            const subs = getSubjects(cert, stId);
             const subSel = box.querySelector('#fSesSub');
             subSel.innerHTML = subs.map(s => `<option value="${escHtml(s.id)}">${escHtml(s.name)}</option>`).join('');
-            if (subs.some(s => s.id === selSubId)) {
-              subSel.value = selSubId;
-            } else if (subs[0]) {
-              subSel.value = subs[0].id;
-            }
+            if (subs.some(s => s.id === selSubId)) subSel.value = selSubId;
+            else if (subs[0]) subSel.value = subs[0].id;
           };
 
           if (!fixedTarget) {
-            syncSubjects();
-            box.querySelector('#fSesCert').onchange = syncSubjects;
-            box.querySelector('#fSesStage').onchange = syncSubjects;
+            syncStagesAndSubs();
+            box.querySelector('#fSesCert').onchange = () => { selStageId = ''; selSubId = ''; syncStagesAndSubs(); };
+            box.querySelector('#fSesStage').onchange = () => { selSubId = ''; syncSubjects(); };
           }
 
           box.querySelector('#mClose').onclick = closeModal;
@@ -1902,31 +2692,25 @@
             const date = box.querySelector('#fSesDate').value || getLocalDateStr();
             const minutes = parseInt(box.querySelector('#fSesMin').value, 10);
             const note = box.querySelector('#fSesNote').value.trim();
-            if (!minutes || minutes <= 0) {
-              showToast('1분 이상 입력하세요');
-              return;
-            }
+            if (!minutes || minutes <= 0) return showToast('1분 이상 입력하세요');
             const cId = fixedTarget ? fixedTarget.certId : box.querySelector('#fSesCert').value;
-            const st = fixedTarget ? fixedTarget.stage : box.querySelector('#fSesStage').value;
+            const stId = fixedTarget ? fixedTarget.stageId : box.querySelector('#fSesStage').value;
             const subId = fixedTarget ? fixedTarget.subjectId : box.querySelector('#fSesSub').value;
-            if (!subId) {
-              showToast('과목을 선택하세요');
-              return;
-            }
+            if (!subId) return showToast('과목을 선택하세요');
 
             if (isEdit) {
               session.date = date;
               session.minutes = minutes;
               session.note = note;
               session.certId = cId;
-              session.stage = st;
+              session.stage = stId;
               session.subjectId = subId;
             } else {
               data.sessions.push({
                 id: uid('ses'),
                 date,
                 certId: cId,
-                stage: st,
+                stage: stId,
                 subjectId: subId,
                 minutes,
                 source: 'manual',
@@ -1969,10 +2753,10 @@
           </div>
           <div class="modal-body">
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" id="btnJsonDownload" type="button">JSON 파일 다운로드</button>
-              <button class="btn btn-sm" id="btnJsonCopy" type="button">JSON 복사</button>
+              <button class="btn btn-primary btn-sm" id="btnJsonDownload" type="button">JSON 다운로드</button>
+              <button class="btn btn-sm" id="btnJsonCopy" type="button">복사</button>
               <label class="btn btn-sm" style="cursor:pointer;">
-                JSON 파일 불러오기
+                파일 불러오기
                 <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
               </label>
             </div>
@@ -2024,13 +2808,11 @@
           };
 
           box.querySelector('#btnJsonRestore').onclick = () => {
-            let parsed;
+            let migrated;
             try {
-              parsed = JSON.parse(ta.value);
-              if (!parsed || !Array.isArray(parsed.certs)) throw new Error('Invalid format');
+              migrated = migrateData(JSON.parse(ta.value));
             } catch {
-              showToast('올바른 JSON 형식이 아닙니다');
-              return;
+              return showToast('올바른 JSON 형식이 아닙니다');
             }
             openConfirmModal({
               title: '데이터 복원',
@@ -2038,15 +2820,7 @@
               confirmText: '복원 적용',
               danger: true,
               onConfirm: () => {
-                data = {
-                  version: 1,
-                  theme: parsed.theme || data.theme || 'dark',
-                  activeCertId: parsed.activeCertId || parsed.certs[0]?.id || null,
-                  certs: parsed.certs,
-                  sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
-                  dailyChecks: parsed.dailyChecks && typeof parsed.dailyChecks === 'object' ? parsed.dailyChecks : {},
-                  timers: parsed.timers && typeof parsed.timers === 'object' ? parsed.timers : {}
-                };
+                data = migrated;
                 saveData();
                 applyTheme();
                 showToast('복원 완료');
@@ -2073,10 +2847,7 @@
           script.onload = () => {
             clearTimeout(timer);
             if (window.Tesseract) resolve(window.Tesseract);
-            else {
-              tesseractLoadPromise = null;
-              reject(new Error('unavailable'));
-            }
+            else { tesseractLoadPromise = null; reject(new Error('unavailable')); }
           };
           script.onerror = () => {
             clearTimeout(timer);
@@ -2119,9 +2890,7 @@
             ocrStatusMsg = '추출된 텍스트 없음 — 직접 입력해 주세요';
           } else {
             const kwEl = document.getElementById('wKeyword');
-            if (kwEl) {
-              kwEl.value = kwEl.value.trim() ? `${kwEl.value.trim()}\n${text}` : text;
-            }
+            if (kwEl) kwEl.value = kwEl.value.trim() ? `${kwEl.value.trim()}\n${text}` : text;
             captureWrongDraft();
             ocrStatusError = false;
             ocrStatusMsg = '키워드 추출 완료';
@@ -2168,10 +2937,8 @@
           data.activeCertId = data.certs[0]?.id || null;
         }
         const topCert = getCert(data.activeCertId);
-        const d1 = topCert ? calcDDay(topCert.examDate1) : { text: '-' };
-        const d2 = topCert ? calcDDay(topCert.examDate2) : { text: '-' };
 
-        // Calendar pre-aggregation
+        // Pre-aggregate daily stats
         const dayStats = {};
         data.sessions.forEach(s => {
           if (!dayStats[s.date]) dayStats[s.date] = { minutes: 0, count: 0 };
@@ -2179,36 +2946,89 @@
           dayStats[s.date].count += 1;
         });
 
+        // Month total
+        const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-`;
+        let monthMinutes = 0;
+        let monthCount = 0;
+        data.sessions.forEach(s => {
+          if (s.date && s.date.startsWith(monthPrefix)) {
+            monthMinutes += Number(s.minutes) || 0;
+            monthCount += 1;
+          }
+        });
+
+        // Selected week total (Sun ~ Sat)
+        const selWeek = getWeekRange(selectedDate);
+        let selWeekMinutes = 0;
+        let selWeekCount = 0;
+        data.sessions.forEach(s => {
+          if (s.date && s.date >= selWeek.start && s.date <= selWeek.end) {
+            selWeekMinutes += Number(s.minutes) || 0;
+            selWeekCount += 1;
+          }
+        });
+
+        // Build calendar rows by week so each week row displays its weekly total
         const firstDay = new Date(calYear, calMonth, 1);
         const startWeekday = firstDay.getDay();
         const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const totalSlots = Math.ceil((startWeekday + daysInMonth) / 7) * 7;
 
-        let calCellsHtml = '';
-        for (let i = 0; i < startWeekday; i++) {
-          calCellsHtml += `<div class="cal-cell empty"></div>`;
-        }
-        for (let day = 1; day <= daysInMonth; day++) {
-          const dStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-          const wd = (startWeekday + day - 1) % 7;
-          const st = dayStats[dStr];
-          const dc = data.dailyChecks[dStr];
-          const isToday = dStr === todayStr;
-          const isSel = dStr === selectedDate;
-          const wdCls = wd === 0 ? 'sun' : (wd === 6 ? 'sat' : '');
+        let weeksHtml = '';
+        for (let row = 0; row < totalSlots; row += 7) {
+          let rowCellsHtml = '';
+          let weekMin = 0;
+          let weekCnt = 0;
+          let containsSelected = false;
 
-          calCellsHtml += `
-            <div class="cal-cell ${isToday ? 'today' : ''} ${isSel ? 'selected' : ''}" data-cal-date="${dStr}">
-              <div class="cal-cell-top">
-                <span class="cal-cell-day ${wdCls}">${day}</span>
-                <span class="cal-cell-icons">
-                  ${dc?.done ? '<span class="cal-check-dot">✓</span>' : ''}
-                  ${dc?.memo ? '<span class="cal-memo-dot"></span>' : ''}
-                </span>
+          // Compute exact Sun-Sat dates for this row (including adjacent month days for accurate weekly sum)
+          for (let col = 0; col < 7; col++) {
+            const slotIdx = row + col;
+            const dayNum = slotIdx - startWeekday + 1;
+            const slotDate = new Date(calYear, calMonth, dayNum);
+            const slotDateStr = getLocalDateStr(slotDate);
+            const st = dayStats[slotDateStr];
+            if (st) {
+              weekMin += st.minutes;
+              weekCnt += st.count;
+            }
+            if (slotDateStr === selectedDate) containsSelected = true;
+
+            if (dayNum < 1 || dayNum > daysInMonth) {
+              rowCellsHtml += `<div class="cal-cell empty"></div>`;
+            } else {
+              const dc = data.dailyChecks[slotDateStr];
+              const isToday = slotDateStr === todayStr;
+              const isSel = slotDateStr === selectedDate;
+              const wdCls = col === 0 ? 'sun' : (col === 6 ? 'sat' : '');
+
+              rowCellsHtml += `
+                <div class="cal-cell ${isToday ? 'today' : ''} ${isSel ? 'selected' : ''}" data-cal-date="${slotDateStr}">
+                  <div class="cal-cell-top">
+                    <span class="cal-cell-day ${wdCls}">${dayNum}</span>
+                    <span class="cal-cell-icons">
+                      ${dc?.done ? '<span class="cal-check-dot">✓</span>' : ''}
+                      ${dc?.memo ? '<span class="cal-memo-dot"></span>' : ''}
+                    </span>
+                  </div>
+                  ${st ? `
+                    <div class="cal-cell-time">${escHtml(formatMinutesCompact(st.minutes))}</div>
+                    <div class="cal-cell-count">${st.count}건</div>
+                  ` : ''}
+                </div>
+              `;
+            }
+          }
+
+          weeksHtml += `
+            <div class="cal-week-row">
+              ${rowCellsHtml}
+              <div class="cal-week-total ${containsSelected ? 'active-week' : ''}">
+                ${weekMin > 0
+                  ? `<div class="cal-week-time">${escHtml(formatMinutesCompact(weekMin))}</div><div class="cal-week-cnt">${weekCnt}건</div>`
+                  : `<div class="cal-week-empty">-</div>`
+                }
               </div>
-              ${st ? `
-                <div class="cal-cell-time">${escHtml(formatMinutesCompact(st.minutes))}</div>
-                <div class="cal-cell-count">${st.count}건</div>
-              ` : ''}
             </div>
           `;
         }
@@ -2220,55 +3040,53 @@
         const certsHtml = data.certs.length
           ? `<div class="cert-grid">
               ${data.certs.map(c => {
-                const cd1 = calcDDay(c.examDate1);
-                const cd2 = calcDDay(c.examDate2);
-                const wCount = c.stages.written.subjects.length;
-                const pCount = c.stages.practical.subjects.length;
                 const cTotalMin = data.sessions
                   .filter(s => s.certId === c.id)
                   .reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+                const subSummary = c.stages.map(st => `${st.name} ${st.subjects.length}`).join(' · ');
                 return `
                   <div class="cert-card" data-open-cert="${escHtml(c.id)}">
                     <div class="cert-card-top">
                       <h3 class="cert-card-title">${escHtml(c.name)}</h3>
-                      <button class="btn btn-xs btn-danger" data-del-cert="${escHtml(c.id)}" type="button">삭제</button>
+                      <div style="display:flex;gap:4px;">
+                        <button class="btn btn-xs btn-subtle" data-edit-cert="${escHtml(c.id)}" type="button">수정</button>
+                        <button class="btn btn-xs btn-danger" data-del-cert="${escHtml(c.id)}" type="button">삭제</button>
+                      </div>
                     </div>
                     <div class="cert-card-dates">
-                      <div class="cert-mini-dday">
-                        <div class="cert-mini-dday-top">
-                          <span style="color:var(--written)">1차 필기</span>
-                        </div>
-                        <div class="cert-mini-dday-val" style="color:var(--written)">${escHtml(cd1.text)}</div>
-                        <div class="cert-mini-dday-date">${escHtml(c.examDate1 || '미설정')}</div>
-                      </div>
-                      <div class="cert-mini-dday">
-                        <div class="cert-mini-dday-top">
-                          <span style="color:var(--practical)">2차 실기</span>
-                        </div>
-                        <div class="cert-mini-dday-val" style="color:var(--practical)">${escHtml(cd2.text)}</div>
-                        <div class="cert-mini-dday-date">${escHtml(c.examDate2 || '미설정')}</div>
-                      </div>
+                      ${c.stages.map(st => {
+                        const cd = calcDDay(st.examDate);
+                        const col = colorVar(st.color);
+                        return `
+                          <div class="cert-mini-dday">
+                            <div class="cert-mini-dday-top" style="color:${col}">${escHtml(st.name)}</div>
+                            <div class="cert-mini-dday-val" style="color:${col}">${escHtml(cd.text)}</div>
+                            <div class="cert-mini-dday-date">${escHtml(st.examDate || '미설정')}</div>
+                          </div>
+                        `;
+                      }).join('')}
                     </div>
                     <div class="cert-card-footer">
-                      <span>1차 ${wCount}과목 · 2차 ${pCount}과목</span>
-                      <span>${formatMinutes(cTotalMin)}</span>
+                      <span>${escHtml(subSummary || '차수 없음')}</span>
+                      <span class="badge badge-primary">${formatMinutes(cTotalMin)}</span>
                     </div>
                   </div>
                 `;
               }).join('')}
             </div>`
-          : `<div class="empty-state">등록된 자격증이 없습니다</div>`;
+          : `<div class="empty-state">등록된 자격증 없음</div>`;
 
         const selSessionsHtml = selSessions.length
           ? `<div class="session-list">
               ${selSessions.map(s => {
                 const cert = getCert(s.certId);
+                const stage = getStage(cert, s.stage);
                 const sub = getSubject(s.certId, s.stage, s.subjectId);
                 return `
                   <div class="session-item">
                     <div class="session-info">
                       <div class="session-main">
-                        <span class="badge ${s.stage === 'written' ? 'badge-written' : 'badge-practical'}">${getStageLabel(s.stage)}</span>
+                        <span class="badge ${getStageBadgeClass(stage)}">${escHtml(stage?.name || s.stage)}</span>
                         <span>${escHtml(cert?.name || '삭제된 자격증')}</span>
                         <span style="color:var(--text-muted)">·</span>
                         <span>${escHtml(sub?.name || '삭제된 과목')}</span>
@@ -2285,7 +3103,7 @@
                 `;
               }).join('')}
             </div>`
-          : `<div class="empty-state">기록된 공부 세션 없음</div>`;
+          : `<div class="empty-state">기록된 세션 없음</div>`;
 
         return `
           ${topCert ? `
@@ -2295,32 +3113,30 @@
                 ? `<select class="dday-cert-select" id="topCertSelect">
                     ${data.certs.map(c => `<option value="${escHtml(c.id)}" ${c.id === topCert.id ? 'selected' : ''}>${escHtml(c.name)}</option>`).join('')}
                   </select>`
-                : `<div style="font-size:15px;font-weight:800;">${escHtml(topCert.name)}</div>`
+                : `<div style="font-size:15.5px;font-weight:800;">${escHtml(topCert.name)}</div>`
               }
-              <button class="btn btn-sm" id="btnTopEditDates" type="button">시험날짜 수정</button>
+              <button class="btn btn-sm btn-pill" id="btnTopEditDates" type="button">시험날짜 수정</button>
             </div>
             <div class="dday-grid">
-              <div class="dday-box written">
-                <div>
-                  <div class="dday-label">1차(필기) D-Day</div>
-                  <div class="dday-date">${escHtml(topCert.examDate1 || '날짜 미설정')}</div>
-                </div>
-                <div class="dday-value">${escHtml(d1.text)}</div>
-              </div>
-              <div class="dday-box practical">
-                <div>
-                  <div class="dday-label">2차(실기) D-Day</div>
-                  <div class="dday-date">${escHtml(topCert.examDate2 || '날짜 미설정')}</div>
-                </div>
-                <div class="dday-value">${escHtml(d2.text)}</div>
-              </div>
+              ${topCert.stages.map(st => {
+                const d = calcDDay(st.examDate);
+                return `
+                  <div class="dday-box color-${escHtml(st.color || 'sky')}">
+                    <div>
+                      <div class="dday-label">${escHtml(st.name)} D-Day</div>
+                      <div class="dday-date">${escHtml(st.examDate || '날짜 미설정')}</div>
+                    </div>
+                    <div class="dday-value">${escHtml(d.text)}</div>
+                  </div>
+                `;
+              }).join('')}
             </div>
           </section>` : ''}
 
           <section class="section">
             <div class="section-header">
               <h2 class="section-title">자격증</h2>
-              <button class="btn btn-primary btn-sm" id="btnAddCert" type="button">+ 새 기사 자격증 추가</button>
+              <button class="btn btn-primary btn-sm btn-pill" id="btnAddCert" type="button">+ 새 기사 자격증 추가</button>
             </div>
             ${certsHtml}
           </section>
@@ -2336,6 +3152,23 @@
               </div>
             </div>
 
+            <div class="cal-summary-strip">
+              <div class="cal-summary-card">
+                <div>
+                  <div class="cal-summary-label">${calMonth + 1}월 총 공부시간</div>
+                  <div class="cal-summary-sub">${monthCount}건</div>
+                </div>
+                <div class="cal-summary-val">${formatMinutes(monthMinutes)}</div>
+              </div>
+              <div class="cal-summary-card">
+                <div>
+                  <div class="cal-summary-label">선택 주간 합계</div>
+                  <div class="cal-summary-sub">${selWeek.start.slice(5)} ~ ${selWeek.end.slice(5)} · ${selWeekCount}건</div>
+                </div>
+                <div class="cal-summary-val">${formatMinutes(selWeekMinutes)}</div>
+              </div>
+            </div>
+
             <div class="cal-weekdays">
               <div class="cal-weekday sun">일</div>
               <div class="cal-weekday">월</div>
@@ -2344,8 +3177,9 @@
               <div class="cal-weekday">목</div>
               <div class="cal-weekday">금</div>
               <div class="cal-weekday sat">토</div>
+              <div class="cal-weekday week-col">주간</div>
             </div>
-            <div class="cal-grid">${calCellsHtml}</div>
+            <div class="cal-weeks">${weeksHtml}</div>
 
             <div class="daily-panel">
               <div class="daily-summary-row">
@@ -2354,7 +3188,7 @@
                   <span class="badge badge-primary">총 ${formatMinutes(selTotalMin)} (${selTotalMin}분)</span>
                   <span class="badge badge-neutral">${selSessions.length}건</span>
                 </div>
-                <button class="btn btn-primary btn-sm" id="btnDailyAddSes" type="button">+ 시간 추가</button>
+                <button class="btn btn-primary btn-sm btn-pill" id="btnDailyAddSes" type="button">+ 시간 추가</button>
               </div>
 
               <div class="daily-check-row">
@@ -2371,101 +3205,118 @@
         `;
       }
 
-      /* ---------- Render: Level 2 ---------- */
+      /* ---------- Render: Level 2 (Stages & Subjects CRUD) ---------- */
       function renderLevel2() {
         const cert = getCert(nav.certId);
         if (!cert) return '';
 
-        const renderStageCard = (stage) => {
-          const isWritten = stage === 'written';
-          const dateVal = isWritten ? cert.examDate1 : cert.examDate2;
-          const dd = calcDDay(dateVal);
-          const subjects = getSubjects(cert, stage);
+        const stagesHtml = cert.stages.length
+          ? `<div class="stage-grid">
+              ${cert.stages.map(st => {
+                const dd = calcDDay(st.examDate);
+                const col = colorVar(st.color);
+                const subjectsHtml = st.subjects.length
+                  ? `<div class="subject-list">
+                      ${st.subjects.map(sub => {
+                        const totalMin = getSubjectTotalMinutes(cert.id, st.id, sub.id);
+                        const wrongCount = (sub.wrongNotes || []).length;
+                        const memoPct = Number(sub.memorization) || 0;
+                        const years = sub.years || DEFAULT_YEARS;
+                        const rounds = sub.rounds || defaultRounds();
+                        let failCnt = 0;
+                        years.forEach(y => rounds.forEach(r => {
+                          if (isFailScore(sub.matrix?.[`${y}_${r.id}`]?.score, sub.failCutoff)) failCnt++;
+                        }));
+                        return `
+                          <div class="subject-item" data-open-sub="${escHtml(sub.id)}" data-stage-id="${escHtml(st.id)}">
+                            <div class="subject-item-top">
+                              <span class="subject-item-name">${escHtml(sub.name)}</span>
+                              <div class="subject-item-actions">
+                                <button class="btn btn-xs btn-subtle" data-edit-sub="${escHtml(sub.id)}" data-stage-id="${escHtml(st.id)}" type="button">수정</button>
+                                <button class="btn btn-xs btn-danger" data-del-sub="${escHtml(sub.id)}" data-stage-id="${escHtml(st.id)}" type="button">삭제</button>
+                                <span class="subject-item-go">상세 →</span>
+                              </div>
+                            </div>
+                            <div class="progress-bar">
+                              <div class="progress-fill" style="width:${memoPct}%;background:${col}"></div>
+                            </div>
+                            <div class="subject-metrics">
+                              <span class="badge badge-primary">암기율 ${memoPct}%</span>
+                              <span class="badge badge-danger">오답 ${wrongCount}건</span>
+                              <span class="badge badge-neutral">${formatMinutes(totalMin)}</span>
+                              ${failCnt ? `<span class="badge badge-danger">과락 ${failCnt}</span>` : ''}
+                            </div>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>`
+                  : `<div class="empty-state">등록된 과목 없음</div>`;
 
-          const subjectsHtml = subjects.length
-            ? `<div class="subject-list">
-                ${subjects.map(sub => {
-                  const totalMin = getSubjectTotalMinutes(cert.id, stage, sub.id);
-                  const wrongCount = (sub.wrongNotes || []).length;
-                  const memoPct = Number(sub.memorization) || 0;
-                  return `
-                    <div class="subject-item" data-open-sub="${escHtml(sub.id)}" data-stage="${stage}">
-                      <div class="subject-item-top">
-                        <span class="subject-item-name">${escHtml(sub.name)}</span>
-                        <span class="subject-item-go">상세 학습 →</span>
+                return `
+                  <div class="card stage-card color-${escHtml(st.color || 'sky')}">
+                    <div class="stage-head">
+                      <div>
+                        <h2 class="stage-name">${escHtml(st.name)}</h2>
+                        <div class="stage-dday-row">
+                          <span class="badge ${getStageBadgeClass(st)}" style="font-size:12.5px;">${escHtml(dd.text)}</span>
+                          <span style="font-size:12px;color:var(--text-muted);">${escHtml(st.examDate || '날짜 미설정')}</span>
+                        </div>
                       </div>
-                      <div class="progress-bar">
-                        <div class="progress-fill" style="width:${memoPct}%;background:${isWritten ? 'var(--written)' : 'var(--practical)'}"></div>
-                      </div>
-                      <div class="subject-metrics">
-                        <span class="badge badge-primary">암기율 ${memoPct}%</span>
-                        <span class="badge badge-danger">오답 ${wrongCount}건</span>
-                        <span class="badge badge-neutral">${formatMinutes(totalMin)}</span>
+                      <div class="stage-actions">
+                        <button class="btn btn-xs btn-subtle" data-edit-stage="${escHtml(st.id)}" type="button">차수/날짜</button>
+                        <button class="btn btn-xs btn-danger" data-del-stage="${escHtml(st.id)}" type="button">삭제</button>
+                        <button class="btn btn-xs btn-${escHtml(st.color || 'sky')}" data-add-sub="${escHtml(st.id)}" type="button">+ 과목</button>
                       </div>
                     </div>
-                  `;
-                }).join('')}
-              </div>`
-            : `<div class="empty-state">등록된 과목 없음</div>`;
-
-          return `
-            <div class="card stage-card ${stage}">
-              <div class="stage-head">
-                <div>
-                  <h2 class="stage-name">${getStageLabel(stage)}</h2>
-                  <div class="stage-dday-row">
-                    <span class="badge ${isWritten ? 'badge-written' : 'badge-practical'}" style="font-size:13px;">${escHtml(dd.text)}</span>
-                    <span style="font-size:12px;color:var(--text-muted);">${escHtml(dateVal || '날짜 미설정')}</span>
+                    ${subjectsHtml}
                   </div>
-                </div>
-                <div class="stage-actions">
-                  <button class="btn btn-xs" data-edit-dates="${escHtml(cert.id)}" type="button">날짜 수정</button>
-                  <button class="btn btn-xs ${isWritten ? 'btn-written' : 'btn-practical'}" data-add-sub="${stage}" type="button">+ 과목 추가</button>
-                </div>
-              </div>
-              ${subjectsHtml}
-            </div>
-          `;
-        };
+                `;
+              }).join('')}
+            </div>`
+          : `<div class="empty-state">등록된 차수 없음</div>`;
 
         return `
           <div class="nav-bar">
             <div class="nav-left">
-              <button class="btn btn-sm" id="btnBack" type="button">← 메인</button>
+              <button class="btn btn-sm btn-pill" id="btnBack" type="button">← 메인</button>
               <h2 class="page-title">${escHtml(cert.name)}</h2>
             </div>
+            <div class="nav-right">
+              <button class="btn btn-sm btn-subtle btn-pill" id="btnEditCertName" type="button">자격증 수정</button>
+              <button class="btn btn-sm btn-primary btn-pill" id="btnAddStage" type="button">+ 차수 추가</button>
+            </div>
           </div>
-          <div class="stage-grid">
-            ${renderStageCard('written')}
-            ${renderStageCard('practical')}
-          </div>
+          ${stagesHtml}
         `;
       }
 
-      /* ---------- Render: Level 3 ---------- */
+      /* ---------- Render: Level 3 (Subject Detail) ---------- */
       function renderLevel3() {
         const cert = getCert(nav.certId);
-        if (!cert) return '';
-        const stage = nav.stage;
-        const subjects = getSubjects(cert, stage);
-        const sub = getSubject(cert.id, stage, nav.subjectId);
-        if (!sub) return '';
+        const stage = getStage(cert, nav.stageId);
+        const sub = getSubject(nav.certId, nav.stageId, nav.subjectId);
+        if (!cert || !stage || !sub) return '';
 
-        const rounds = Array.isArray(sub.rounds) && sub.rounds.length ? sub.rounds : [1, 2, 3, 4];
+        const years = sub.years || DEFAULT_YEARS;
+        const rounds = sub.rounds || defaultRounds();
         const matrix = sub.matrix || {};
+        const cutoff = typeof sub.failCutoff === 'number' ? sub.failCutoff : 40;
 
-        // Matrix stats
+        // Matrix stats & 과락 count
         let doneCount = 0;
         let scoreSum = 0;
         let scoreCount = 0;
-        const totalCells = YEARS.length * rounds.length;
-        YEARS.forEach(y => {
+        let failCount = 0;
+        const totalCells = years.length * rounds.length;
+        years.forEach(y => {
           rounds.forEach(r => {
-            const cell = matrix[`${y}_${r}`];
+            const cell = matrix[`${y}_${r.id}`];
             if (cell?.done) doneCount++;
             if (cell && cell.score !== '' && cell.score !== null && cell.score !== undefined && !isNaN(Number(cell.score))) {
-              scoreSum += Number(cell.score);
+              const num = Number(cell.score);
+              scoreSum += num;
               scoreCount++;
+              if (num < cutoff) failCount++;
             }
           });
         });
@@ -2473,7 +3324,7 @@
 
         // Sessions
         const todayStr = getLocalDateStr();
-        const subSessions = getSubjectSessions(cert.id, stage, sub.id);
+        const subSessions = getSubjectSessions(cert.id, stage.id, sub.id);
         const subTotalMin = subSessions.reduce((a, s) => a + (Number(s.minutes) || 0), 0);
         const todaySubMin = subSessions
           .filter(s => s.date === todayStr)
@@ -2482,7 +3333,7 @@
         const timerObj = getTimerObj(sub.id);
         const timerMs = getTimerElapsedMs(sub.id);
 
-        // Wrong notes
+        // Wrong notes preview/search list
         const allWrongs = Array.isArray(sub.wrongNotes) ? sub.wrongNotes : [];
         const q = wrongFilterSearch.trim().toLowerCase();
         const filteredWrongs = allWrongs.filter(w => {
@@ -2494,41 +3345,38 @@
           return true;
         });
 
-        const editTarget = editingWrongId ? allWrongs.find(w => w.id === editingWrongId) : null;
-        const formVals = draftWrongForm || editTarget || {
-          yearRound: '',
-          questionNo: '',
-          keyword: '',
-          myAnswer: '',
-          correctAnswer: '',
-          cause: WRONG_CAUSES[0],
-          revisionChecked: false
-        };
-
         return `
           <div class="nav-bar">
             <div class="nav-left">
-              <button class="btn btn-sm" id="btnBack" type="button">← ${escHtml(cert.name)}</button>
-              <span class="badge ${stage === 'written' ? 'badge-written' : 'badge-practical'}">${getStageLabel(stage)}</span>
+              <button class="btn btn-sm btn-pill" id="btnBack" type="button">← ${escHtml(cert.name)}</button>
+              <span class="badge ${getStageBadgeClass(stage)}">${escHtml(stage.name)}</span>
+            </div>
+            <div class="nav-right">
+              <button class="btn btn-xs btn-subtle" id="btnEditCurSub" type="button">과목명 수정</button>
+              <button class="btn btn-xs btn-danger" id="btnDelCurSub" type="button">과목 삭제</button>
             </div>
           </div>
 
           <div class="tab-strip">
-            ${subjects.map(s => `
+            ${stage.subjects.map(s => `
               <button class="tab-btn ${s.id === sub.id ? 'active' : ''}" data-switch-sub="${escHtml(s.id)}" type="button">${escHtml(s.name)}</button>
             `).join('')}
-            <button class="btn btn-sm btn-subtle" id="btnTabAddSub" type="button">+ 과목 추가</button>
+            <button class="btn btn-sm btn-subtle btn-pill" id="btnTabAddSub" type="button">+ 과목 추가</button>
           </div>
 
-          <!-- 1. 암기율 & 7개년 진도 -->
+          <!-- 1. 암기율 & N개년 진도 -->
           <section class="section card">
             <div class="section-header">
               <h3 class="section-title">
-                암기율 & 7개년 진도
+                암기율 & ${years.length}개년 진도
                 <span class="badge badge-neutral">완료 ${doneCount}/${totalCells}</span>
                 ${scoreCount ? `<span class="badge badge-primary">평균 ${avgScore}점</span>` : ''}
+                ${failCount ? `<span class="badge badge-danger">과락 ${failCount}건</span>` : ''}
               </h3>
-              <button class="btn btn-xs btn-danger" id="btnResetMemo" type="button">암기율 초기화</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-xs btn-subtle" id="btnConfigMatrix" type="button">연도·회차 편집</button>
+                <button class="btn btn-xs btn-danger" id="btnResetMemo" type="button">암기율 초기화</button>
+              </div>
             </div>
 
             <div class="memo-controls">
@@ -2538,7 +3386,7 @@
               </div>
               <div class="quick-btns">
                 ${[0, 25, 50, 75, 100].map(v => `
-                  <button class="btn btn-xs ${Number(sub.memorization) === v ? 'btn-primary' : ''}" data-memo-quick="${v}" type="button">${v}%</button>
+                  <button class="btn btn-xs btn-pill ${Number(sub.memorization) === v ? 'btn-primary' : ''}" data-memo-quick="${v}" type="button">${v}%</button>
                 `).join('')}
               </div>
             </div>
@@ -2548,7 +3396,14 @@
                 <input type="checkbox" id="syncMemoToggle" ${sub.syncMemoWithMatrix ? 'checked' : ''} />
                 회차 체크 시 암기율 동기화
               </label>
-              <button class="btn btn-xs btn-subtle" id="btnAddRound" type="button">+ 회차 추가</button>
+              <div class="matrix-toolbar-right">
+                <span class="cutoff-control">
+                  과락 기준
+                  <input type="number" class="cutoff-input" id="failCutoffInput" min="1" max="100" value="${cutoff}" />
+                  점 미만
+                </span>
+                <button class="btn btn-xs btn-subtle" id="btnAddRoundQuick" type="button">+ 회차 추가</button>
+              </div>
             </div>
 
             <div class="matrix-wrap">
@@ -2556,21 +3411,25 @@
                 <thead>
                   <tr>
                     <th class="matrix-year">연도</th>
-                    ${rounds.map(r => `<th>${r}회</th>`).join('')}
+                    ${rounds.map(r => `<th>${escHtml(r.label)}</th>`).join('')}
                   </tr>
                 </thead>
                 <tbody>
-                  ${YEARS.map(y => `
+                  ${years.map(y => `
                     <tr>
-                      <td class="matrix-year">${y}년</td>
+                      <td class="matrix-year">${escHtml(/^\d+$/.test(String(y)) ? `${y}년` : y)}</td>
                       ${rounds.map(r => {
-                        const key = `${y}_${r}`;
+                        const key = `${y}_${r.id}`;
                         const cell = matrix[key] || { done: false, score: '' };
+                        const failed = isFailScore(cell.score, cutoff);
                         return `
-                          <td class="${cell.done ? 'matrix-cell-done' : ''}">
+                          <td class="${failed ? 'matrix-cell-fail' : (cell.done ? 'matrix-cell-done' : '')}">
                             <div class="matrix-cell-inner">
-                              <input type="checkbox" class="matrix-cb" data-mkey="${key}" ${cell.done ? 'checked' : ''} />
-                              <input type="number" class="matrix-score" data-skey="${key}" min="0" max="100" placeholder="점수" value="${escHtml(cell.score ?? '')}" />
+                              <div class="matrix-cell-controls">
+                                <input type="checkbox" class="matrix-cb" data-mkey="${escHtml(key)}" ${cell.done ? 'checked' : ''} />
+                                <input type="number" class="matrix-score" data-skey="${escHtml(key)}" min="0" max="100" placeholder="점수" value="${escHtml(cell.score ?? '')}" />
+                              </div>
+                              ${failed ? `<span class="fail-tag">과락</span>` : ''}
                             </div>
                           </td>
                         `;
@@ -2590,8 +3449,8 @@
                 <span class="badge badge-primary">누적 ${formatMinutes(subTotalMin)}</span>
                 <span class="badge badge-neutral">오늘 ${formatMinutes(todaySubMin)}</span>
               </h3>
-              <div style="display:flex;gap:6px;">
-                <button class="btn btn-xs btn-primary" id="btnSubAddSes" type="button">+ 시간 추가</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-xs btn-primary btn-pill" id="btnSubAddSes" type="button">+ 시간 추가</button>
                 <button class="btn btn-xs btn-danger" id="btnResetTime" type="button">공부시간 초기화</button>
               </div>
             </div>
@@ -2599,9 +3458,9 @@
             <div class="timer-box">
               <div class="timer-display ${timerObj.running ? 'running' : ''}" id="liveTimerDisplay">${formatHHMMSS(timerMs)}</div>
               <div class="timer-controls">
-                <button class="btn btn-primary" id="btnTimerStart" type="button" ${timerObj.running ? 'disabled' : ''}>시작</button>
-                <button class="btn" id="btnTimerPause" type="button" ${!timerObj.running ? 'disabled' : ''}>일시정지</button>
-                <button class="btn btn-practical" id="btnTimerFinish" type="button">끝</button>
+                <button class="btn btn-primary btn-pill" id="btnTimerStart" type="button" ${timerObj.running ? 'disabled' : ''}>시작</button>
+                <button class="btn btn-pill" id="btnTimerPause" type="button" ${!timerObj.running ? 'disabled' : ''}>일시정지</button>
+                <button class="btn btn-mint btn-pill" id="btnTimerFinish" type="button">끝</button>
               </div>
             </div>
 
@@ -2627,68 +3486,17 @@
             ` : `<div class="empty-state">기록된 세션 없음</div>`}
           </section>
 
-          <!-- 3. 오답노트 & OCR -->
+          <!-- 3. 오답노트 (검색 후 클릭 시 별도 오답노트 페이지로 이동) -->
           <section class="section card">
             <div class="section-header">
               <h3 class="section-title">
                 오답노트
                 <span class="badge badge-danger">${allWrongs.length}건</span>
               </h3>
-              <button class="btn btn-xs btn-danger" id="btnResetWrong" type="button">오답노트 초기화</button>
-            </div>
-
-            <div class="wrong-form">
-              <div class="ocr-row">
-                <button class="btn btn-sm btn-written" id="btnOcrUpload" type="button">📷 문제 사진 업로드 (키워드 추출)</button>
-                <input type="file" id="ocrFileInput" accept="image/*" capture="environment" hidden />
-                <span id="ocrStatus" class="ocr-status ${ocrStatusError ? 'error' : ''}">${escHtml(ocrStatusMsg)}</span>
-              </div>
-              <div id="ocrPreviewWrap">
-                ${ocrPreviewUrl ? `<img src="${ocrPreviewUrl}" alt="문제 사진" class="ocr-preview" />` : ''}
-              </div>
-
-              <div class="form-grid-2">
-                <div>
-                  <label class="field-label">연도/회차</label>
-                  <input type="text" class="input" id="wYearRound" value="${escHtml(formVals.yearRound || '')}" placeholder="예: 2025년 1회" />
-                </div>
-                <div>
-                  <label class="field-label">문항번호</label>
-                  <input type="text" class="input" id="wQuestionNo" value="${escHtml(formVals.questionNo || '')}" placeholder="예: 12번" />
-                </div>
-              </div>
-
-              <div>
-                <label class="field-label">키워드 / 문제 내용 *</label>
-                <textarea class="textarea" id="wKeyword" placeholder="핵심 키워드 또는 문제 내용">${escHtml(formVals.keyword || '')}</textarea>
-              </div>
-
-              <div class="form-grid-3">
-                <div>
-                  <label class="field-label">내 답</label>
-                  <input type="text" class="input" id="wMyAnswer" value="${escHtml(formVals.myAnswer || '')}" placeholder="내 답" />
-                </div>
-                <div>
-                  <label class="field-label">정답</label>
-                  <input type="text" class="input" id="wCorrectAnswer" value="${escHtml(formVals.correctAnswer || '')}" placeholder="정답" />
-                </div>
-                <div>
-                  <label class="field-label">틀린 원인</label>
-                  <select class="select" id="wCause">
-                    ${WRONG_CAUSES.map(c => `<option value="${c}" ${formVals.cause === c ? 'selected' : ''}>${c}</option>`).join('')}
-                  </select>
-                </div>
-              </div>
-
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-                <label class="check-label">
-                  <input type="checkbox" id="wRevision" ${formVals.revisionChecked ? 'checked' : ''} />
-                  개정확인
-                </label>
-                <div style="display:flex;gap:6px;">
-                  ${editingWrongId ? `<button class="btn btn-sm" id="btnCancelWrongEdit" type="button">취소</button>` : ''}
-                  <button class="btn btn-sm btn-primary" id="btnSaveWrong" type="button">${editingWrongId ? '오답 수정' : '오답 등록'}</button>
-                </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-xs btn-primary btn-pill" id="btnGoNewWrong" type="button">+ 새 오답</button>
+                <button class="btn btn-xs btn-sky btn-pill" id="btnGoWrongPage" type="button">오답노트 페이지 →</button>
+                <button class="btn btn-xs btn-danger" id="btnResetWrong" type="button">오답노트 초기화</button>
               </div>
             </div>
 
@@ -2705,33 +3513,238 @@
                 ${filteredWrongs.map(w => {
                   const rep = Number(w.repeatCount) || 1;
                   return `
-                    <div class="wrong-card">
+                    <div class="wrong-card" data-open-wrong="${escHtml(w.id)}">
                       <div class="wrong-card-head">
                         <div class="wrong-meta">
                           ${w.yearRound ? `<span class="badge badge-neutral">${escHtml(w.yearRound)}</span>` : ''}
                           ${w.questionNo ? `<span class="badge badge-neutral">${escHtml(w.questionNo)}</span>` : ''}
                           <span class="badge badge-danger">${escHtml(w.cause)}</span>
-                          ${w.revisionChecked ? `<span class="badge badge-practical">개정확인</span>` : ''}
+                          ${w.revisionChecked ? `<span class="badge badge-mint">개정확인</span>` : ''}
                         </div>
                         <div style="display:flex;align-items:center;gap:6px;">
                           <button class="repeat-btn r${rep}" data-rep-wrong="${escHtml(w.id)}" type="button">x${rep}</button>
-                          <button class="btn btn-xs" data-edit-wrong="${escHtml(w.id)}" type="button">수정</button>
-                          <button class="btn btn-xs btn-danger" data-del-wrong="${escHtml(w.id)}" type="button">삭제</button>
+                          <span style="font-size:12px;font-weight:700;color:var(--primary);">보기 →</span>
                         </div>
                       </div>
-                      <div class="wrong-keyword">${escHtml(w.keyword)}</div>
-                      ${(w.myAnswer || w.correctAnswer) ? `
-                        <div class="wrong-answers">
-                          <span>내 답: <strong>${escHtml(w.myAnswer || '-')}</strong></span>
-                          <span>정답: <strong style="color:var(--practical)">${escHtml(w.correctAnswer || '-')}</strong></span>
-                        </div>
-                      ` : ''}
+                      <div class="wrong-keyword-preview">${escHtml(w.keyword)}</div>
                     </div>
                   `;
                 }).join('')}
               </div>
             ` : `<div class="empty-state">오답노트 없음</div>`}
           </section>
+        `;
+      }
+
+      /* ---------- Render: Level 4 (Dedicated Wrong Note Page) ---------- */
+      function renderLevel4() {
+        const cert = getCert(nav.certId);
+        const stage = getStage(cert, nav.stageId);
+        const sub = getSubject(nav.certId, nav.stageId, nav.subjectId);
+        if (!cert || !stage || !sub) return '';
+
+        const allWrongs = Array.isArray(sub.wrongNotes) ? sub.wrongNotes : [];
+        const q = wrongFilterSearch.trim().toLowerCase();
+        const filteredWrongs = allWrongs.filter(w => {
+          if (wrongFilterCause !== 'ALL' && w.cause !== wrongFilterCause) return false;
+          if (q) {
+            const hay = `${w.yearRound || ''} ${w.questionNo || ''} ${w.keyword || ''} ${w.myAnswer || ''} ${w.correctAnswer || ''} ${w.cause || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const isDetail = nav.wrongMode === 'detail' && nav.wrongNoteId;
+        const activeNote = isDetail ? allWrongs.find(w => w.id === nav.wrongNoteId) : null;
+
+        let bodyHtml = '';
+
+        if (activeNote) {
+          const listForNav = filteredWrongs.some(w => w.id === activeNote.id) ? filteredWrongs : allWrongs;
+          const idx = listForNav.findIndex(w => w.id === activeNote.id);
+          const prevItem = idx > 0 ? listForNav[idx - 1] : null;
+          const nextItem = idx >= 0 && idx < listForNav.length - 1 ? listForNav[idx + 1] : null;
+          const rep = Number(activeNote.repeatCount) || 1;
+
+          bodyHtml = `
+            <section class="section card wrong-detail-card">
+              <div class="wrong-card-head">
+                <div class="wrong-meta">
+                  ${activeNote.yearRound ? `<span class="badge badge-primary">${escHtml(activeNote.yearRound)}</span>` : ''}
+                  ${activeNote.questionNo ? `<span class="badge badge-neutral">${escHtml(activeNote.questionNo)}</span>` : ''}
+                  <span class="badge badge-danger">${escHtml(activeNote.cause)}</span>
+                  <span class="badge badge-neutral">${idx + 1} / ${listForNav.length}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <button class="repeat-btn r${rep}" id="btnDetailRepeat" type="button">x${rep}</button>
+                  <button class="btn btn-xs ${activeNote.revisionChecked ? 'btn-mint' : 'btn-subtle'}" id="btnDetailRev" type="button">
+                    ${activeNote.revisionChecked ? '개정확인 ✓' : '개정확인'}
+                  </button>
+                  <button class="btn btn-xs" id="btnDetailEdit" type="button">수정</button>
+                  <button class="btn btn-xs btn-danger" id="btnDetailDel" type="button">삭제</button>
+                </div>
+              </div>
+
+              <div class="wrong-detail-content">${escHtml(activeNote.keyword)}</div>
+
+              <div style="display:flex;align-items:center;justify-content:flex-end;">
+                <button class="btn btn-xs btn-subtle btn-pill" id="btnToggleHideAns" type="button">
+                  ${hideAnswerMode ? '정답 보기' : '정답 가리기'}
+                </button>
+              </div>
+
+              <div class="wrong-answer-grid">
+                <div class="wrong-answer-box">
+                  <div class="wrong-answer-label">내 답</div>
+                  <div class="wrong-answer-val">${escHtml(activeNote.myAnswer || '-')}</div>
+                </div>
+                <div class="wrong-answer-box correct">
+                  <div class="wrong-answer-label">정답</div>
+                  <div class="wrong-answer-val ${hideAnswerMode ? 'blurred' : ''}" id="detailCorrectVal" style="color:var(--mint);">
+                    ${escHtml(activeNote.correctAnswer || '-')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="wrong-pager">
+                <button class="btn btn-sm btn-pill" id="btnPrevWrong" type="button" ${!prevItem ? 'disabled' : ''}>← 이전 오답</button>
+                <button class="btn btn-sm btn-subtle btn-pill" id="btnBackToWrongList" type="button">전체 목록</button>
+                <button class="btn btn-sm btn-pill" id="btnNextWrong" type="button" ${!nextItem ? 'disabled' : ''}>다음 오답 →</button>
+              </div>
+            </section>
+          `;
+        } else {
+          const editTarget = editingWrongId ? allWrongs.find(w => w.id === editingWrongId) : null;
+          const formVals = draftWrongForm || editTarget || {
+            yearRound: '',
+            questionNo: '',
+            keyword: '',
+            myAnswer: '',
+            correctAnswer: '',
+            cause: WRONG_CAUSES[0],
+            revisionChecked: false
+          };
+
+          bodyHtml = `
+            <section class="section card">
+              <div class="section-header">
+                <h3 class="section-title">${editingWrongId ? '오답 수정' : '오답 등록'}</h3>
+              </div>
+
+              <div class="wrong-form" style="margin-bottom:0;">
+                <div class="ocr-row">
+                  <button class="btn btn-sm btn-sky btn-pill" id="btnOcrUpload" type="button">📷 문제 사진 업로드 (키워드 추출)</button>
+                  <input type="file" id="ocrFileInput" accept="image/*" capture="environment" hidden />
+                  <span id="ocrStatus" class="ocr-status ${ocrStatusError ? 'error' : ''}">${escHtml(ocrStatusMsg)}</span>
+                </div>
+                <div id="ocrPreviewWrap">
+                  ${ocrPreviewUrl ? `<img src="${ocrPreviewUrl}" alt="문제 사진" class="ocr-preview" />` : ''}
+                </div>
+
+                <div class="form-grid-2">
+                  <div>
+                    <label class="field-label">연도/회차</label>
+                    <input type="text" class="input" id="wYearRound" value="${escHtml(formVals.yearRound || '')}" placeholder="예: 2025년 1회" />
+                  </div>
+                  <div>
+                    <label class="field-label">문항번호</label>
+                    <input type="text" class="input" id="wQuestionNo" value="${escHtml(formVals.questionNo || '')}" placeholder="예: 12번" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="field-label">키워드 / 문제 내용 *</label>
+                  <textarea class="textarea" id="wKeyword" placeholder="핵심 키워드 또는 문제 내용">${escHtml(formVals.keyword || '')}</textarea>
+                </div>
+
+                <div class="form-grid-3">
+                  <div>
+                    <label class="field-label">내 답</label>
+                    <input type="text" class="input" id="wMyAnswer" value="${escHtml(formVals.myAnswer || '')}" placeholder="내 답" />
+                  </div>
+                  <div>
+                    <label class="field-label">정답</label>
+                    <input type="text" class="input" id="wCorrectAnswer" value="${escHtml(formVals.correctAnswer || '')}" placeholder="정답" />
+                  </div>
+                  <div>
+                    <label class="field-label">틀린 원인</label>
+                    <select class="select" id="wCause">
+                      ${WRONG_CAUSES.map(c => `<option value="${c}" ${formVals.cause === c ? 'selected' : ''}>${c}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <label class="check-label">
+                    <input type="checkbox" id="wRevision" ${formVals.revisionChecked ? 'checked' : ''} />
+                    개정확인
+                  </label>
+                  <div style="display:flex;gap:6px;">
+                    ${editingWrongId ? `<button class="btn btn-sm btn-pill" id="btnCancelWrongEdit" type="button">취소</button>` : ''}
+                    <button class="btn btn-sm btn-primary btn-pill" id="btnSaveWrong" type="button">${editingWrongId ? '오답 수정' : '오답 등록'}</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section card">
+              <div class="section-header">
+                <h3 class="section-title">
+                  오답 목록
+                  <span class="badge badge-danger">${allWrongs.length}건</span>
+                </h3>
+              </div>
+
+              <div class="filter-bar">
+                <input type="text" class="input" id="wrongSearchInput" value="${escHtml(wrongFilterSearch)}" placeholder="키워드·회차·문항 검색" />
+                <select class="select" id="wrongCauseFilter">
+                  <option value="ALL" ${wrongFilterCause === 'ALL' ? 'selected' : ''}>전체 원인</option>
+                  ${WRONG_CAUSES.map(c => `<option value="${c}" ${wrongFilterCause === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+
+              ${filteredWrongs.length ? `
+                <div class="wrong-list">
+                  ${filteredWrongs.map(w => {
+                    const rep = Number(w.repeatCount) || 1;
+                    return `
+                      <div class="wrong-card" data-open-wrong="${escHtml(w.id)}">
+                        <div class="wrong-card-head">
+                          <div class="wrong-meta">
+                            ${w.yearRound ? `<span class="badge badge-neutral">${escHtml(w.yearRound)}</span>` : ''}
+                            ${w.questionNo ? `<span class="badge badge-neutral">${escHtml(w.questionNo)}</span>` : ''}
+                            <span class="badge badge-danger">${escHtml(w.cause)}</span>
+                            ${w.revisionChecked ? `<span class="badge badge-mint">개정확인</span>` : ''}
+                          </div>
+                          <div style="display:flex;align-items:center;gap:6px;">
+                            <button class="repeat-btn r${rep}" data-rep-wrong="${escHtml(w.id)}" type="button">x${rep}</button>
+                            <button class="btn btn-xs" data-edit-wrong="${escHtml(w.id)}" type="button">수정</button>
+                            <button class="btn btn-xs btn-danger" data-del-wrong="${escHtml(w.id)}" type="button">삭제</button>
+                          </div>
+                        </div>
+                        <div class="wrong-keyword-preview">${escHtml(w.keyword)}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `<div class="empty-state">오답노트 없음</div>`}
+            </section>
+          `;
+        }
+
+        return `
+          <div class="nav-bar">
+            <div class="nav-left">
+              <button class="btn btn-sm btn-pill" id="btnBack" type="button">← ${escHtml(sub.name)}</button>
+              <span class="badge ${getStageBadgeClass(stage)}">${escHtml(stage.name)}</span>
+              <h2 class="page-title">오답노트</h2>
+            </div>
+            <div class="nav-right">
+              ${activeNote ? `<button class="btn btn-sm btn-primary btn-pill" id="btnNewWrongFromDetail" type="button">+ 새 오답</button>` : ''}
+              <button class="btn btn-xs btn-danger" id="btnResetWrong" type="button">오답노트 초기화</button>
+            </div>
+          </div>
+          ${bodyHtml}
         `;
       }
 
@@ -2744,9 +3757,12 @@
         } else if (nav.level === 2) {
           root.innerHTML = renderLevel2();
           bindLevel2Events();
-        } else {
+        } else if (nav.level === 3) {
           root.innerHTML = renderLevel3();
           bindLevel3Events();
+        } else {
+          root.innerHTML = renderLevel4();
+          bindLevel4Events();
         }
       }
 
@@ -2761,20 +3777,25 @@
         }
 
         const btnEditDates = document.getElementById('btnTopEditDates');
-        if (btnEditDates) {
-          btnEditDates.onclick = () => openEditDatesModal(data.activeCertId);
-        }
+        if (btnEditDates) btnEditDates.onclick = () => openEditDatesModal(data.activeCertId);
 
         const btnAddCert = document.getElementById('btnAddCert');
         if (btnAddCert) btnAddCert.onclick = openAddCertModal;
 
         document.querySelectorAll('[data-open-cert]').forEach(card => {
           card.onclick = (e) => {
-            if (e.target.closest('[data-del-cert]')) return;
+            if (e.target.closest('button')) return;
             const cId = card.getAttribute('data-open-cert');
             data.activeCertId = cId;
             saveData();
             navigateTo({ level: 2, certId: cId });
+          };
+        });
+
+        document.querySelectorAll('[data-edit-cert]').forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            openEditCertNameModal(btn.getAttribute('data-edit-cert'));
           };
         });
 
@@ -2842,7 +3863,6 @@
         doneCb.onchange = () => { updateDailyCheck(); render(); };
         memoInp.oninput = () => {
           updateDailyCheck();
-          // Update memo dot on calendar cell without full rerender to keep input focus
           const cell = document.querySelector(`[data-cal-date="${selectedDate}"] .cal-cell-icons`);
           if (cell) {
             const hasDone = doneCb.checked;
@@ -2855,22 +3875,51 @@
       }
 
       function bindLevel2Events() {
-        document.getElementById('btnBack').onclick = goBackStep;
+        const cert = getCert(nav.certId);
+        if (!cert) return;
 
-        document.querySelectorAll('[data-edit-dates]').forEach(btn => {
-          btn.onclick = () => openEditDatesModal(btn.getAttribute('data-edit-dates'));
+        document.getElementById('btnBack').onclick = goBackStep;
+        document.getElementById('btnEditCertName').onclick = () => openEditCertNameModal(cert.id);
+        document.getElementById('btnAddStage').onclick = () => openStageModal({ certId: cert.id });
+
+        document.querySelectorAll('[data-edit-stage]').forEach(btn => {
+          btn.onclick = () => {
+            const st = getStage(cert, btn.getAttribute('data-edit-stage'));
+            if (st) openStageModal({ certId: cert.id, stage: st });
+          };
+        });
+
+        document.querySelectorAll('[data-del-stage]').forEach(btn => {
+          btn.onclick = () => confirmDeleteStage(cert.id, btn.getAttribute('data-del-stage'));
         });
 
         document.querySelectorAll('[data-add-sub]').forEach(btn => {
-          btn.onclick = () => openAddSubjectModal(nav.certId, btn.getAttribute('data-add-sub'), false);
+          btn.onclick = () => openSubjectModal({ certId: cert.id, stageId: btn.getAttribute('data-add-sub') });
+        });
+
+        document.querySelectorAll('[data-edit-sub]').forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const stId = btn.getAttribute('data-stage-id');
+            const sub = getSubject(cert.id, stId, btn.getAttribute('data-edit-sub'));
+            if (sub) openSubjectModal({ certId: cert.id, stageId: stId, subject: sub });
+          };
+        });
+
+        document.querySelectorAll('[data-del-sub]').forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            confirmDeleteSubject(cert.id, btn.getAttribute('data-stage-id'), btn.getAttribute('data-del-sub'));
+          };
         });
 
         document.querySelectorAll('[data-open-sub]').forEach(item => {
-          item.onclick = () => {
+          item.onclick = (e) => {
+            if (e.target.closest('button')) return;
             navigateTo({
               level: 3,
-              certId: nav.certId,
-              stage: item.getAttribute('data-stage'),
+              certId: cert.id,
+              stageId: item.getAttribute('data-stage-id'),
               subjectId: item.getAttribute('data-open-sub')
             });
           };
@@ -2878,34 +3927,28 @@
       }
 
       function bindLevel3Events() {
-        const sub = getSubject(nav.certId, nav.stage, nav.subjectId);
+        const sub = getSubject(nav.certId, nav.stageId, nav.subjectId);
         if (!sub) return;
 
         document.getElementById('btnBack').onclick = goBackStep;
+        document.getElementById('btnEditCurSub').onclick = () => {
+          openSubjectModal({ certId: nav.certId, stageId: nav.stageId, subject: sub });
+        };
+        document.getElementById('btnDelCurSub').onclick = () => {
+          confirmDeleteSubject(nav.certId, nav.stageId, sub.id);
+        };
 
         document.querySelectorAll('[data-switch-sub]').forEach(btn => {
           btn.onclick = () => {
             const sId = btn.getAttribute('data-switch-sub');
             if (sId !== nav.subjectId) {
-              navigateTo({ level: 3, certId: nav.certId, stage: nav.stage, subjectId: sId }, { replace: true });
+              navigateTo({ level: 3, certId: nav.certId, stageId: nav.stageId, subjectId: sId }, { replace: true });
             }
           };
         });
 
         document.getElementById('btnTabAddSub').onclick = () => {
-          openAddSubjectModal(nav.certId, nav.stage, true);
-        };
-
-        // Sync helper
-        const syncMatrixToMemo = () => {
-          if (!sub.syncMemoWithMatrix) return;
-          const rounds = sub.rounds || [1, 2, 3, 4];
-          const total = YEARS.length * rounds.length;
-          let done = 0;
-          YEARS.forEach(y => rounds.forEach(r => {
-            if (sub.matrix?.[`${y}_${r}`]?.done) done++;
-          }));
-          sub.memorization = total ? Math.round((done / total) * 100) : 0;
+          openSubjectModal({ certId: nav.certId, stageId: nav.stageId, autoSelect: true });
         };
 
         // Memorization slider & quick buttons
@@ -2928,18 +3971,27 @@
 
         document.getElementById('syncMemoToggle').onchange = (e) => {
           sub.syncMemoWithMatrix = e.target.checked;
-          if (sub.syncMemoWithMatrix) syncMatrixToMemo();
+          if (sub.syncMemoWithMatrix) syncMatrixToMemo(sub);
           saveData();
           render();
         };
 
-        document.getElementById('btnAddRound').onclick = () => {
-          if (!Array.isArray(sub.rounds) || !sub.rounds.length) sub.rounds = [1, 2, 3, 4];
-          const nextRound = Math.max(...sub.rounds) + 1;
-          sub.rounds.push(nextRound);
-          if (sub.syncMemoWithMatrix) syncMatrixToMemo();
+        document.getElementById('failCutoffInput').onchange = (e) => {
+          const val = parseInt(e.target.value, 10);
+          sub.failCutoff = (!isNaN(val) && val >= 1 && val <= 100) ? val : 40;
           saveData();
-          showToast(`${nextRound}회 추가됨`);
+          render();
+        };
+
+        document.getElementById('btnConfigMatrix').onclick = () => openMatrixConfigModal(sub);
+
+        document.getElementById('btnAddRoundQuick').onclick = () => {
+          if (!Array.isArray(sub.rounds) || !sub.rounds.length) sub.rounds = defaultRounds();
+          const nextNum = sub.rounds.length + 1;
+          sub.rounds.push({ id: uid('r'), label: `${nextNum}회` });
+          syncMatrixToMemo(sub);
+          saveData();
+          showToast(`${nextNum}회 추가됨`);
           render();
         };
 
@@ -2949,7 +4001,7 @@
             if (!sub.matrix) sub.matrix = {};
             if (!sub.matrix[key]) sub.matrix[key] = { done: false, score: '' };
             sub.matrix[key].done = cb.checked;
-            syncMatrixToMemo();
+            syncMatrixToMemo(sub);
             saveData();
             render();
           };
@@ -2975,26 +4027,25 @@
         // Timer
         document.getElementById('btnTimerStart').onclick = () => startTimer(sub.id);
         document.getElementById('btnTimerPause').onclick = () => pauseTimer(sub.id);
-        document.getElementById('btnTimerFinish').onclick = () => finishTimer(nav.certId, nav.stage, sub.id);
+        document.getElementById('btnTimerFinish').onclick = () => finishTimer(nav.certId, nav.stageId, sub.id);
 
-        const fixedTarget = { certId: nav.certId, stage: nav.stage, subjectId: sub.id };
+        const fixedTarget = { certId: nav.certId, stageId: nav.stageId, subjectId: sub.id };
         document.getElementById('btnSubAddSes').onclick = () => {
           openSessionModal({ mode: 'add', fixedTarget });
         };
 
         bindSessionItemEvents(fixedTarget);
 
-        // Independent 3 Resets
+        // 3 Independent Resets
         document.getElementById('btnResetMemo').onclick = () => {
           openConfirmModal({
             title: '암기율 초기화',
-            message: `'${sub.name}' 과목의 암기율과 7개년 회차별 진도만 초기화합니다. (공부시간·오답노트 유지)`,
+            message: `'${sub.name}' 과목의 암기율과 회차별 진도만 초기화합니다. (공부시간·오답노트 유지)`,
             confirmText: '초기화',
             danger: true,
             onConfirm: () => {
               sub.memorization = 0;
               sub.matrix = {};
-              sub.rounds = [1, 2, 3, 4];
               saveData();
               showToast('암기율 초기화됨');
               render();
@@ -3010,7 +4061,7 @@
             danger: true,
             onConfirm: () => {
               data.sessions = data.sessions.filter(
-                s => !(s.certId === nav.certId && s.stage === nav.stage && s.subjectId === sub.id)
+                s => !(s.certId === nav.certId && s.stage === nav.stageId && s.subjectId === sub.id)
               );
               data.timers[sub.id] = { running: false, startedAt: null, accumulatedMs: 0 };
               saveData();
@@ -3020,7 +4071,80 @@
           });
         };
 
-        document.getElementById('btnResetWrong').onclick = () => {
+        bindResetWrongBtn(sub);
+
+        // Wrong note navigation into Level 4
+        document.getElementById('btnGoNewWrong').onclick = () => {
+          editingWrongId = null;
+          draftWrongForm = null;
+          navigateTo({
+            level: 4,
+            certId: nav.certId,
+            stageId: nav.stageId,
+            subjectId: sub.id,
+            wrongNoteId: null,
+            wrongMode: 'list'
+          });
+        };
+
+        document.getElementById('btnGoWrongPage').onclick = () => {
+          navigateTo({
+            level: 4,
+            certId: nav.certId,
+            stageId: nav.stageId,
+            subjectId: sub.id,
+            wrongNoteId: null,
+            wrongMode: 'list'
+          });
+        };
+
+        // Search & filter on Level 3 -> click problem to jump to Level 4 detail page
+        const searchInp = document.getElementById('wrongSearchInput');
+        searchInp.oninput = () => {
+          wrongFilterSearch = searchInp.value;
+          const pos = searchInp.selectionStart;
+          render();
+          const newInp = document.getElementById('wrongSearchInput');
+          if (newInp) { newInp.focus(); newInp.setSelectionRange(pos, pos); }
+        };
+
+        document.getElementById('wrongCauseFilter').onchange = (e) => {
+          wrongFilterCause = e.target.value;
+          render();
+        };
+
+        document.querySelectorAll('[data-open-wrong]').forEach(card => {
+          card.onclick = (e) => {
+            if (e.target.closest('button')) return;
+            navigateTo({
+              level: 4,
+              certId: nav.certId,
+              stageId: nav.stageId,
+              subjectId: sub.id,
+              wrongNoteId: card.getAttribute('data-open-wrong'),
+              wrongMode: 'detail'
+            });
+          };
+        });
+
+        document.querySelectorAll('[data-rep-wrong]').forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-rep-wrong');
+            const item = (sub.wrongNotes || []).find(w => w.id === id);
+            if (!item) return;
+            const cur = Number(item.repeatCount) || 1;
+            item.repeatCount = cur >= 3 ? 1 : cur + 1;
+            saveData();
+            render();
+          };
+        });
+      }
+
+      function bindResetWrongBtn(sub) {
+        const btn = document.getElementById('btnResetWrong');
+        if (!btn) return;
+        btn.onclick = () => {
           openConfirmModal({
             title: '오답노트 초기화',
             message: `'${sub.name}' 과목의 오답노트만 삭제합니다. (암기율·공부시간 유지)`,
@@ -3030,14 +4154,133 @@
               sub.wrongNotes = [];
               editingWrongId = null;
               draftWrongForm = null;
+              if (nav.level === 4) {
+                nav.wrongNoteId = null;
+                nav.wrongMode = 'list';
+              }
               saveData();
               showToast('오답노트 초기화됨');
               render();
             }
           });
         };
+      }
 
-        // OCR
+      function bindLevel4Events() {
+        const sub = getSubject(nav.certId, nav.stageId, nav.subjectId);
+        if (!sub) return;
+
+        document.getElementById('btnBack').onclick = goBackStep;
+        bindResetWrongBtn(sub);
+
+        const allWrongs = Array.isArray(sub.wrongNotes) ? sub.wrongNotes : [];
+        const isDetail = nav.wrongMode === 'detail' && nav.wrongNoteId;
+        const activeNote = isDetail ? allWrongs.find(w => w.id === nav.wrongNoteId) : null;
+
+        if (activeNote) {
+          const q = wrongFilterSearch.trim().toLowerCase();
+          const filtered = allWrongs.filter(w => {
+            if (wrongFilterCause !== 'ALL' && w.cause !== wrongFilterCause) return false;
+            if (q) {
+              const hay = `${w.yearRound || ''} ${w.questionNo || ''} ${w.keyword || ''} ${w.myAnswer || ''} ${w.correctAnswer || ''} ${w.cause || ''}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+          const listForNav = filtered.some(w => w.id === activeNote.id) ? filtered : allWrongs;
+          const idx = listForNav.findIndex(w => w.id === activeNote.id);
+
+          document.getElementById('btnNewWrongFromDetail').onclick = () => {
+            editingWrongId = null;
+            draftWrongForm = null;
+            navigateTo({
+              level: 4, certId: nav.certId, stageId: nav.stageId, subjectId: sub.id,
+              wrongNoteId: null, wrongMode: 'list'
+            }, { replace: true });
+          };
+
+          document.getElementById('btnDetailRepeat').onclick = () => {
+            const cur = Number(activeNote.repeatCount) || 1;
+            activeNote.repeatCount = cur >= 3 ? 1 : cur + 1;
+            saveData();
+            render();
+          };
+
+          document.getElementById('btnDetailRev').onclick = () => {
+            activeNote.revisionChecked = !activeNote.revisionChecked;
+            saveData();
+            render();
+          };
+
+          document.getElementById('btnDetailEdit').onclick = () => {
+            editingWrongId = activeNote.id;
+            draftWrongForm = null;
+            navigateTo({
+              level: 4, certId: nav.certId, stageId: nav.stageId, subjectId: sub.id,
+              wrongNoteId: null, wrongMode: 'list'
+            }, { replace: true });
+          };
+
+          document.getElementById('btnDetailDel').onclick = () => {
+            openConfirmModal({
+              title: '오답 삭제',
+              message: '선택한 오답 항목을 삭제하시겠습니까?',
+              confirmText: '삭제',
+              danger: true,
+              onConfirm: () => {
+                sub.wrongNotes = allWrongs.filter(w => w.id !== activeNote.id);
+                saveData();
+                showToast('오답 삭제됨');
+                navigateTo({
+                  level: 4, certId: nav.certId, stageId: nav.stageId, subjectId: sub.id,
+                  wrongNoteId: null, wrongMode: 'list'
+                }, { replace: true });
+              }
+            });
+          };
+
+          document.getElementById('btnToggleHideAns').onclick = () => {
+            hideAnswerMode = !hideAnswerMode;
+            render();
+          };
+
+          const corrEl = document.getElementById('detailCorrectVal');
+          if (corrEl && hideAnswerMode) {
+            corrEl.onclick = () => { hideAnswerMode = false; render(); };
+          }
+
+          document.getElementById('btnBackToWrongList').onclick = () => {
+            navigateTo({
+              level: 4, certId: nav.certId, stageId: nav.stageId, subjectId: sub.id,
+              wrongNoteId: null, wrongMode: 'list'
+            }, { replace: true });
+          };
+
+          const prevBtn = document.getElementById('btnPrevWrong');
+          if (prevBtn && idx > 0) {
+            prevBtn.onclick = () => {
+              hideAnswerMode = false;
+              navigateTo({
+                level: 4, certId: nav.certId, stageId: nav.stageId, subjectId: sub.id,
+                wrongNoteId: listForNav[idx - 1].id, wrongMode: 'detail'
+              }, { replace: true });
+            };
+          }
+
+          const nextBtn = document.getElementById('btnNextWrong');
+          if (nextBtn && idx >= 0 && idx < listForNav.length - 1) {
+            nextBtn.onclick = () => {
+              hideAnswerMode = false;
+              navigateTo({
+                level: 4, certId: nav.certId, stageId: nav.stageId, subjectId: sub.id,
+                wrongNoteId: listForNav[idx + 1].id, wrongMode: 'detail'
+              }, { replace: true });
+            };
+          }
+          return;
+        }
+
+        // List + Form Mode on Level 4
         const ocrInput = document.getElementById('ocrFileInput');
         document.getElementById('btnOcrUpload').onclick = () => ocrInput.click();
         ocrInput.onchange = (e) => {
@@ -3046,7 +4289,6 @@
           ocrInput.value = '';
         };
 
-        // Wrong note save / cancel
         const cancelEditBtn = document.getElementById('btnCancelWrongEdit');
         if (cancelEditBtn) {
           cancelEditBtn.onclick = () => {
@@ -3077,20 +4319,24 @@
 
           if (!Array.isArray(sub.wrongNotes)) sub.wrongNotes = [];
 
+          let targetId = null;
           if (editingWrongId) {
             const idx = sub.wrongNotes.findIndex(w => w.id === editingWrongId);
             if (idx >= 0) {
               sub.wrongNotes[idx] = { ...sub.wrongNotes[idx], ...payload };
+              targetId = editingWrongId;
             }
             editingWrongId = null;
             showToast('오답 수정됨');
           } else {
+            const newId = uid('wn');
             sub.wrongNotes.unshift({
-              id: uid('wn'),
+              id: newId,
               ...payload,
               repeatCount: 1,
               createdAt: Date.now()
             });
+            targetId = newId;
             showToast('오답 등록됨');
           }
           draftWrongForm = null;
@@ -3098,10 +4344,16 @@
           ocrStatusMsg = '';
           ocrStatusError = false;
           saveData();
-          render();
+          if (targetId) {
+            navigateTo({
+              level: 4, certId: nav.certId, stageId: nav.stageId, subjectId: sub.id,
+              wrongNoteId: targetId, wrongMode: 'detail'
+            }, { replace: true });
+          } else {
+            render();
+          }
         };
 
-        // Wrong note search & filter
         const searchInp = document.getElementById('wrongSearchInput');
         searchInp.oninput = () => {
           captureWrongDraft();
@@ -3109,10 +4361,7 @@
           const pos = searchInp.selectionStart;
           render();
           const newInp = document.getElementById('wrongSearchInput');
-          if (newInp) {
-            newInp.focus();
-            newInp.setSelectionRange(pos, pos);
-          }
+          if (newInp) { newInp.focus(); newInp.setSelectionRange(pos, pos); }
         };
 
         document.getElementById('wrongCauseFilter').onchange = (e) => {
@@ -3121,12 +4370,22 @@
           render();
         };
 
-        // Wrong note list actions
+        document.querySelectorAll('[data-open-wrong]').forEach(card => {
+          card.onclick = (e) => {
+            if (e.target.closest('button')) return;
+            navigateTo({
+              level: 4, certId: nav.certId, stageId: nav.stageId, subjectId: sub.id,
+              wrongNoteId: card.getAttribute('data-open-wrong'), wrongMode: 'detail'
+            });
+          };
+        });
+
         document.querySelectorAll('[data-rep-wrong]').forEach(btn => {
-          btn.onclick = () => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
             captureWrongDraft();
             const id = btn.getAttribute('data-rep-wrong');
-            const item = (sub.wrongNotes || []).find(w => w.id === id);
+            const item = allWrongs.find(w => w.id === id);
             if (!item) return;
             const cur = Number(item.repeatCount) || 1;
             item.repeatCount = cur >= 3 ? 1 : cur + 1;
@@ -3136,7 +4395,8 @@
         });
 
         document.querySelectorAll('[data-edit-wrong]').forEach(btn => {
-          btn.onclick = () => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
             editingWrongId = btn.getAttribute('data-edit-wrong');
             draftWrongForm = null;
             render();
@@ -3145,7 +4405,8 @@
         });
 
         document.querySelectorAll('[data-del-wrong]').forEach(btn => {
-          btn.onclick = () => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
             const id = btn.getAttribute('data-del-wrong');
             openConfirmModal({
               title: '오답 삭제',
@@ -3153,7 +4414,7 @@
               confirmText: '삭제',
               danger: true,
               onConfirm: () => {
-                sub.wrongNotes = (sub.wrongNotes || []).filter(w => w.id !== id);
+                sub.wrongNotes = allWrongs.filter(w => w.id !== id);
                 if (editingWrongId === id) editingWrongId = null;
                 saveData();
                 showToast('오답 삭제됨');
@@ -3193,11 +4454,10 @@
       /* ---------- Init ---------- */
       applyTheme();
       try {
-        history.replaceState({ level: 1, certId: null, stage: null, subjectId: null, depth: 0 }, '', '#l1');
+        history.replaceState({ level: 1, certId: null, stageId: null, subjectId: null, wrongNoteId: null, wrongMode: 'list', depth: 0 }, '', '#l1');
       } catch (e) {}
       render();
     })();
   </script>
 </body>
 </html>
-
